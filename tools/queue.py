@@ -20,6 +20,8 @@ First read {root}/sources/EXTRACT.md (workflow and rules) and {root}/data/SCHEMA
 Work unit `{id}` — bank `{bank}` (about {est} questions):
 {task}
 
+PROBLEMS ONLY: this overrides any instruction above to solve problems or write solutions or proofs. Follow "Problems-only units" in EXTRACT.md: `noSolution: true`, `solutions: []`, answers only from an official key (else `type: "self"`, `answer: ""`).
+
 When finished, reply with the short final report described in EXTRACT.md."""
 
 

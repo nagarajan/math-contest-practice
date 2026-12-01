@@ -1,0 +1,208 @@
+[
+  {
+    "id": "usemo-2023-01",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 1",
+      "year": 2023,
+      "number": 1,
+      "url": "https://web.evanchen.cc/exams/USEMO-2023.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "A positive integer $n$ is called *beautiful* if, for every integer $4 \\le b \\le 10000$, the base-$b$ representation of $n$ contains the consecutive digits $2, 0, 2, 3$ (in this order, from left to right). Determine whether the set of all beautiful integers is finite.",
+    "image": null,
+    "choices": null,
+    "answer": "It is infinite: inductively build $N_k$ containing $2023_b$ for all $4 \\le b \\le k$ by adding a multiple of a huge power of $k\\ell$ (where $\\ell$ is the product of the primes up to $k$ not dividing $k$), or note that the non-beautiful integers have density $0$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Inductive construction",
+        "body": "**The set is infinite.** We build integers $N_4 < N_5 < N_6 < \\cdots$ such that for every $k \\ge 4$, the base-$b$ representation of $N_k$ contains the block $2023$ for every $4 \\le b \\le k$. Then $N_{10000}, N_{10001}, \\dots$ are infinitely many beautiful integers.\n\n**Base case.** $N_4 = 2023_4 = 139$.\n\n**Inductive step.** Given $N_{k-1}$ (with $k \\ge 5$), let $\\ell$ be the product of all primes $p \\le k$ with $p \\nmid k$. Then $\\gcd(k, \\ell) = 1$, and every prime $p \\le k$ divides $k\\ell$, so for each $4 \\le b \\le k$ arbitrarily high powers of $b$ divide $(k\\ell)^e$ once $e$ is large. Choose $e$ so large that for every $4 \\le b \\le k$ some power $b^{t_b}$ with $b^{t_b} > b\\,N_{k-1}$ divides $(k\\ell)^e$; for $b = k$ we may take $b^{t_b} = k^e$ (the largest power of $k$ dividing $(k\\ell)^e$, as $\\gcd(k,\\ell) = 1$), so $k^e > kN_{k-1}$. Since $\\gcd(\\ell^e, k^4) = 1$, choose a positive integer $c$ with\n$$c\\,\\ell^e \\equiv 2k^3 + 0\\cdot k^2 + 2k + 3 \\pmod{k^4},$$\nand set $N_k = N_{k-1} + c\\,(k\\ell)^e > N_{k-1}$.\n\n*Bases $b < k$.* $N_k \\equiv N_{k-1} \\pmod{b^{t_b}}$ and $N_{k-1} < b^{t_b - 1}$, so the lowest $t_b$ base-$b$ digits of $N_k$ are the digits of $N_{k-1}$ (padded with zeros). Hence the base-$b$ representation of $N_k$ still contains $2023$.\n\n*Base $k$.* Write $c\\,\\ell^e = qk^4 + (2k^3 + 0k^2 + 2k + 3)$ with $q \\ge 0$. Then\n$$N_k = q\\,k^{e+4} + 2k^{e+3} + 0\\cdot k^{e+2} + 2k^{e+1} + 3k^e + N_{k-1},$$\nand $N_{k-1} < k^e$. So the base-$k$ digits in positions $e+3, e+2, e+1, e$ are $2, 0, 2, 3$.\n\nThis completes the induction, so there are infinitely many beautiful integers. ∎"
+      },
+      {
+        "title": "Density argument",
+        "body": "Fix a base $b \\ge 4$ and an integer $t \\ge 1$. If the base-$b$ representation of $x$ avoids the block $2023$, then in particular none of the $t$ groups of digits in positions $\\{4j, 4j+1, 4j+2, 4j+3\\}$ ($0 \\le j < t$) reads $2023$; this condition depends only on $x \\bmod b^{4t}$ and allows at most $(b^4 - 1)^t$ residues. So among $0, 1, \\dots, N - 1$ at most\n$$(b^4-1)^t\\left(\\frac{N}{b^{4t}} + 1\\right) = \\left(1 - b^{-4}\\right)^t N + (b^4 - 1)^t$$\nnumbers avoid $2023$ in base $b$.\n\nChoose $t$ so large that $\\left(1 - b^{-4}\\right)^t < \\frac{1}{2 \\cdot 10^4}$ for all $4 \\le b \\le 10000$. Summing over the fewer than $10^4$ bases, the number of non-beautiful integers in $[0, N)$ is less than $\\frac N2 + C$ for a constant $C$ independent of $N$. Hence $[0, N)$ contains more than $\\frac N2 - C$ beautiful integers, which tends to infinity. So the set of beautiful integers is infinite. ∎"
+      }
+    ],
+    "topics": [
+      "number-theory"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usemo-2023-02",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 1",
+      "year": 2023,
+      "number": 2,
+      "url": "https://web.evanchen.cc/exams/USEMO-2023.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Each point in the plane is labeled with a real number. Show that there exist two distinct points $P$ and $Q$ whose labels differ by less than the distance from $P$ to $Q$.",
+    "image": null,
+    "choices": null,
+    "answer": "If not, the preimage of any interval of length $L$ has diameter at most $L$, so it fits in a square of area $4L^2$; splitting each $[j, j+1]$ finely, the whole plane would be covered by squares of arbitrarily small total area.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Cover the plane by squares of small total area",
+        "body": "Let $f$ be the labeling and suppose, for contradiction, that $|f(P) - f(Q)| \\ge PQ$ for all points $P \\ne Q$.\n\n**Preimages are small.** If $J$ is an interval of length $L$, any two points of $f^{-1}(J)$ are at distance at most $L$. So $f^{-1}(J)$ (if nonempty) lies in a square of side $2L$ centered at any of its points, of area $4L^2$.\n\n**Preimages of unit intervals have negligible area.** Fix an integer $j$ and $n \\ge 1$. Split $[j, j+1]$ into $n$ closed intervals of length $\\frac1n$. By the above, $f^{-1}([j, j+1])$ is covered by $n$ squares of total area at most $n \\cdot \\frac{4}{n^2} = \\frac4n$, which can be made smaller than any $\\varepsilon > 0$.\n\n**Contradiction.** Enumerate the integers as $j_1, j_2, \\dots$ and cover $f^{-1}([j_m, j_m + 1])$ by finitely many squares of total area less than $10^{-m}$. Since the intervals $[j, j+1]$ cover $\\mathbb{R}$, the countably many squares cover the whole plane, yet their total area is less than $\\sum_{m \\ge 1} 10^{-m} = \\frac19$. This is impossible: by countable subadditivity of area, a family of squares covering the unit square $[0,1]^2$ must have total area at least $1$.\n\nHence some two distinct points have labels differing by less than their distance. ∎"
+      }
+    ],
+    "topics": [
+      "geometry",
+      "real-analysis"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usemo-2023-03",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 1",
+      "year": 2023,
+      "number": 3,
+      "url": "https://web.evanchen.cc/exams/USEMO-2023.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Canmoo is trying to do constructions, but doesn't have a ruler or compass. Instead, Canmoo has a device that, given four distinct points $A$, $B$, $C$, $P$ in the plane, will mark the isogonal conjugate of $P$ with respect to triangle $ABC$, if it exists. Show that if two points are marked on the plane, then Canmoo can construct their midpoint using this device, a pencil for marking additional points, and no other tools.\n\n(Recall that the isogonal conjugate of $P$ with respect to triangle $ABC$ is the point $Q$ such that lines $AP$ and $AQ$ are reflections around the bisector of $\\angle BAC$, lines $BP$ and $BQ$ are reflections around the bisector of $\\angle CBA$, lines $CP$ and $CQ$ are reflections around the bisector of $\\angle ACB$. Additional points marked by the pencil can be assumed to be in general position, meaning they don't lie on any line through two existing points or any circle through three existing points.)",
+    "image": null,
+    "choices": null,
+    "answer": "Build reflections in lines and in points, then the foot of a perpendicular; finally use that the isogonal conjugate of $B + C - A$ in $\\triangle ABC$ is the intersection of the tangents at $B$ and $C$, whose foot on $BC$ is the midpoint.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Reflections, feet, and the tangent-point lemma",
+        "body": "Throughout, auxiliary points are chosen in general position, so every isogonal conjugate used exists and all points named are distinct. Write $\\mathrm{iso}(P; XYZ)$ for the isogonal conjugate of $P$ in triangle $XYZ$.\n\n**Lemma.** In triangle $ABC$ let $A^* = B + C - A$ (so $ABA^*C$ is a parallelogram). Then $\\mathrm{iso}(A^*; ABC)$ is the intersection $T$ of the tangents to $(ABC)$ at $B$ and $C$, and the foot of $T$ on $BC$ is the midpoint of $BC$.\n\n*Proof.* $BA^* \\parallel AC$. The line through $B$ parallel to $AC$ makes with $BC$ the angle $\\angle ACB$; its reflection in the bisector of $\\angle B$ makes that angle with $BA$, so it is the tangent at $B$ (tangent–chord angle). Similarly at $C$. Since $TB = TC$, the foot of $T$ on $BC$ is the midpoint. $\\square$\n\n**Step 1: reflecting a point $X$ in a line $BC$.** Mark a general point $P$, let $Y = \\mathrm{iso}(X; PBC)$ and $Z = \\mathrm{iso}(P; YBC)$. Denote by $x, y, z, p, c$ the directions (mod $180^\\circ$) of the lines $BX, BY, BZ, BP, BC$. Isogonality at $B$ in triangle $PBC$ means $x + y = c + p$, and in triangle $YBC$ it means $p + z = c + y$. Subtracting, $z = 2c - x$: line $BZ$ is the reflection of $BX$ in $BC$. The same holds at $C$, so $Z$ is the reflection of $X$ in line $BC$.\n\n**Step 2: reflecting a point $A$ in a point $B$.** Mark a general point $C$. Let $D$ be the reflection of $A$ in $BC$ and $F$ the reflection of $C$ in $AB$; then $CF \\perp AB$. Let $X$ be the reflection of $D$ in $CF$; then $DX \\perp CF$, so $DX \\parallel AB$. Let $Y$ be the reflection of $B$ in $DX$; then $BY \\perp DX$, so $BY \\perp AB$. Finally the reflection of $A$ in line $BY$ is $2B - A$.\n\n**Step 3: from $A, B, C$, the point $P$ with $AP \\parallel BC$ and $CP \\perp BC$.** By Step 2 construct $B' = 2B - A$, $C' = 2C - A$ and $S = 2C - B' = A + C' - B'$. In triangle $AB'C'$, $S$ is the point of the lemma for the vertex $B'$, so $T = \\mathrm{iso}(S; AB'C')$ is the intersection of the tangents to $(AB'C')$ at $A$ and $C'$. Let $P = \\mathrm{iso}(T; ABC)$.\n- At $A$: $(AB'C')$ is the image of $(ABC)$ under the homothety at $A$ with ratio $2$, so $AT$ is also the tangent to $(ABC)$ at $A$, whose isogonal in $\\angle A$ is the parallel to $BC$ through $A$.\n- At $C$: $C$ is the midpoint of $AC'$ and $TA = TC'$, so $TC \\perp CA$; the isogonal of the perpendicular to $CA$ at $C$ is the perpendicular to $CB$ at $C$.\n\nSo $P$ is as claimed.\n\n**Step 4: the foot of $A$ on $BC$.** Apply Step 3 to the triple $(C, P, A)$: it produces the point on the line through $C$ parallel to $PA$ (that is, line $BC$) lying on the perpendicular to $PA$ through $A$, which is the foot of $A$ on $BC$.\n\n**Main construction.** Let $B, C$ be the given points and mark a general point $A$. By Step 2 construct $B' = 2B - A$, $C' = 2C - A$, $S = 2C - B'$ and $D = 2C' - S = B' + C' - A$. By the lemma in triangle $AB'C'$, $X = \\mathrm{iso}(D; AB'C')$ is the intersection of the tangents at $B'$ and $C'$, and by Step 4 its foot on $B'C'$ is the midpoint $N = \\frac{B' + C'}{2} = B + C - A$. Now $N$ is the point $A^*$ of the lemma for triangle $ABC$, so $Y = \\mathrm{iso}(N; ABC)$ is the intersection of the tangents at $B$ and $C$, and by Step 4 its foot on $BC$ is the midpoint of $BC$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usemo-2023-04",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 2",
+      "year": 2023,
+      "number": 4,
+      "url": "https://web.evanchen.cc/exams/USEMO-2023.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $ABC$ be an acute triangle with orthocenter $H$. Points $A_1$, $B_1$, $C_1$ are chosen in the interiors of sides $BC$, $CA$, $AB$, respectively, such that $\\triangle A_1B_1C_1$ has orthocenter $H$. Define $A_2 = \\overline{AH} \\cap \\overline{B_1C_1}$, $B_2 = \\overline{BH} \\cap \\overline{C_1A_1}$, and $C_2 = \\overline{CH} \\cap \\overline{A_1B_1}$.\n\nProve that triangle $A_2B_2C_2$ has orthocenter $H$.",
+    "image": null,
+    "choices": null,
+    "answer": "With $D, D_1$ the feet of the altitudes from $A$ and $A_1$, the points $A_2, D_1, D, A_1$ lie on the circle with diameter $A_1A_2$, so $HA_2 \\cdot HD = HA_1 \\cdot HD_1$; hence $HA_2 / HA$ is the same constant for all three vertices, and $A_2B_2C_2$ is the image of $ABC$ under a homothety at $H$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Power of a point and a homothety at $H$",
+        "body": "All lengths along a line are signed. Let $DEF$ be the orthic triangle of $ABC$ and $D_1E_1F_1$ that of $A_1B_1C_1$. Since $H$ is the orthocenter of both triangles,\n$$k := HA \\cdot HD = HB \\cdot HE = HC \\cdot HF, \\qquad k_1 := HA_1 \\cdot HD_1 = HB_1 \\cdot HE_1 = HC_1 \\cdot HF_1,$$\nbecause, for instance, $A, B, D, E$ lie on the circle with diameter $AB$ and $H = AD \\cap BE$; similarly for the other equalities. Both $k$ and $k_1$ are nonzero, as $H$ is not on any side line.\n\n**Key step.** $\\angle A_2D_1A_1 = 90^\\circ$ (as $A_2 \\in B_1C_1$ and $A_1D_1 \\perp B_1C_1$) and $\\angle A_2DA_1 = 90^\\circ$ (as $A_2 \\in AD$, $A_1 \\in BC$ and $AD \\perp BC$). So $D$ and $D_1$ lie on the circle with diameter $A_1A_2$. The point $H$ lies on the chords $A_2D$ (line $AH$) and $A_1D_1$ of this circle, so\n$$HA_2 \\cdot HD = HA_1 \\cdot HD_1 = k_1 \\implies HA_2 = \\frac{k_1}{HD} = \\frac{k_1}{k}\\,HA.$$\n\n**Conclusion.** In the same way $HB_2 = \\frac{k_1}{k}HB$ and $HC_2 = \\frac{k_1}{k}HC$, with $A_2, B_2, C_2$ on lines $HA, HB, HC$. Hence the homothety with center $H$ and ratio $k_1/k$ maps $A, B, C$ to $A_2, B_2, C_2$. It maps the altitudes of $ABC$ (lines through $H$) to the altitudes of $A_2B_2C_2$, and these are the same lines; so $H$ is the orthocenter of $A_2B_2C_2$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usemo-2023-05",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 2",
+      "year": 2023,
+      "number": 5,
+      "url": "https://web.evanchen.cc/exams/USEMO-2023.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $n \\ge 2$ be an integer. A cube of size $n \\times n \\times n$ is dissected into $n^3$ unit cubes. A nonzero real number is written at the center of each unit cube so that the sum of the $n^2$ numbers in each slab of size $1 \\times n \\times n$, $n \\times 1 \\times n$, or $n \\times n \\times 1$ equals zero. (There are a total of $3n$ such slabs, forming three groups of $n$ slabs each such that slabs in the same group are parallel and slabs in different groups are perpendicular.)\n\nCould it happen that some plane in three-dimensional space separates the positive and the negative written numbers? (The plane should not pass through any of the numbers.)",
+    "image": null,
+    "choices": null,
+    "answer": "No: if the plane were $ax + by + cz = d$, then $\\sum_i (ax_i + by_i + cz_i - d)r_i$ would be both $0$ (group by slabs) and positive.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "A weighted sum that is both zero and positive",
+        "body": "**Answer: no.** Put coordinates so that the centers of the unit cubes are the points $(x, y, z)$ with $x, y, z \\in \\{1, \\dots, n\\}$, and let $r_i$ be the number at the center $(x_i, y_i, z_i)$. Suppose a plane $ax + by + cz = d$ separates the signs; replacing $(a, b, c, d)$ by its negative if needed, $ax_i + by_i + cz_i - d$ has the same sign as $r_i$ for every $i$, so\n$$\\sum_i (ax_i + by_i + cz_i - d)\\,r_i > 0.$$\nOn the other hand, grouping by slabs,\n$$\\sum_i x_ir_i = \\sum_{x=1}^{n} x \\Big(\\sum_{i : x_i = x} r_i\\Big) = 0,$$\nsince each inner sum is the sum over a slab. Likewise $\\sum_i y_ir_i = \\sum_i z_ir_i = 0$, and $\\sum_i r_i = 0$ (the sum of the $n$ parallel slabs). So the left side above equals $a\\cdot 0 + b \\cdot 0 + c \\cdot 0 - d \\cdot 0 = 0$, a contradiction. ∎"
+      }
+    ],
+    "topics": [
+      "geometry",
+      "algebra"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usemo-2023-06",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 2",
+      "year": 2023,
+      "number": 6,
+      "url": "https://web.evanchen.cc/exams/USEMO-2023.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $n \\ge 2$ be a fixed integer.\n\n(a) Determine the largest positive integer $m$ (in terms of $n$) such that there exist complex numbers $r_1, \\dots, r_n$, not all zero, for which\n$$\\prod_{k=1}^{n}(r_k + 1) = \\prod_{k=1}^{n}(r_k^2 + 1) = \\cdots = \\prod_{k=1}^{n}(r_k^m + 1) = 1.$$\n\n(b) For this value of $m$, find all possible values of\n$$\\prod_{k=1}^{n}(r_k^{m+1} + 1).$$",
+    "image": null,
+    "choices": null,
+    "answer": "(a) $m = 2^n - 2$; (b) the only possible value is $2^n$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Subset products and Newton's identities",
+        "body": "Let $N = 2^n - 1$. For a nonempty $S \\subseteq \\{1, \\dots, n\\}$ put $\\Pi_S = \\prod_{k \\in S} r_k$. Expanding,\n$$\\prod_{k=1}^n (r_k^j + 1) - 1 = \\sum_{\\emptyset \\ne S} \\Pi_S^{\\,j},$$\nso the conditions say that the $N$ numbers $\\Pi_S$ have vanishing power sums $p_1, \\dots, p_m$.\n\n**(a) Bound.** If $m \\ge N$, then $p_1 = \\cdots = p_N = 0$ for these $N$ numbers, so by Newton's identities all their elementary symmetric functions vanish, hence all $\\Pi_S = 0$; in particular $r_k = \\Pi_{\\{k\\}} = 0$ for every $k$, which is excluded. So $m \\le N - 1 = 2^n - 2$.\n\n**(a) Construction.** Let $\\omega = e^{2\\pi i/N}$ and $r_k = \\omega^{2^{k-1}}$. Then $\\Pi_S = \\omega^{t_S}$ with $t_S = \\sum_{k \\in S} 2^{k-1}$, and as $S$ runs over all subsets (including $\\emptyset$), $t_S$ runs over $0, 1, \\dots, 2^n - 1$. For $1 \\le j \\le N - 1$,\n$$\\prod_{k=1}^n (r_k^j + 1) = \\sum_{t=0}^{2^n - 1} \\omega^{jt} = \\sum_{t=0}^{N-1}\\omega^{jt} + \\omega^{jN} = 0 + 1 = 1.$$\nSo **$m = 2^n - 2$**.\n\n**(b).** Now $p_1 = \\cdots = p_{N-1} = 0$, so by Newton's identities $e_1 = \\cdots = e_{N-1} = 0$ and\n$$\\prod_{\\emptyset \\ne S}(X - \\Pi_S) = X^N - c$$\nfor some constant $c$. If $c = 0$ all $\\Pi_S$ vanish and all $r_k = 0$, which is excluded. So $c \\ne 0$, the $\\Pi_S$ are the $N$ distinct roots $\\lambda\\omega^j$ ($0 \\le j < N$) of $X^N = c$, and all $r_k \\ne 0$. Since $n \\ge 2$, for each $k$ pick $l \\ne k$; then\n$$r_k = \\frac{\\Pi_{\\{k, l\\}}}{\\Pi_{\\{l\\}}} = \\frac{\\lambda\\omega^{a}}{\\lambda\\omega^{b}} = \\omega^{a - b}$$\nis an $N$-th root of unity. With $m + 1 = N$,\n$$\\prod_{k=1}^n (r_k^{m+1} + 1) = \\prod_{k=1}^n (1 + 1) = 2^n,$$\nand the construction in (a) shows this case occurs. **So the only possible value is $2^n$.**"
+      }
+    ],
+    "topics": [
+      "complex-numbers",
+      "algebra",
+      "polynomials"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  }
+]

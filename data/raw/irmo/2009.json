@@ -1,0 +1,351 @@
+[
+ {
+  "id": "irmo-2009-01",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 1 (9 May 2009)",
+   "year": 2009,
+   "number": 1,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "numeric",
+  "prompt": "Hamilton Avenue has eight houses. On one side of the street are the houses numbered 1,3,5,7 and directly opposite are houses 2,4,6,8 respectively. An eccentric postman starts deliveries at house 1 and delivers letters to each of the houses, finally returning to house 1 for a cup of tea. Throughout the entire journey he must observe the following rules. The numbers of the houses delivered to must follow an odd-even-odd-even pattern throughout, each house except house 1 is visited exactly once (house 1 is visited twice) and the postman at no time is allowed to cross the road to the house directly opposite. How many different delivery sequences are possible?",
+  "image": null,
+  "choices": null,
+  "answer": "12",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Fix the odd houses, then place the even ones",
+    "body": "A delivery sequence has the form\n$$1,\\ E_1,\\ O_2,\\ E_2,\\ O_3,\\ E_3,\\ O_4,\\ E_4,\\ 1,$$\nwhere $(O_2,O_3,O_4)$ is an ordering of $3,5,7$ and $(E_1,\\dots,E_4)$ an ordering of $2,4,6,8$. House $2k$ is opposite house $2k-1$, so each even house may not be adjacent in the sequence to the odd house directly opposite it.\n\n**Fix the odd houses.** Relabelling the pairs $\\{3,4\\},\\{5,6\\},\\{7,8\\}$ shows every ordering of $3,5,7$ gives the same number of possibilities, so take $O_2,O_3,O_4=3,5,7$ and multiply by $3!=6$ at the end. The neighbours of each $E_j$ are then\n$$E_1:\\ 1,3\\qquad E_2:\\ 3,5\\qquad E_3:\\ 5,7\\qquad E_4:\\ 7,1,$$\nso the conditions are $E_1\\notin\\{2,4\\}$, $E_2\\notin\\{4,6\\}$, $E_3\\notin\\{6,8\\}$, $E_4\\notin\\{8,2\\}$.\n\n**Place the even houses.** $E_1\\in\\{6,8\\}$.\n- $E_1=6$: then $E_4\\in\\{4\\}$ (as $6$ is used), so $E_3\\in\\{2,4\\}\\setminus\\{4\\}=\\{2\\}$, and $E_2=8$, which is allowed. One sequence: $6,8,2,4$.\n- $E_1=8$: then $E_2\\in\\{2,8\\}\\setminus\\{8\\}=\\{2\\}$, $E_3\\in\\{2,4\\}\\setminus\\{2\\}=\\{4\\}$, $E_4=6$, allowed. One sequence: $8,2,4,6$.\n\nSo each ordering of the odd houses allows exactly $2$ orderings of the even houses, giving $6\\times2=12$.\n\n**Answer: $12$**"
+   },
+   {
+    "title": "The cube graph",
+    "body": "Join two houses when the postman may walk directly between them: an odd and an even house that are not opposite. Each house is joined to $3$ others, and this graph is the graph of a cube: label house $2k-1$ by a vertex $v$ of the cube and house $2k$ by the opposite vertex $-v$. Odd houses correspond to the four vertices of one colour class, and two vertices of different colours are adjacent unless they are antipodal, which is exactly the rule.\n\nA delivery sequence is a Hamiltonian cycle of the cube, started at a fixed vertex and traversed in a chosen direction. The cube has exactly $6$ Hamiltonian cycles, and each can be traversed in $2$ directions from house $1$, giving $12$.\n\n**Answer: $12$**"
+   }
+  ],
+  "topics": [
+   "counting",
+   "graph-theory"
+  ],
+  "difficulty": 1,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "irmo-2009-02",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 1 (9 May 2009)",
+   "year": 2009,
+   "number": 2,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $ABCD$ be a square. The line segment $AB$ is divided internally at $H$ so that $|AB|\\cdot|BH|=|AH|^2$. Let $E$ be the mid point of $AD$ and $X$ be the midpoint of $AH$. Let $Y$ be a point on $EB$ such that $XY$ is perpendicular to $BE$. Prove that $|XY|=|XH|$.",
+  "image": null,
+  "choices": null,
+  "answer": "With side $1$ and $h=|AH|$ we have $h^2+h-1=0$; $|XY|$ is the distance from $X=(\\frac h2,0)$ to $BE$, namely $\\frac{1-h/2}{\\sqrt5}$, and this equals $\\frac h2$ exactly when $h=\\frac{\\sqrt5-1}{2}$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Coordinates",
+    "body": "Take $A=(0,0)$, $B=(1,0)$, $D=(0,1)$, so $E=(0,\\tfrac12)$. Let $h=|AH|$, so $H=(h,0)$ and $|BH|=1-h$. The condition $|AB|\\cdot|BH|=|AH|^2$ reads $1-h=h^2$, so $h=\\frac{\\sqrt5-1}{2}$.\n\nThen $X=(\\tfrac h2,0)$ and $|XH|=\\tfrac h2$.\n\nThe line $EB$ is $x+2y-1=0$. Since $Y$ is the foot of the perpendicular from $X$ to $EB$,\n$$|XY|=\\frac{\\left|\\tfrac h2-1\\right|}{\\sqrt{1^2+2^2}}=\\frac{2-h}{2\\sqrt5}.$$\nSo $|XY|=|XH|$ is equivalent to $2-h=\\sqrt5\\,h$, i.e. $h=\\frac{2}{1+\\sqrt5}=\\frac{\\sqrt5-1}{2}$, which is exactly our value of $h$. Hence $|XY|=|XH|$. ∎"
+   }
+  ],
+  "topics": [
+   "geometry"
+  ],
+  "difficulty": 1,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "irmo-2009-03",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 1 (9 May 2009)",
+   "year": 2009,
+   "number": 3,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "numeric",
+  "prompt": "Find all positive integers $n$ for which $n^8+n+1$ is a prime number.",
+  "image": null,
+  "choices": null,
+  "answer": "1",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Factor the polynomial",
+    "body": "If $\\omega$ is a primitive cube root of unity, $\\omega^8+\\omega+1=\\omega^2+\\omega+1=0$, so $x^2+x+1$ divides $x^8+x+1$. Indeed,\n$$n^8+n+1=(n^2+n+1)(n^6-n^5+n^3-n^2+1),$$\nas expanding the right side confirms.\n\nFor $n\\ge2$ we have $1<n^2+n+1<n^8+n+1$, so $n^2+n+1$ is a proper divisor greater than $1$ and $n^8+n+1$ is composite. For $n=1$ the value is $3$, which is prime.\n\n**Answer: $n=1$**"
+   }
+  ],
+  "topics": [
+   "number-theory",
+   "polynomials"
+  ],
+  "difficulty": 1,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "irmo-2009-04",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 1 (9 May 2009)",
+   "year": 2009,
+   "number": 4,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Given an $n$-tuple of numbers $(x_1,x_2,\\dots,x_n)$ where each $x_i=+1$ or $-1$, form a new $n$-tuple\n$$(x_1x_2,\\ x_2x_3,\\ x_3x_4,\\ \\dots,\\ x_nx_1),$$\nand continue to repeat this operation. Show that if $n=2^k$ for some integer $k\\ge1$, then after a certain number of repetitions of the operation, we obtain the $n$-tuple\n$$(1,1,1,\\dots,1).$$",
+  "image": null,
+  "choices": null,
+  "answer": "After $m$ steps the $i$-th entry is $\\prod_{j=0}^{m}x_{i+j}^{\\binom mj}$; for $m=n=2^k$ all middle binomial coefficients are even, leaving $x_ix_{i+n}=x_i^2=1$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Binomial exponents",
+    "body": "Read indices modulo $n$. Let $x^{(m)}$ be the tuple after $m$ operations.\n\n**Claim.** $x^{(m)}_i=\\displaystyle\\prod_{j=0}^{m}x_{i+j}^{\\binom mj}$ for all $i$ and $m\\ge0$.\n\nThis holds for $m=0$. If it holds for $m$, then\n$$x^{(m+1)}_i=x^{(m)}_ix^{(m)}_{i+1}=\\prod_{j=0}^{m}x_{i+j}^{\\binom mj}\\prod_{j=1}^{m+1}x_{i+j}^{\\binom m{j-1}}=\\prod_{j=0}^{m+1}x_{i+j}^{\\binom{m+1}{j}}$$\nby Pascal's rule, proving the claim.\n\n**Middle coefficients of row $2^k$ are even.** For $0<j<2^k$, $\\binom{2^k}{j}=\\frac{2^k}{j}\\binom{2^k-1}{j-1}$, and $v_2(j)<k$, so $\\binom{2^k}{j}$ is even.\n\n**Conclusion.** Take $m=n=2^k$. Since each $x_t=\\pm1$, factors with even exponent equal $1$, so\n$$x^{(n)}_i=x_i^{\\binom n0}\\,x_{i+n}^{\\binom nn}=x_i\\cdot x_{i+n}=x_i^2=1.$$\nSo after $n=2^k$ operations the tuple is $(1,1,\\dots,1)$. ∎"
+   }
+  ],
+  "topics": [
+   "sequences-series",
+   "counting"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "irmo-2009-05",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 1 (9 May 2009)",
+   "year": 2009,
+   "number": 5,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Suppose $a,b,c$ are real numbers such that $a+b+c=0$ and $a^2+b^2+c^2=1$. Prove that\n$$a^2b^2c^2\\le\\frac{1}{54},$$\nand determine the cases of equality.",
+  "image": null,
+  "choices": null,
+  "answer": "With $u=c^2\\in[0,\\frac23]$ one gets $a^2b^2c^2=u(u-\\frac12)^2$ and $u(u-\\frac12)^2-\\frac1{54}=(u-\\frac16)^2(u-\\frac23)\\le0$. Equality iff $(a,b,c)$ is a permutation of $\\pm(\\frac1{\\sqrt6},\\frac1{\\sqrt6},-\\frac2{\\sqrt6})$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Reduce to one variable",
+    "body": "From $a+b=-c$ and $a^2+b^2=1-c^2$:\n$$ab=\\frac{(a+b)^2-(a^2+b^2)}{2}=\\frac{c^2-(1-c^2)}{2}=c^2-\\frac12.$$\nSo $a,b$ are the real roots of $t^2+ct+c^2-\\frac12=0$, whose discriminant must be nonnegative: $c^2-4c^2+2\\ge0$, i.e. $c^2\\le\\frac23$.\n\nPut $u=c^2\\in[0,\\frac23]$. Then $a^2b^2c^2=u\\left(u-\\frac12\\right)^2$, and\n$$u\\left(u-\\tfrac12\\right)^2-\\frac1{54}=u^3-u^2+\\frac u4-\\frac1{54}=\\left(u-\\tfrac16\\right)^2\\left(u-\\tfrac23\\right)\\le0,$$\nwhich proves $a^2b^2c^2\\le\\frac1{54}$.\n\n**Equality** holds iff $u=\\frac16$ or $u=\\frac23$.\n- $u=\\frac23$: the discriminant is $0$, so $a=b=-\\frac c2$ with $c=\\pm\\frac{2}{\\sqrt6}$.\n- $u=\\frac16$: $c=\\pm\\frac1{\\sqrt6}$, $ab=-\\frac13$, $a+b=-c$. For $c=\\frac1{\\sqrt6}$ the roots of $t^2+\\frac{t}{\\sqrt6}-\\frac13=0$ are $\\frac1{\\sqrt6}$ and $-\\frac2{\\sqrt6}$; for $c=-\\frac1{\\sqrt6}$ they are the negatives.\n\nSo equality holds exactly when $(a,b,c)$ is a permutation of $\\left(\\frac1{\\sqrt6},\\frac1{\\sqrt6},-\\frac2{\\sqrt6}\\right)$ or of $\\left(-\\frac1{\\sqrt6},-\\frac1{\\sqrt6},\\frac2{\\sqrt6}\\right)$. ∎"
+   },
+   {
+    "title": "Discriminant of the cubic",
+    "body": "Since $ab+bc+ca=\\frac{(a+b+c)^2-(a^2+b^2+c^2)}{2}=-\\frac12$, the numbers $a,b,c$ are the roots of\n$$t^3-\\tfrac12t-p,\\qquad p=abc.$$\nA cubic $t^3+Pt+Q$ has three real roots iff its discriminant $-4P^3-27Q^2$ is $\\ge0$. Here this is $\\frac12-27p^2\\ge0$, i.e. $p^2\\le\\frac1{54}$, with equality iff the cubic has a repeated root, i.e. two of $a,b,c$ are equal. With $a=b$, $c=-2a$, $6a^2=1$ this gives the equality cases above. ∎"
+   }
+  ],
+  "topics": [
+   "inequalities",
+   "algebra"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "irmo-2009-06",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 2 (9 May 2009)",
+   "year": 2009,
+   "number": 6,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $p(x)$ be a polynomial with rational coefficients. Prove that there exists a positive integer $n$ such that the polynomial $q(x)$ defined by\n$$q(x)=p(x+n)-p(x)$$\nhas integer coefficients.",
+  "image": null,
+  "choices": null,
+  "answer": "Write $p=\\frac1DP$ with $P\\in\\mathbb Z[x]$ and take $n=D$: every coefficient of $P(x+D)-P(x)$ is divisible by $D$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Clear denominators",
+    "body": "Let $D$ be a positive common denominator of the coefficients of $p$, so $p(x)=\\frac1D P(x)$ with $P(x)=\\sum_k c_kx^k$, $c_k\\in\\mathbb Z$. Take $n=D$. By the binomial theorem,\n$$(x+D)^k-x^k=\\sum_{j=1}^{k}\\binom kj D^j x^{k-j},$$\nand every coefficient here is an integer multiple of $D$. Hence\n$$q(x)=p(x+D)-p(x)=\\frac1D\\sum_k c_k\\big((x+D)^k-x^k\\big)=\\sum_k c_k\\sum_{j=1}^{k}\\binom kj D^{j-1}x^{k-j}$$\nhas integer coefficients. ∎"
+   }
+  ],
+  "topics": [
+   "polynomials",
+   "number-theory"
+  ],
+  "difficulty": 1,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "irmo-2009-07",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 2 (9 May 2009)",
+   "year": 2009,
+   "number": 7,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "numeric",
+  "prompt": "For any positive integer $n$ define\n$$E(n)=n(n+1)(2n+1)(3n+1)\\cdots(10n+1).$$\nFind the greatest common divisor of $E(1)$, $E(2)$, $E(3)$, $\\dots$, $E(2009)$.",
+  "image": null,
+  "choices": null,
+  "answer": "2310",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Which primes, and to which power",
+    "body": "Let $G$ be the gcd.\n\n**Every prime $p\\le11$ divides every $E(n)$.** If $p\\mid n$, then $p\\mid E(n)$. Otherwise $n$ is invertible mod $p$, and there is $k\\in\\{1,\\dots,p-1\\}$ with $k\\equiv -n^{-1}\\pmod p$, i.e. $p\\mid kn+1$. Since $p-1\\le10$, the factor $kn+1$ occurs in $E(n)$. So $2\\cdot3\\cdot5\\cdot7\\cdot11=2310$ divides $G$.\n\n**No other prime divides $G$.** $G\\mid E(1)=1\\cdot2\\cdot3\\cdots11=11!$, whose prime factors are $2,3,5,7,11$.\n\n**No square $p^2$ with $p\\le11$ divides $G$.** Take $n=p$ (note $p\\le2009$). In $E(p)=p\\prod_{k=1}^{10}(kp+1)$, every factor $kp+1\\equiv1\\pmod p$, so $p$ divides $E(p)$ exactly once and $p^2\\nmid G$.\n\nHence $G=2\\cdot3\\cdot5\\cdot7\\cdot11=2310$.\n\n**Answer: $2310$**"
+   }
+  ],
+  "topics": [
+   "number-theory"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "irmo-2009-08",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 2 (9 May 2009)",
+   "year": 2009,
+   "number": 8,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Find all pairs $(a,b)$ of positive integers, such that $(ab)^2-4(a+b)$ is the square of an integer.",
+  "image": null,
+  "choices": null,
+  "answer": "$(a,b)\\in\\{(1,5),(5,1),(2,2),(2,3),(3,2)\\}$",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Squeeze below $(ab)^2$",
+    "body": "Suppose $(ab)^2-4(a+b)=k^2$ with $k\\ge0$ an integer. By symmetry assume $a\\le b$.\n\nSince $a+b>0$, $k<ab$. Also $k^2\\equiv(ab)^2\\pmod 4$, so $k\\equiv ab\\pmod2$, hence $k\\le ab-2$. Then\n$$(ab)^2-4(a+b)=k^2\\le(ab-2)^2=(ab)^2-4ab+4,$$\nso $ab-a-b\\le1$, i.e. $(a-1)(b-1)\\le2$.\n\n- $a=1$: $b^2-4b-4=k^2$, i.e. $(b-2)^2-k^2=8$, so $(b-2-k)(b-2+k)=8$. The factors have the same parity and sum $2(b-2)$, so they are $2,4$ or $-4,-2$, giving $b-2=\\pm3$. With $b>0$, $b=5$ (and $k=1$).\n- $a=2$: $b-1\\le2$ and $b\\ge2$, so $b\\in\\{2,3\\}$: $16-16=0=0^2$ and $36-20=16=4^2$. Both work.\n- $a\\ge3$: $(a-1)(b-1)\\ge4>2$, impossible.\n\n**Answer:** $(a,b)=(1,5),(5,1),(2,2),(2,3),(3,2)$."
+   }
+  ],
+  "topics": [
+   "number-theory"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "irmo-2009-09",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 2 (9 May 2009)",
+   "year": 2009,
+   "number": 9,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "numeric",
+  "prompt": "At a strange party, each person knew exactly 22 others.\n\nFor any pair of people X and Y who knew one another, there was no other person at the party that they both knew.\n\nFor any pair of people X and Y who did not know one another, there were exactly 6 other people that they both knew.\n\nHow many people were at the party?",
+  "image": null,
+  "choices": null,
+  "answer": "100",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Double counting from one person",
+    "body": "Fix a person $X$. Let $F$ be the set of the $22$ people $X$ knows and $N$ the set of the other people (not $X$, not known to $X$).\n\nCount pairs $(Y,Z)$ with $Y\\in F$, $Z\\in N$ and $Y,Z$ acquainted.\n\n- Each $Y\\in F$ knows $22$ people. One is $X$. None is in $F$: if $Y$ knew $Y'\\in F$, then the acquainted pair $X,Y$ would both know $Y'$. So $Y$ knows exactly $21$ people of $N$, giving $22\\cdot21=462$ pairs.\n- Each $Z\\in N$ does not know $X$, so $X$ and $Z$ have exactly $6$ common acquaintances, all in $F$. This gives $6|N|$ pairs.\n\nHence $6|N|=462$, $|N|=77$, and the number of people is $1+22+77=100$. (Such a party exists: the Higman–Sims graph has exactly these parameters.)\n\n**Answer: $100$**"
+   }
+  ],
+  "topics": [
+   "graph-theory",
+   "counting"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "irmo-2009-10",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 2 (9 May 2009)",
+   "year": 2009,
+   "number": 10,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "In the triangle $ABC$ we have $|AB|<|AC|$. The bisectors of the angles at $B$ and $C$ meet $AC$ and $AB$ at $D$ and $E$ respectively. $BD$ and $CE$ intersect at the incentre $I$ of $\\triangle ABC$.\n\nProve that $\\angle BAC=60^\\circ$ if and only if $|IE|=|ID|$.",
+  "image": null,
+  "choices": null,
+  "answer": "By the sine rule in triangles $AEI$, $ADI$: $|IE|=|ID|$ iff $\\sin\\angle AEI=\\sin\\angle ADI$; with $\\angle AEI=180^\\circ-A-\\frac C2$, $\\angle ADI=180^\\circ-A-\\frac B2$ and $B\\ne C$, this means the two angles sum to $180^\\circ$, i.e. $A=60^\\circ$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Sine rule in the two small triangles",
+    "body": "Write $A,B,C$ for the angles of the triangle. Since $|AB|<|AC|$, we have $C<B$, so $B\\ne C$.\n\n**The angles at $E$ and $D$.** $E$ lies on $AB$ and $I$ lies on segment $CE$, so in triangle $AEC$:\n$$\\angle AEI=\\angle AEC=180^\\circ-A-\\tfrac C2,\\qquad\\text{and similarly}\\qquad \\angle ADI=180^\\circ-A-\\tfrac B2.$$\nAlso $\\angle EAI=\\angle DAI=\\frac A2$, since $AI$ bisects angle $A$.\n\n**Sine rule.** In triangles $AEI$ and $ADI$,\n$$|IE|=\\frac{|AI|\\sin\\frac A2}{\\sin\\angle AEI},\\qquad |ID|=\\frac{|AI|\\sin\\frac A2}{\\sin\\angle ADI}.$$\nSo $|IE|=|ID|$ iff $\\sin\\angle AEI=\\sin\\angle ADI$. For angles in $(0^\\circ,180^\\circ)$ this holds iff $\\angle AEI=\\angle ADI$ or $\\angle AEI+\\angle ADI=180^\\circ$.\n\n- $\\angle AEI=\\angle ADI$ means $\\frac C2=\\frac B2$, which is impossible.\n- $\\angle AEI+\\angle ADI=180^\\circ$ means $360^\\circ-2A-\\frac{B+C}{2}=180^\\circ$. With $B+C=180^\\circ-A$ this is $180^\\circ-2A-90^\\circ+\\frac A2=0$, i.e. $A=60^\\circ$.\n\nTherefore $|IE|=|ID|$ if and only if $\\angle BAC=60^\\circ$. ∎"
+   },
+   {
+    "title": "Concyclic points (for the direction $A=60^\\circ\\Rightarrow|IE|=|ID|$)",
+    "body": "$\\angle EID=\\angle BIC=180^\\circ-\\frac B2-\\frac C2=90^\\circ+\\frac A2$. If $A=60^\\circ$ then $\\angle EID=120^\\circ$ and $\\angle EAD+\\angle EID=180^\\circ$, so $A,E,I,D$ are concyclic. In this circle the chords $IE$ and $ID$ subtend the equal angles $\\angle EAI=\\angle IAD=30^\\circ$ at $A$, so $|IE|=|ID|$. ∎"
+   }
+  ],
+  "topics": [
+   "geometry",
+   "trigonometry"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ }
+]

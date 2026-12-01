@@ -1,0 +1,299 @@
+[
+  {
+    "id": "bamo-bamo8-2009-1",
+    "bank": "bamo",
+    "source": {
+      "contest": "BAMO",
+      "paper": "BAMO-8 2009",
+      "year": 2009,
+      "number": 1,
+      "url": "https://www.bamo.org/archives/problems_and_solutions/"
+    },
+    "grade": "6-8",
+    "points": null,
+    "timeMinutes": null,
+    "type": "numeric",
+    "prompt": "A square grid of $16$ dots (see the figure) contains the corners of nine $1\\times1$ squares, four $2\\times2$ squares, and one $3\\times3$ square, for a total of $14$ squares whose sides are parallel to the sides of the grid. What is the smallest possible number of dots you can remove so that, after removing those dots, each of the $14$ squares is missing at least one corner?\n\nJustify your answer by showing both that the number of dots you claim is sufficient and by explaining why no smaller number of dots will work.",
+    "image": "qimages/bamo/bamo8-2009/q1.webp",
+    "choices": null,
+    "answer": "4",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Corner squares and an example",
+        "body": "**At least $4$ are needed.** The four $1\\times1$ squares in the corners of the grid have no dot in common, and each of them must lose a corner. So at least $4$ dots must be removed.\n\n**$4$ are enough.** Label the dots by (row, column) with rows and columns $1$ to $4$. Remove the two opposite corners $(1,1)$ and $(4,4)$ and the two center dots $(2,3)$ and $(3,2)$ on the other diagonal:\n```\nx . . .\n. . x .\n. x . .\n. . . x\n```\nCheck every square (`x` = removed):\n\n- the $3\\times3$ square contains $(1,1)$;\n- the $2\\times2$ squares with top-left corners $(1,1)$, $(1,2)$, $(2,1)$, $(2,2)$ contain $(1,1)$, $(3,2)$, $(2,3)$, $(4,4)$ respectively;\n- each $1\\times1$ square touches one of the removed dots: the top row of small squares meets $(1,1)$, $(2,3)$, $(2,3)$; the middle row meets $(3,2)$, $(2,3)$, $(2,3)$; the bottom row meets $(3,2)$, $(3,2)$, $(4,4)$.\n\nSo every one of the $14$ squares is missing a corner.\n\n**Answer: $4$ dots**"
+      }
+    ],
+    "topics": [
+      "spatial",
+      "logic",
+      "counting"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "bamo-bamo8-2009-2",
+    "bank": "bamo",
+    "source": {
+      "contest": "BAMO",
+      "paper": "BAMO-8 2009",
+      "year": 2009,
+      "number": 2,
+      "url": "https://www.bamo.org/archives/problems_and_solutions/"
+    },
+    "grade": "6-8",
+    "points": null,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "The *Fibonacci sequence* is the list of numbers that begins $1, 2, 3, 5, 8, 13$ and continues with each subsequent number being the sum of the previous two.\n\nProve that for every positive integer $n$, when the first $n$ elements of the Fibonacci sequence are alternately added and subtracted, the result is an element of the sequence or the negative of an element of the sequence. For example, when $n=4$ we have\n$$1-2+3-5=-3,$$\nand $3$ is an element of the Fibonacci sequence.",
+    "image": null,
+    "choices": null,
+    "answer": "$F_1-F_2+\\cdots+(-1)^{n+1}F_n=(-1)^{n+1}F_{n-1}$ (with $F_0=1$), by telescoping or induction.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Telescoping",
+        "body": "Write $F_1=1$, $F_2=2$, $F_3=3,\\dots$ and set $F_0=1$. Then $F_k=F_{k-1}+F_{k-2}$ for every $k\\ge2$ (for $k=2$: $2=1+1$). Replace each term by the sum of the two before it. For example,\n$$1-2+3-5+8-13=1-(1+1)+(1+2)-(2+3)+(3+5)-(5+8),$$\nand after removing parentheses everything cancels in pairs except the last $-8$.\n\nIn general let $S_n=F_1-F_2+F_3-\\cdots+(-1)^{n+1}F_n$. We claim $S_n=(-1)^{n+1}F_{n-1}$ for all $n\\ge1$; since $F_{n-1}$ (with $F_0=1$) is always an element of the sequence, this proves the statement.\n\nBy induction: $S_1=1=F_0$. If $S_n=(-1)^{n+1}F_{n-1}$, then\n$$S_{n+1}=S_n+(-1)^{n+2}F_{n+1}=(-1)^{n}\\big(F_{n+1}-F_{n-1}\\big)=(-1)^{n}F_n=(-1)^{(n+1)+1}F_{n},$$\nusing $F_{n+1}=F_n+F_{n-1}$. \u220e\n\n(Check: $S_4=-F_3=-3$.)"
+      },
+      {
+        "title": "Pair the terms",
+        "body": "Group consecutive terms in pairs. Each pair $F_{2k-1}-F_{2k}=-F_{2k-2}$ (with $F_0=1$). So\n$$S_{2m}=-(F_0+F_2+F_4+\\cdots+F_{2m-2}).$$\nNow $F_0+F_2=1+2=3=F_3$, and if $F_0+F_2+\\cdots+F_{2k-2}=F_{2k-1}$, adding $F_{2k}$ gives $F_{2k-1}+F_{2k}=F_{2k+1}$. Hence $F_0+F_2+\\cdots+F_{2m-2}=F_{2m-1}$ and $S_{2m}=-F_{2m-1}$. For an odd number of terms, $S_{2m+1}=S_{2m}+F_{2m+1}=F_{2m+1}-F_{2m-1}=F_{2m}$ (and $S_1=1$). In all cases the result is $\\pm$ an element of the sequence. \u220e"
+      }
+    ],
+    "topics": [
+      "sequences-series",
+      "algebra"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "bamo-bamo8-2009-3",
+    "bank": "bamo",
+    "source": {
+      "contest": "BAMO",
+      "paper": "BAMO-8 2009",
+      "year": 2009,
+      "number": 3,
+      "url": "https://www.bamo.org/archives/problems_and_solutions/"
+    },
+    "grade": "6-8",
+    "points": null,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "There are many sets of two different positive integers $a$ and $b$, both less than $50$, such that $a^2$ and $b^2$ end in the same last two digits. For example, $35^2=1225$ and $45^2=2025$ both end in $25$. What are all possible values for the average of $a$ and $b$?\n\nFor the purposes of this problem, single-digit squares are considered to have a leading zero, so for example we consider $2^2$ to end with the digits $04$, not $4$.",
+    "image": null,
+    "choices": null,
+    "answer": "$10, 15, 20, 25, 30, 35, 40$",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Difference of squares",
+        "body": "Let $a<b<50$. The squares end in the same two digits exactly when $100\\mid b^2-a^2=(b-a)(b+a)$.\n\n**Parity.** The factors $b-a$ and $b+a$ have the same parity. If both were odd the product would be odd, so both are even: $a$ and $b$ have the same parity.\n\n**Divisibility by $25$.** Either $5$ divides both factors, or $25$ divides one of them.\n\n- If $25\\mid b+a$: since $3\\le b+a\\le 97$ and $b+a$ is even, $b+a=50$, giving average $25$.\n- If $25\\mid b-a$: since $0<b-a<49$, $b-a=25$, which is odd, impossible.\n- If $5$ divides both $b-a$ and $b+a$, then $5\\mid 2b$ and $5\\mid 2a$, so $a$ and $b$ are multiples of $5$ of the same parity.\n\n**Which pairs work.** Conversely, if $a,b$ are multiples of $5$ with the same parity, then $b-a$ and $b+a$ are multiples of $10$, so $100\\mid(b-a)(b+a)$; and if $b+a=50$, then $b-a$ is even and $(b-a)\\cdot 50$ is divisible by $100$.\n\nThe odd multiples of $5$ below $50$ are $5,15,25,35,45$; pairs of them have averages $10,15,20,25,30,35,40$. The even ones $10,20,30,40$ give averages $15,20,25,30,35$. Pairs with $a+b=50$ give $25$.\n\n**Answer: the possible averages are $10, 15, 20, 25, 30, 35, 40$.**"
+      }
+    ],
+    "topics": [
+      "number-theory"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "bamo-bamo8-2009-4",
+    "bank": "bamo",
+    "source": {
+      "contest": "BAMO",
+      "paper": "BAMO-8 2009",
+      "year": 2009,
+      "number": 4,
+      "url": "https://www.bamo.org/archives/problems_and_solutions/"
+    },
+    "grade": "6-8",
+    "points": null,
+    "timeMinutes": null,
+    "type": "numeric",
+    "prompt": "Seven congruent line segments are connected together at their endpoints as shown in the figure below at the left. By raising point $E$ the linkage can be made taller, as shown in the figure below and to the right. Continuing to raise $E$ in this manner, it is possible to use the linkage to make $A$, $C$, $F$, and $E$ collinear, while simultaneously making $B$, $G$, $D$, and $E$ collinear, thereby constructing a new triangle $ABE$.\n\nProve that a regular polygon with center $E$ can be formed from a number of copies of this new triangle $ABE$, joined together at point $E$, and without overlapping interiors. Also find the number of sides of this polygon and justify your answer.",
+    "image": "qimages/bamo/bamo8-2009/q4.webp",
+    "choices": null,
+    "answer": "14",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Chase the angles",
+        "body": "In the final position the points lie in the order $E,F,C,A$ on one line and $E,D,G,B$ on the other, and\n$$ED=EF=FG=DC=CB=GA=AB.$$\nLet $x=\\angle AEB$.\n\n1. Triangle $EDC$ is isosceles with $DE=DC$, so $\\angle DCE=\\angle DEC=x$. Likewise $FE=FG$ gives $\\angle FGE=x$.\n2. $\\angle BDC$ is an exterior angle of triangle $EDC$, so $\\angle BDC=x+x=2x$. Likewise $\\angle AFG=2x$ (exterior angle of triangle $EFG$).\n3. Triangle $CDB$ is isosceles with $CD=CB$, so $\\angle CBD=\\angle CDB=2x$. Likewise $GF=GA$ gives $\\angle GAF=2x$.\n4. $\\angle BGA$ is an exterior angle of triangle $EGA$, so $\\angle BGA=\\angle GEA+\\angle GAE=x+2x=3x$. Likewise $\\angle ACB=3x$ (exterior angle of triangle $ECB$).\n5. Triangle $AGB$ is isosceles with $AG=AB$, so $\\angle ABE=\\angle ABG=\\angle AGB=3x$. Likewise $BC=BA$ gives $\\angle BAE=\\angle BAC=\\angle BCA=3x$.\n\nSo triangle $ABE$ has base angles $3x$ at $A$ and $B$, hence $EA=EB$, and $x+3x+3x=180^\\circ$, so $x=\\frac{180^\\circ}{7}$.\n\n**The polygon.** Place $14$ copies of triangle $ABE$ around $E$, each obtained from the previous one by rotating by $x$ about $E$, so that consecutive copies share a side through $E$. Since $14x=360^\\circ$, they fit exactly around $E$ without overlapping. All the outer vertices are at distance $EA=EB$ from $E$ and are equally spaced by the angle $x$, and all outer sides equal $AB$; so they form a regular $14$-gon with center $E$.\n\n**Answer: a regular $14$-gon**"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "bamo-bamo12-2009-3",
+    "bank": "bamo",
+    "source": {
+      "contest": "BAMO",
+      "paper": "BAMO-12 2009",
+      "year": 2009,
+      "number": 3,
+      "url": "https://www.bamo.org/archives/problems_and_solutions/"
+    },
+    "grade": "9-12",
+    "points": null,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "There are many sets of two different positive integers $a$ and $b$, both less than $50$, such that $a^2$ and $b^2$ end in the same last two digits. For example, $35^2=1225$ and $45^2=2025$ both end in $25$. What are all possible values for the average of $a$ and $b$?\n\nFor the purposes of this problem, single-digit squares are considered to have a leading zero, so for example we consider $2^2$ to end with the digits $04$, not $4$.",
+    "image": null,
+    "choices": null,
+    "answer": "$10, 15, 20, 25, 30, 35, 40$",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [],
+    "topics": [
+      "number-theory"
+    ],
+    "difficulty": 2,
+    "duplicateOf": "bamo-bamo8-2009-3",
+    "reviewNote": null
+  },
+  {
+    "id": "bamo-bamo12-2009-4",
+    "bank": "bamo",
+    "source": {
+      "contest": "BAMO",
+      "paper": "BAMO-12 2009",
+      "year": 2009,
+      "number": 4,
+      "url": "https://www.bamo.org/archives/problems_and_solutions/"
+    },
+    "grade": "9-12",
+    "points": null,
+    "timeMinutes": null,
+    "type": "numeric",
+    "prompt": "Seven congruent line segments are connected together at their endpoints as shown in the figure below at the left. By raising point $E$ the linkage can be made taller, as shown in the figure below and to the right. Continuing to raise $E$ in this manner, it is possible to use the linkage to make $A$, $C$, $F$, and $E$ collinear, while simultaneously making $B$, $G$, $D$, and $E$ collinear, thereby constructing a new triangle $ABE$.\n\nProve that a regular polygon with center $E$ can be formed from a number of copies of this new triangle $ABE$, joined together at point $E$, and without overlapping interiors. Also find the number of sides of this polygon and justify your answer.",
+    "image": null,
+    "choices": null,
+    "answer": "14",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 2,
+    "duplicateOf": "bamo-bamo8-2009-4",
+    "reviewNote": null
+  },
+  {
+    "id": "bamo-bamo12-2009-5",
+    "bank": "bamo",
+    "source": {
+      "contest": "BAMO",
+      "paper": "BAMO-12 2009",
+      "year": 2009,
+      "number": 5,
+      "url": "https://www.bamo.org/archives/problems_and_solutions/"
+    },
+    "grade": "9-12",
+    "points": null,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "A set $S$ of positive integers is called *magic* if for any two distinct members of $S$, $i$ and $j$,\n$$\\frac{i+j}{\\mathrm{GCD}(i,j)}$$\nis also a member of $S$. The GCD, or greatest common divisor, of two positive integers is the largest integer that divides evenly into both of them; for example, $\\mathrm{GCD}(36,80)=4$.\n\nFind and describe all finite magic sets.",
+    "image": null,
+    "choices": null,
+    "answer": "The one-element sets $\\{i\\}$ and the two-element sets $\\{i,\\,i^2-i\\}$ with $i\\ge3$ (and, vacuously, the empty set).",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Smallest elements",
+        "body": "**These sets are magic.** A set with at most one element has no two distinct members, so it is magic. For $S=\\{i,i^2-i\\}$ with $i\\ge3$ (so $i^2-i>i$), $\\mathrm{GCD}(i,i(i-1))=i$ and $\\frac{i+i^2-i}{i}=i\\in S$.\n\n**No others.** Let $S$ be a finite magic set with at least two elements.\n\n*No two members are coprime.* If $\\mathrm{GCD}(i,j)=1$, then $i+j\\in S$; also $\\mathrm{GCD}(j,i+j)=\\mathrm{GCD}(j,i)=1$ and $i+j\\ne j$, so $i+2j\\in S$; repeating, $i+kj\\in S$ for every $k\\ge1$, and $S$ is infinite. So every GCD of two members is at least $2$.\n\n*The two smallest members.* Let $i<j$ be the two smallest members and $g=\\mathrm{GCD}(i,j)\\ge2$. Then $\\frac{i+j}{g}\\le\\frac{i+j}{2}<j$ is a member smaller than $j$, so it equals $i$: $i+j=gi$. Hence $i\\mid j$, so $g=i$ and $j=i^2-i$. As $j>i$, $i\\ge3$.\n\n*No third member.* Suppose $S$ has another member and let $n$ be the smallest member greater than $j$; the only members below $n$ are $i$ and $j$. Let $d=\\mathrm{GCD}(i,n)$, so $2\\le d\\le i$. Then\n$$\\frac{i+n}{d}\\le\\frac{i+n}{2}<n\\qquad\\text{and}\\qquad \\frac{i+n}{d}\\ge\\frac{i+n}{i}=1+\\frac ni>1+\\frac ji=i.$$\nSo $\\frac{i+n}{d}=j$, i.e. $n=d\\,i(i-1)-i$. Then $i\\mid n$, so $d=i$ and $n=i^3-i^2-i=i(i^2-i-1)$.\n\nNow $j=i(i-1)$ and $i^2-i-1=i(i-1)-1$ is coprime to $i-1$, so $\\mathrm{GCD}(j,n)=i$ and\n$$\\frac{j+n}{i}=(i-1)+(i^2-i-1)=i^2-2.$$\nSince $n-(i^2-2)=(i-2)(i^2-1)>0$, the member $i^2-2$ is less than $n$, so it equals $i$ or $j=i^2-i$. Both give $i=2$, contradicting $i\\ge3$.\n\nHence a finite magic set with at least two elements is exactly $\\{i,i^2-i\\}$ with $i\\ge3$.\n\n**Answer:** all sets with one element, and the sets $\\{i,\\,i^2-i\\}$ for $i\\ge3$ (for example $\\{3,6\\}$, $\\{4,12\\}$). \u220e"
+      }
+    ],
+    "topics": [
+      "number-theory"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "bamo-bamo12-2009-6",
+    "bank": "bamo",
+    "source": {
+      "contest": "BAMO",
+      "paper": "BAMO-12 2009",
+      "year": 2009,
+      "number": 6,
+      "url": "https://www.bamo.org/archives/problems_and_solutions/"
+    },
+    "grade": "9-12",
+    "points": null,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "At the start of this problem, six frogs are sitting at each of the six vertices of a regular hexagon, one frog per vertex. Every minute, we choose a frog to jump over another frog using one of the two rules illustrated below. If a frog at point $F$ jumps over a frog at point $P$, the frog will land at point $F'$ such that $F$, $P$, and $F'$ are collinear and:\n\n- using Rule 1, $F'P=2FP$.\n- using Rule 2, $F'P=FP/2$.\n\nIt is up to us to choose which frog to take the leap and which frog to jump over.\n\n(a) If we only use Rule 1, is it possible for some frog to land at the center of the original hexagon after a finite amount of time?\n\n(b) If both Rule 1 and Rule 2 are allowed (freely choosing which rule to use, which frog to jump, and which frog it jumps over), is it possible for some frog to land at the center of the original hexagon after a finite amount of time?",
+    "image": "qimages/bamo/bamo12-2009/q6.webp",
+    "choices": null,
+    "answer": "(a) No. (b) No. In oblique coordinates with the center at $(0,0)$ and the vertices at $(\\pm1,0),(0,\\pm1),\\pm(1,1)$, every jump moves a frog by $3$ times a (dyadic) vector, so each frog's coordinates stay fixed modulo $3$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Coordinates modulo 3",
+        "body": "Use axes at $120^\\circ$ with the center of the hexagon at the origin, so the frogs start at\n$$(1,0),\\ (0,1),\\ (1,1),\\ (-1,0),\\ (0,-1),\\ (-1,-1).$$\nEvery starting position has a coordinate equal to $\\pm1$.\n\n**The jumps.** If a frog at $F$ jumps over a frog at $P$:\n\n- Rule 1: $F'=P+2(P-F)$, so $F'-F=3(P-F)$;\n- Rule 2: $F'=P+\\tfrac12(P-F)$, so $F'-F=\\tfrac32(P-F)$.\n\nStarting from integer coordinates, all coordinates ever reached are *dyadic* rationals $m/2^k$ ($m$ an integer, $k\\ge0$), since Rule 2 only introduces halves.\n\nCall two dyadic numbers $u,v$ *congruent* if $u-v=3t$ for some dyadic $t$. This is an equivalence relation, and every jump changes each coordinate of the jumping frog by $3$ times a dyadic number (by $3(p-f)$ or $3\\cdot\\frac{p-f}{2}$). So each coordinate of each frog stays congruent to its starting value forever.\n\n**The center is unreachable.** Suppose a frog reaches $(0,0)$. One of its starting coordinates is $\\pm1$, so $\\pm1$ would be congruent to $0$: $1=3\\cdot\\frac{m}{2^k}$, i.e. $2^k=3m$, which is impossible because $3\\nmid 2^k$.\n\n**(a)** No. **(b)** No. (Part (a) is the special case of only Rule 1 jumps, where all coordinates stay integers and change by multiples of $3$.) \u220e"
+      }
+    ],
+    "topics": [
+      "geometry",
+      "number-theory",
+      "games"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "bamo-bamo12-2009-7",
+    "bank": "bamo",
+    "source": {
+      "contest": "BAMO",
+      "paper": "BAMO-12 2009",
+      "year": 2009,
+      "number": 7,
+      "url": "https://www.bamo.org/archives/problems_and_solutions/"
+    },
+    "grade": "9-12",
+    "points": null,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $\\triangle ABC$ be an acute triangle with angles $\\alpha$, $\\beta$, and $\\gamma$. Prove that\n$$\\frac{\\cos\\alpha}{\\cos(\\beta-\\gamma)}+\\frac{\\cos\\beta}{\\cos(\\gamma-\\alpha)}+\\frac{\\cos\\gamma}{\\cos(\\alpha-\\beta)}\\ge\\frac32.$$",
+    "image": null,
+    "choices": null,
+    "answer": "With $x=\\tan\\alpha$ etc. ($x+y+z=xyz=S$), $\\frac{\\cos\\alpha}{\\cos(\\beta-\\gamma)}=\\frac{yz-1}{yz+1}=\\frac{S-x}{S+x}$, and $\\sum\\frac{S-x}{S+x}=2S\\sum\\frac1{S+x}-3\\ge\\frac{18S}{4S}-3=\\frac32$ by AM-HM.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Tangent substitution and AM-HM",
+        "body": "Since the triangle is acute, $x=\\tan\\alpha$, $y=\\tan\\beta$, $z=\\tan\\gamma$ are positive.\n\n**Rewrite each term.** Since $\\alpha=180^\\circ-(\\beta+\\gamma)$,\n$$\\frac{\\cos\\alpha}{\\cos(\\beta-\\gamma)}=\\frac{-\\cos(\\beta+\\gamma)}{\\cos(\\beta-\\gamma)}=\\frac{\\sin\\beta\\sin\\gamma-\\cos\\beta\\cos\\gamma}{\\sin\\beta\\sin\\gamma+\\cos\\beta\\cos\\gamma}=\\frac{yz-1}{yz+1},$$\ndividing numerator and denominator by $\\cos\\beta\\cos\\gamma>0$. Similarly for the other two terms.\n\n**The tangent identity.** From $\\tan\\gamma=-\\tan(\\alpha+\\beta)=-\\frac{x+y}{1-xy}$ (note $xy\\ne1$ because $\\alpha+\\beta\\ne90^\\circ$) we get $z(1-xy)=-(x+y)$, i.e.\n$$x+y+z=xyz=:S>0.$$\n\n**Simplify.** Multiplying numerator and denominator of $\\frac{yz-1}{yz+1}$ by $x$ gives $\\frac{S-x}{S+x}$, so the left side equals\n$$\\sum\\frac{S-x}{S+x}=\\sum\\Big(\\frac{2S}{S+x}-1\\Big)=2S\\Big(\\frac1{S+x}+\\frac1{S+y}+\\frac1{S+z}\\Big)-3.$$\n\n**AM-HM.** For positive numbers, $\\frac1p+\\frac1q+\\frac1r\\ge\\frac{9}{p+q+r}$. With $p+q+r=3S+(x+y+z)=4S$:\n$$\\sum\\frac{S-x}{S+x}\\ \\ge\\ 2S\\cdot\\frac{9}{4S}-3=\\frac92-3=\\frac32.$$\nEquality holds when $x=y=z$, i.e. for the equilateral triangle. \u220e"
+      }
+    ],
+    "topics": [
+      "trigonometry",
+      "inequalities"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  }
+]

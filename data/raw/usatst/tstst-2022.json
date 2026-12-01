@@ -1,0 +1,312 @@
+[
+  {
+    "id": "usatst-tstst-2022-01",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2022",
+      "year": 2022,
+      "number": 1,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2022.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $n$ be a positive integer. Find the smallest positive integer $k$ such that for any set $S$ of $n$ points in the interior of the unit square, there exists a set of $k$ rectangles such that the following hold:\n- The sides of each rectangle are parallel to the sides of the unit square.\n- Each point in $S$ is *not* in the interior of any rectangle.\n- Each point in the interior of the unit square but *not* in $S$ is in the interior of at least one of the $k$ rectangles.\n\n(The interior of a polygon does not contain its boundary.)",
+    "image": null,
+    "choices": null,
+    "answer": "$k = 2n+2$ (points on the diagonal with four nearby test points each force $2n+2$; column strips plus thin horizontal bridges achieve it).",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Lower bound by test points, upper bound by columns",
+        "body": "The answer is $k = 2n + 2$. Equivalently: $(0,1)^2 \\setminus S$ is always a union of $2n+2$ open axis-parallel rectangles, and sometimes not of fewer. All rectangles below are open and must avoid $S$.\n\n**Lower bound.** Let $S = \\{(s_1,s_1), \\dots, (s_n,s_n)\\}$ with $0 < s_1 < \\dots < s_n < 1$, and let $\\varepsilon > 0$ be smaller than a third of every gap $s_{i+1} - s_i$ and of $s_1$, $1 - s_n$. Let $S'$ consist of the $4n$ points $(s_i \\pm \\varepsilon, s_i)$, $(s_i, s_i \\pm \\varepsilon)$; they must all be covered.\n\nLet $R$ be an open rectangle avoiding $S$. If $R$ contains two points of $S'$, the smallest box containing them lies in $R$ (rectangles are convex and axis-parallel). Two points of $S'$ near the same $s_i$ span a box containing $(s_i,s_i)$, so $R$ contains at most one point near each $s_i$. If $R$ contained points near $s_i$, $s_j$, $s_l$ with $i < j < l$, its $x$- and $y$-ranges would both contain $s_j$, so $(s_j,s_j) \\in R$. Hence $R$ contains at most $2$ points of $S'$. Moreover, if $R$ contains $(s_1 - \\varepsilon, s_1)$ and a point near some $s_j$, $j > 1$, then its $x$-range contains $s_1$ and its $y$-range contains $s_1$, so $(s_1,s_1) \\in R$; the same holds for $(s_1, s_1 - \\varepsilon)$, $(s_n + \\varepsilon, s_n)$ and $(s_n, s_n + \\varepsilon)$. So these four points need four separate rectangles covering nothing else of $S'$, and the other $4n - 4$ points need at least $2n - 2$ more rectangles: $k \\ge 2n + 2$.\n\n**Upper bound.** By symmetry assume the number of distinct $y$-coordinates in $S$ is at least the number $m$ of distinct $x$-coordinates $x_1 < \\dots < x_m$; put $x_0 = 0$, $x_{m+1} = 1$, and let $Y_i$ be the set of $y$-coordinates of points of $S$ with $x$-coordinate $x_i$. Take\n- $(0, x_1) \\times (0,1)$ and $(x_m, 1) \\times (0,1)$;\n- for each $1 \\le i \\le m$, the $|Y_i| + 1$ rectangles $(x_{i-1}, x_{i+1}) \\times J$, where $J$ runs over the open intervals forming $(0,1) \\setminus Y_i$.\n\nThese are $2 + \\sum(|Y_i| + 1) = n + m + 2$ rectangles, and they avoid $S$ (the only points of $S$ with $x \\in (x_{i-1}, x_{i+1})$ have $x = x_i$ and $y \\in Y_i$). A point $(x,y) \\notin S$ is covered unless $x_i < x < x_{i+1}$ and $y \\in Y_i \\cap Y_{i+1}$ for some $i$, i.e. it lies on the open segment between two points of $S$ with the same $y$-coordinate in adjacent columns. For each $y$-value carried by $r$ points of $S$ there are at most $r - 1$ such segments, so in total at most $n - (\\text{number of distinct } y) \\le n - m$ segments. Cover each by a thin rectangle $(x_i, x_{i+1}) \\times (y - \\delta, y + \\delta)$, which contains no point of $S$. The total is at most $(n + m + 2) + (n - m) = 2n + 2$.\n\n**Answer:** $k = 2n + 2$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry",
+      "counting"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2022-02",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2022",
+      "year": 2022,
+      "number": 2,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2022.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $ABC$ be a triangle. Let $\\theta$ be a fixed angle for which\n$$\\theta < \\frac12 \\min(\\angle A, \\angle B, \\angle C).$$\nPoints $S_A$ and $T_A$ lie on segment $BC$ such that $\\angle BAS_A = \\angle T_AAC = \\theta$. Let $P_A$ and $Q_A$ be the feet from $B$ and $C$ to $\\overline{AS_A}$ and $\\overline{AT_A}$ respectively. Then $\\ell_A$ is defined as the perpendicular bisector of $\\overline{P_AQ_A}$.\n\nDefine $\\ell_B$ and $\\ell_C$ analogously by repeating this construction two more times (using the same value of $\\theta$). Prove that $\\ell_A$, $\\ell_B$, and $\\ell_C$ are concurrent or all parallel.",
+    "image": null,
+    "choices": null,
+    "answer": "$P_A = A + \\kappa(B-A)$, $Q_A = A + \\bar\\kappa(C-A)$ with $\\kappa = \\cos\\theta\\,e^{i\\theta}$; the functions $g_X(Z) = |Z-P_X|^2 - |Z-Q_X|^2$ satisfy $g_A + g_B + g_C \\equiv 0$, which forces concurrency or parallelism.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Complex numbers: the three power differences sum to zero",
+        "body": "Use complex numbers and orient $ABC$ counterclockwise. Since $\\theta < 90^\\circ$, $P_A$ lies on ray $AS_A$ with $AP_A = AB\\cos\\theta$, and ray $AS_A$ is ray $AB$ turned by $\\theta$ towards $AC$, i.e. counterclockwise. Similarly $AQ_A = AC\\cos\\theta$ along ray $AC$ turned clockwise by $\\theta$. With $\\kappa = \\cos\\theta\\, e^{i\\theta}$:\n$$P_A = A + \\kappa(B - A), \\qquad Q_A = A + \\bar\\kappa(C - A).$$\nRelabelling $A \\to B \\to C \\to A$ preserves orientation, so $P_B = B + \\kappa(C-B)$, $Q_B = B + \\bar\\kappa(A - B)$, $P_C = C + \\kappa(A - C)$, $Q_C = C + \\bar\\kappa(B - C)$.\n\nFor $X \\in \\{A, B, C\\}$ define the real function\n$$g_X(Z) = |Z - P_X|^2 - |Z - Q_X|^2,$$\nso $\\ell_X = \\{Z : g_X(Z) = 0\\}$. Writing $w = Z - A$,\n$$g_A(Z) = |\\kappa|^2\\big(|B-A|^2 - |C-A|^2\\big) - 2\\,\\mathrm{Re}\\big[\\bar w\\,\\kappa(B-A)\\big] + 2\\,\\mathrm{Re}\\big[\\bar w\\,\\bar\\kappa(C-A)\\big].$$\nSum the three cyclic versions:\n- the terms $|\\kappa|^2(|B-A|^2 - |C-A|^2)$ cancel cyclically;\n- the terms containing $\\bar Z$ give $-2\\mathrm{Re}\\big[\\bar Z\\kappa\\sum(B-A)\\big] + 2\\mathrm{Re}\\big[\\bar Z\\bar\\kappa\\sum(C-A)\\big] = 0$, since both cyclic sums vanish;\n- the remaining terms are $2\\mathrm{Re}[\\kappa W] - 2\\mathrm{Re}[\\bar\\kappa W']$ with $W = \\sum \\bar A(B - A)$ and $W' = \\sum \\bar A(C - A)$. Here $W' = \\bar A C + \\bar B A + \\bar C B - \\sum|A|^2 = \\overline{W}$, so $\\mathrm{Re}[\\bar\\kappa W'] = \\mathrm{Re}[\\overline{\\kappa W}] = \\mathrm{Re}[\\kappa W]$ and these cancel too.\n\nHence\n$$g_A(Z) + g_B(Z) + g_C(Z) = 0 \\quad \\text{for every } Z.$$\nEach $g_X$ has the form $-2\\mathrm{Re}[\\bar Z u_X] + c_X$ with $u_X = P_X - Q_X \\ne 0$, and $\\ell_X$ is perpendicular to $u_X$; the identity gives $u_A + u_B + u_C = 0$.\n\n- If $\\ell_A$ and $\\ell_B$ meet at a point $Z_0$, then $g_C(Z_0) = -g_A(Z_0) - g_B(Z_0) = 0$, so $Z_0 \\in \\ell_C$: the lines concur.\n- If $\\ell_A \\parallel \\ell_B$, then $u_A \\parallel u_B$, so $u_C = -u_A - u_B$ is parallel to them as well, and all three lines are parallel.\n\n∎"
+      },
+      {
+        "title": "Midpoint of $BC$ and trig Ceva",
+        "body": "Let $X$, $Y$ be the feet from $C$ to line $AP_A$ and from $B$ to line $AQ_A$, and let $M_A, M_B, M_C$ be the midpoints of $BC, CA, AB$. With signed lengths along the lines,\n$$AP_A\\cdot AX = AB\\cos\\theta\\cdot AC\\cos(A - \\theta) = AQ_A \\cdot AY,$$\nso $P_A, X, Q_A, Y$ are concyclic. $P_A, X$ are the projections of $B, C$ onto one line, so the perpendicular bisector of $P_AX$ passes through $M_A$; likewise for $Q_AY$. Hence $M_A$ is the center of this circle, and $\\ell_A$ passes through $M_A$.\n\nAlso $P_A, Y$ lie on the circle with diameter $AB$ (center $M_C$) and $M_AP_A = M_AY$, so $M_AM_C \\perp P_AY$; similarly $M_AM_B \\perp Q_AX$. As $\\ell_A \\perp P_AQ_A$,\n$$\\frac{\\sin\\angle(M_AM_C, \\ell_A)}{\\sin\\angle(\\ell_A, M_AM_B)} = \\frac{\\sin\\angle YP_AQ_A}{\\sin\\angle P_AQ_AX} = \\frac{YQ_A}{P_AX} = \\frac{BC\\,|\\cos(C + \\theta)|}{BC\\,|\\cos(B + \\theta)|},$$\nusing the law of sines in the circle and that $YQ_A$, $P_AX$ are the projections of $BC$ onto lines making angles $C + \\theta$ and $B + \\theta$ with $BC$. Multiplying the three cyclic ratios gives $1$, so by the (signed) trigonometric Ceva theorem in triangle $M_AM_BM_C$, the lines $\\ell_A, \\ell_B, \\ell_C$ through its vertices are concurrent or all parallel. ∎"
+      }
+    ],
+    "topics": [
+      "geometry",
+      "complex-numbers"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2022-03",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2022",
+      "year": 2022,
+      "number": 3,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2022.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Determine all positive integers $N$ for which there exists a strictly increasing sequence of positive integers $s_0 < s_1 < s_2 < \\cdots$ satisfying the following properties:\n- the sequence $s_1 - s_0,\\ s_2 - s_1,\\ s_3 - s_2, \\ldots$ is periodic; and\n- $s_{s_n} - s_{s_{n-1}} \\le N < s_{1 + s_n} - s_{s_{n-1}}$ for all positive integers $n$.",
+    "image": null,
+    "choices": null,
+    "answer": "Exactly the $N$ with $t^2 \\le N < t^2 + t$ for some positive integer $t$ (then $s_n = tn + 1$ works; conversely $t = (s_p - s_0)/p$ for the minimal period $p$).",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Residues of $s_n$ modulo the period",
+        "body": "The answer: all $N$ with $t^2 \\le N < t^2 + t$ for some positive integer $t$.\n\n**Construction.** For such $N$ take $s_n = tn + 1$. Then $s_{s_n} - s_{s_{n-1}} = t(s_n - s_{n-1}) = t^2 \\le N$ and $s_{1+s_n} - s_{s_{n-1}} = t^2 + t > N$.\n\n**Necessity.** Let $a_n = s_n - s_{n-1}$ ($n \\ge 1$) and let $p$ be its minimal period. For $k \\ge 0$ let $f(k)$ be the unique index $j \\ge k$ with $s_j - s_k \\le N < s_{j+1} - s_k$. The condition says exactly $f(s_{n-1}) = s_n$ for all $n \\ge 1$. Since $f(k) - k$ is determined by the values $a_{k+1}, a_{k+2}, \\dots$, it depends only on $k \\bmod p$.\n\n*Step 1: $s_i \\not\\equiv s_j \\pmod p$ for $i < j < i + p$.* Suppose $s_i \\equiv s_j$. Then $a_{i+1} = f(s_i) - s_i = f(s_j) - s_j = a_{j+1}$, and so $s_{i+1} \\equiv s_{j+1} \\pmod p$. Repeating, $a_{i+m} = a_{j+m}$ for all $m \\ge 1$. Since $(a_n)$ is periodic with period $p$, every index $t$ is congruent mod $p$ to some $i + m$ with $m \\ge 1$, giving $a_t = a_{t + (j-i)}$; so $j - i < p$ is a period, contradicting minimality.\n\nHence any $p$ consecutive terms $s_i, \\dots, s_{i+p-1}$ form a complete residue system mod $p$, and consequently $s_{i+p} \\equiv s_i \\pmod p$ for all $i$.\n\n*Step 2: summing.* Let $T = a_1 + \\dots + a_p = s_p - s_0$; then $p \\mid T$ and $s_{i + kp} - s_i = kT$ for all $i, k \\ge 0$. Writing $t = T/p$, we get $s_p = s_0 + tp$ and hence\n$$s_{s_p} - s_{s_0} = tT = \\frac{T^2}{p}.$$\nSumming $s_{s_n} - s_{s_{n-1}} \\le N$ over $n = 1, \\dots, p$ gives $\\frac{T^2}{p} \\le Np$. Summing $N < s_{s_n} - s_{s_{n-1}} + a_{s_n + 1}$ over $n = 1, \\dots, p$ gives\n$$Np < \\frac{T^2}{p} + \\sum_{n=1}^{p} a_{s_n + 1} = \\frac{T^2}{p} + T,$$\nbecause $s_1 + 1, \\dots, s_p + 1$ form a complete residue system mod $p$, so the $a_{s_n+1}$ are $a_1, \\dots, a_p$ in some order. Dividing by $p$: $t^2 \\le N < t^2 + t$ with $t$ a positive integer. ∎"
+      }
+    ],
+    "topics": [
+      "sequences-series",
+      "number-theory"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2022-04",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2022",
+      "year": 2022,
+      "number": 4,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2022.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $\\mathbb N$ denote the set of positive integers. A function $f\\colon \\mathbb N \\to \\mathbb N$ has the property that for all positive integers $m$ and $n$, exactly one of the $f(n)$ numbers\n$$f(m+1), f(m+2), \\ldots, f(m + f(n))$$\nis divisible by $n$. Prove that $f(n) = n$ for infinitely many positive integers $n$.",
+    "image": null,
+    "choices": null,
+    "answer": "$a \\mid b \\Rightarrow f(a) \\mid f(b)$, then $f(f(a)) = a$, so $f$ preserves divisibility both ways and maps primes to primes; for each prime $p$ either $f(p)=p$ or $f(p\\,f(p)) = p\\,f(p)$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Divisibility structure, then an involution",
+        "body": "For $a \\ge 1$ let $S_a = \\{j \\ge 2 : a \\mid f(j)\\}$. The condition with $n = a$ says every block of $f(a)$ consecutive integers $\\ge 2$ contains exactly one element of $S_a$, so $S_a$ is an infinite arithmetic progression with common difference exactly $f(a)$, whose first term is at most $1 + f(a)$.\n\nWith $n = 1$: all of $f(m+1), \\dots, f(m+f(1))$ are divisible by $1$, so $f(1) = 1$. If $a \\ge 2$ and $f(a) = 1$, then $S_a$ contains every $j \\ge 2$, including $a$, so $a \\mid f(a) = 1$, impossible; thus $f(a) \\ge 2$ for $a \\ge 2$.\n\n**Claim 1. If $a \\mid b$ then $f(a) \\mid f(b)$.** Here $S_b \\subseteq S_a$. Two consecutive elements of $S_b$ differ by $f(b)$ and both lie in $S_a$, whose elements differ by multiples of $f(a)$; so $f(a) \\mid f(b)$.\n\n**Claim 2. $f(f(a)) = a$ for all $a$.** True for $a = 1$; let $a \\ge 2$.\n- *Upper bound.* By Claim 1, $f(a) \\mid f(a)$ and $f(a) \\mid f(2a)$, so $a, 2a \\in S_{f(a)}$. If $f(f(a)) \\ge a + 1$, the block $a, a+1, \\dots, a + f(f(a)) - 1$ (it contains $2a$) would contain two elements of $S_{f(a)}$, contradicting the condition with $n = f(a)$, $m = a - 1$. So $f(f(a)) \\le a$.\n- *Divisibility.* Let $t$ be the first element of $S_a$, so $2 \\le t \\le 1 + f(a)$. By Claim 1, $a \\mid f(t) \\mid f(2t)$, so $2t \\in S_a$ and $f(a) \\mid 2t - t = t$. As $f(a) \\ge 2$, this forces $t = f(a)$. Hence $a \\mid f(f(a))$.\n\nTogether, $f(f(a)) = a$.\n\n**Consequences.** $f$ is a bijection, and applying Claim 1 to $f$ itself gives: $a \\mid b \\iff f(a) \\mid f(b)$. So $f$ maps the divisors of $b$ bijectively onto the divisors of $f(b)$, and $b$, $f(b)$ have the same number of divisors. In particular $f$ maps primes to primes.\n\nLet $p$ be a prime and $q = f(p)$. If $q \\ne p$, then $p \\mid pq$ and $q \\mid pq$ give $q = f(p) \\mid f(pq)$ and $p = f(q) \\mid f(pq)$, so $pq \\mid f(pq)$. Since $f(pq)$ has exactly $4$ divisors like $pq$, and any proper multiple of $pq$ has more, $f(pq) = pq$.\n\nSo for every prime $p$, either $p$ or $p f(p)$ is a fixed point of $f$. Each fixed point obtained this way has at most two prime factors, so it arises from at most two primes $p$. As there are infinitely many primes, $f$ has infinitely many fixed points. ∎"
+      }
+    ],
+    "topics": [
+      "number-theory",
+      "functional-equations"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2022-05",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2022",
+      "year": 2022,
+      "number": 5,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2022.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "numeric",
+    "prompt": "Let $A_1, \\ldots, A_{2022}$ be the vertices of a regular $2022$-gon in the plane. Alice and Bob play a game. Alice secretly chooses a line and colors all points in the plane on one side of the line blue, and all points on the other side of the line red. Points on the line are colored blue, so every point in the plane is either red or blue. (Bob cannot see the colors of the points.)\n\nIn each round, Bob chooses a point in the plane (not necessarily among $A_1, \\ldots, A_{2022}$) and Alice responds truthfully with the color of that point. What is the smallest number $Q$ for which Bob has a strategy to always determine the colors of points $A_1, \\ldots, A_{2022}$ in $Q$ rounds?",
+    "image": null,
+    "choices": null,
+    "answer": "22",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Counting colorings, then halving with two queries",
+        "body": "Both color classes are convex (an open and a closed half-plane). Hence, as the vertices are in convex position, the vertices of each color form a set of consecutive vertices (an arc), and if some points are all of one color, so is their convex hull.\n\n**Lower bound.** Every coloring of the vertices in which the blue vertices form an arc (including the empty arc and all vertices) can be produced by a line. There are $2022\\cdot 2021$ nonempty proper arcs (a starting vertex and a length from $1$ to $2021$), plus the two monochromatic colorings, i.e. $2022\\cdot 2021 + 2 > 2^{21}$ possibilities. With $q$ yes/no answers Bob can distinguish at most $2^q$ cases, so $Q \\ge 22$.\n\n**Upper bound.** Bob first queries $A_1$; say it is red (the argument is symmetric in the colors). The other vertices of one color form an arc avoiding $A_1$.\n\n*Claim.* Suppose $B_0, B_1, \\dots, B_L, B_{L+1}$ are consecutive vertices of the polygon (possibly $B_0 = B_{L+1}$), $B_0$ and $B_{L+1}$ are known red, all other vertices outside $B_1, \\dots, B_L$ are known red, and $L \\le 2^j - 1$. Then $2j - 1$ further queries determine all colors.\n\nApplied with $L = 2021 \\le 2^{11} - 1$, this gives $1 + 21 = 22$ queries.\n\n*Proof by induction on $j$.* For $j = 1$, $L \\le 1$ and one query suffices. Let $j \\ge 2$ and $h = \\lceil L/2 \\rceil \\le 2^{j-1}$; note $L - h \\le 2^{j-1} - 1$. Query $B_h$.\n\n- *$B_h$ is blue.* The blue vertices form an arc containing $B_h$, so along $B_0, \\dots, B_h$ the colors are red, …, red, blue, …, blue, with the switch at one of $h$ places; binary search finds it in $\\lceil \\log_2 h\\rceil \\le j - 1$ queries. The same holds for $B_h, \\dots, B_{L+1}$ with $L - h + 1 \\le 2^{j-1}$ places. Total $1 + 2(j-1) = 2j - 1$.\n- *$B_h$ is red.* Then the blue arc lies entirely in $B_1, \\dots, B_{h-1}$ or entirely in $B_{h+1}, \\dots, B_L$. Choose a point $P$ on the same side of line $B_0B_h$ as $B_1, \\dots, B_{h-1}$ such that $B_1, \\dots, B_{h-1}$ lie inside triangle $PB_0B_h$ and every segment $PB_i$ ($h < i \\le L$) crosses segment $B_0B_h$. (The arc $B_0 \\dots B_h$ is at most a semicircle since $h \\le 1011$. If it is less than a semicircle, let $P$ be the intersection of the tangents at $B_0$ and $B_h$: the triangle contains the arc, and the angle at $P$ contains the whole circle. If $B_0B_h$ is a diameter, take $P$ far away on the perpendicular bisector of $B_0B_h$.) Query $P$.\n  - If $P$ is red, the red triangle $PB_0B_h$ contains $B_1, \\dots, B_{h-1}$, so they are red.\n  - If $P$ is blue, no $B_i$ with $i > h$ is blue: otherwise the blue segment $PB_i$ would meet the red segment $B_0B_h$.\n\n  Either way, at most $\\max(h - 1, L - h) \\le 2^{j-1} - 1$ unknown consecutive vertices remain, bordered by known red vertices, and by induction $2(j-1) - 1$ more queries suffice: $2 + 2j - 3 = 2j - 1$ in total.\n\nSo $22$ queries always suffice.\n\n**Answer: 22**"
+      }
+    ],
+    "topics": [
+      "games",
+      "geometry",
+      "logic"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2022-06",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2022",
+      "year": 2022,
+      "number": 6,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2022.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $O$ and $H$ be the circumcenter and orthocenter, respectively, of an acute scalene triangle $ABC$. The perpendicular bisector of $\\overline{AH}$ intersects $\\overline{AB}$ and $\\overline{AC}$ at $X_A$ and $Y_A$ respectively. Let $K_A$ denote the intersection of the circumcircles of triangles $OX_AY_A$ and $BOC$ other than $O$.\n\nDefine $K_B$ and $K_C$ analogously by repeating this construction two more times. Prove that $K_A$, $K_B$, $K_C$, and $O$ are concyclic.",
+    "image": null,
+    "choices": null,
+    "answer": "$O$ lies on circle $(O_AX_AY_A)$, so the homothety at $A$ taking $BC$ to $X_AY_A$ maps $(OBC)$ to $(OX_AY_A)$; hence $AP_A$ ($P_A$ the center of $(BOC)$) is the perpendicular bisector of $OK_A$, and $AP_A, BP_B, CP_C$ concur by Jacobi's theorem.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Homothety at $A$ and Jacobi's theorem",
+        "body": "Let $D, E, F$ be the feet of the altitudes from $A, B, C$, $R$ the circumradius, and $\\alpha = \\angle A$. Recall $AH = 2R\\cos\\alpha$, and since the triangle is acute, $H$ lies strictly between $A$ and $D$.\n\n**Step 1: a homothety.** Line $X_AY_A$ is perpendicular to $AD$, hence parallel to $BC$, at distance $\\frac12AH = R\\cos\\alpha$ from $A$. So the homothety $\\eta$ at $A$ with ratio $\\lambda = \\frac{R\\cos\\alpha}{AD}$ maps $B, C$ to $X_A, Y_A$ and maps $O$ to $O_A$, the circumcenter of $AX_AY_A$.\n\n**Step 2: $O$ lies on circle $(O_AX_AY_A)$.** We have $AX_A = \\lambda\\,AB$, $AE = AB\\cos\\alpha$, so $\\frac{AX_A}{AE} = \\frac{R}{AD} = \\frac{AO}{AD}$; similarly $\\frac{AY_A}{AF} = \\frac{R}{AD}$. Let $\\varphi$ be the reflection in the bisector of $\\angle A$ followed by the homothety at $A$ with ratio $R/AD$. Since $AO$ and $AD$ are isogonal, $\\varphi$ maps $D \\mapsto O$, $E \\mapsto X_A$ (ray $AC \\to$ ray $AB$), $F \\mapsto Y_A$. Thus triangle $OX_AY_A$ is similar to the orthic triangle $DEF$, and\n$$\\angle X_AOY_A = \\angle EDF = 180^\\circ - 2\\alpha.$$\nMeanwhile $\\angle X_AO_AY_A = 2\\angle X_AAY_A = 2\\alpha$ (triangle $AX_AY_A$ is similar to the acute triangle $ABC$). Finally $O_A$ is on the same side of $X_AY_A$ as $A$, while $O$ is on the other side: the distance from $A$ to the line through $O$ parallel to $BC$ is $AD - R\\cos\\alpha > 2R\\cos\\alpha - R\\cos\\alpha = R\\cos\\alpha$ because $AD > AH$. The two angles add to $180^\\circ$, so $O, O_A, X_A, Y_A$ are concyclic.\n\n**Step 3: the line of centers.** By Step 2, $\\eta$ maps circle $(OBC)$ to circle $(O_AX_AY_A) = (OX_AY_A)$. Hence the centers of these two circles are collinear with $A$; if $P_A$ denotes the circumcenter of $BOC$, the line of centers is $AP_A$. The two circles meet at $O$ and $K_A$, so their line of centers $AP_A$ is the perpendicular bisector of $OK_A$. Similarly $BP_B$ and $CP_C$ are the perpendicular bisectors of $OK_B$ and $OK_C$, where $P_B, P_C$ are the circumcenters of $COA$, $AOB$.\n\n**Step 4: $AP_A$, $BP_B$, $CP_C$ concur.** $P_B$ and $P_C$ both lie on the perpendicular bisector of $OA$, so line $P_BP_C$ is that bisector, and $A$ is the reflection of $O$ in $P_BP_C$; similarly for $B$ and $C$. In particular $O$ is at distance $R/2$ from all three sides of triangle $P_AP_BP_C$; as $O$ is inside it, $O$ is its incenter. So the reflections $A$, $B$, $C$ satisfy $\\angle AP_BP_C = \\angle CP_BP_A$ (both equal half of $\\angle P_B$) and similarly at $P_A$ and $P_C$. By Jacobi's theorem, $P_AA$, $P_BB$, $P_CC$ concur at a point $T$.\n\n**Conclusion.** $T$ lies on the perpendicular bisectors of $OK_A$, $OK_B$, $OK_C$, so $TO = TK_A = TK_B = TK_C$, and $O, K_A, K_B, K_C$ lie on the circle centered at $T$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2022-07",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2022",
+      "year": 2022,
+      "number": 7,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2022.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $ABCD$ be a parallelogram. Point $E$ lies on segment $CD$ such that\n$$2\\angle AEB = \\angle ADB + \\angle ACB,$$\nand point $F$ lies on segment $BC$ such that\n$$2\\angle DFA = \\angle DCA + \\angle DBA.$$\nLet $K$ be the circumcenter of triangle $ABD$. Prove that $KE = KF$.",
+    "image": null,
+    "choices": null,
+    "answer": "The circles $(ABE)$ and $(ADF)$ meet again at the point $S$ of $AC$ with $MS = MB = MD$; then $CE\\cdot CE' = CS\\cdot CA = CF\\cdot CF'$, and $K$ is the center of the circle $EE'FF'$ (isosceles trapezoids).",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Two isosceles trapezoids and a radical axis",
+        "body": "Let $M = AC \\cap BD$, the common midpoint of the diagonals.\n\n**Isosceles trapezoids.** Let circle $(ABE)$ meet line $CD$ again at $E'$, and circle $(DAF)$ meet line $BC$ again at $F'$. Since $EE' \\parallel AB$, the cyclic quadrilateral $ABEE'$ is an isosceles trapezoid, symmetric about the perpendicular bisector of $AB$; this line passes through $K$ (as $KA = KB$), so $KE = KE'$. Likewise $DAF'F$ is an isosceles trapezoid ($FF' \\parallel AD$) symmetric about the perpendicular bisector of $AD$, which passes through $K$, so $KF = KF'$.\n\n**A common point on $AC$.** Let circle $(ABE)$ meet line $AC$ again at $S$. Using $\\angle ACB = \\angle CAD$ (as $AD \\parallel BC$),\n$$\\angle ASB = \\angle AEB = \\tfrac12(\\angle ADB + \\angle ACB) = \\tfrac12(\\angle ADM + \\angle DAM) = \\tfrac12\\angle AMB,$$\nthe last step by the exterior angle at $M$ in triangle $AMD$. In triangle $MSB$ the exterior angle at $M$ is $\\angle AMB = \\angle MSB + \\angle MBS$, so $\\angle MBS = \\angle MSB$ and $MS = MB$. Thus $S$ is the point of ray $MC$ with $MS = MB = MD$. The condition on $F$ is the same with $B$ and $D$ exchanged, so the same argument shows that circle $(ADF)$ also passes through this $S$.\n\n**Radical axis.** The circles $(ABE)$ and $(ADF)$ meet at $A$ and $S$, so their radical axis is line $AC$, which contains $C$. Comparing powers of $C$,\n$$CE \\cdot CE' = CS \\cdot CA = CF \\cdot CF',$$\nso $E, E', F, F'$ are concyclic. The center of this circle lies on the perpendicular bisectors of $EE'$ and $FF'$, which are not parallel (as $CD \\nparallel BC$) and therefore meet in a single point. $K$ lies on both bisectors, so $K$ is this center, and $KE = KF$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2022-08",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2022",
+      "year": 2022,
+      "number": 8,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2022.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $\\mathbb N$ denote the set of positive integers. Find all functions $f\\colon \\mathbb N \\to \\mathbb Z$ such that\n$$\\left\\lfloor \\frac{f(mn)}{n} \\right\\rfloor = f(m)$$\nfor all positive integers $m$, $n$.",
+    "image": null,
+    "choices": null,
+    "answer": "$f(n) = \\lfloor \\alpha n \\rfloor$ for all $n$, or $f(n) = \\lceil \\alpha n\\rceil - 1$ for all $n$, where $\\alpha$ is any real number.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Limit along factorials",
+        "body": "**Answer:** for each real $\\alpha$, the functions $f(n) = \\lfloor \\alpha n\\rfloor$ and $f(n) = \\lceil \\alpha n\\rceil - 1$ (for irrational $\\alpha$ they coincide).\n\n**These work.** For real $x$ and positive integer $n$, $n\\lfloor x\\rfloor \\le \\lfloor nx\\rfloor < n(\\lfloor x\\rfloor + 1)$, so $\\big\\lfloor \\lfloor nx\\rfloor/n\\big\\rfloor = \\lfloor x\\rfloor$; with $x = \\alpha m$ this verifies $f(n) = \\lfloor \\alpha n\\rfloor$. For the second family write $c(y) = \\lceil y\\rceil - 1$, the largest integer less than $y$, and let $K = c(\\alpha m)$, so $K < \\alpha m \\le K + 1$. The largest integer $L$ below $\\alpha mn$ satisfies $Kn \\le L$ (since $Kn < \\alpha mn$) and $L < \\alpha mn \\le (K+1)n$, so $\\lfloor L/n\\rfloor = K$.\n\n**No others.** Let $a_k = f(k!)/k!$. The equation with $(m, n) = (k!, k+1)$ gives $f(k!) \\le \\frac{f((k+1)!)}{k+1} < f(k!) + 1$, i.e.\n$$a_k \\le a_{k+1} < a_k + \\frac1{k!}.$$\nSo $(a_k)$ is non-decreasing and bounded above by $a_1 + \\sum 1/k!$; let $\\alpha$ be its limit, so $a_k \\le \\alpha$ for all $k$. Fix $m$. For any $\\ell \\ge m$ we have $m \\mid \\ell!$, and the equation with $n = \\ell!/m$ gives\n$$f(m) = \\left\\lfloor \\frac{f(\\ell!)}{\\ell!/m}\\right\\rfloor = \\lfloor m\\,a_\\ell\\rfloor.$$\n\n- If $a_k = \\alpha$ for some $k$, then $a_\\ell = \\alpha$ for all $\\ell \\ge k$, and taking $\\ell \\ge \\max(k, m)$ gives $f(m) = \\lfloor \\alpha m\\rfloor$ for every $m$.\n- Otherwise $a_\\ell < \\alpha$ for all $\\ell$ and $a_\\ell \\to \\alpha$. Choose $\\ell \\ge m$ with $0 < m(\\alpha - a_\\ell) < 1$, and if $\\alpha m \\notin \\mathbb Z$ also $m(\\alpha - a_\\ell) < \\alpha m - \\lfloor \\alpha m\\rfloor$. Then $m a_\\ell$ lies in $(\\alpha m - 1, \\alpha m)$, and in the non-integer case in $(\\lfloor\\alpha m\\rfloor, \\alpha m)$; either way $f(m) = \\lfloor m a_\\ell\\rfloor = \\lceil \\alpha m\\rceil - 1$ for every $m$.\n\n∎"
+      }
+    ],
+    "topics": [
+      "functional-equations",
+      "number-theory"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2022-09",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2022",
+      "year": 2022,
+      "number": 9,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2022.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $k > 1$ be a fixed positive integer. Prove that if $n$ is a sufficiently large positive integer, there exists a sequence of integers with the following properties:\n- Each element of the sequence is between $1$ and $n$, inclusive.\n- For any two different contiguous subsequences of the sequence with length between $2$ and $k$ inclusive, the multisets of values in those two subsequences is not the same.\n- The sequence has length at least $0.499n^2$.",
+    "image": null,
+    "choices": null,
+    "answer": "For a prime $p > 2k+1$ with $p^2 \\le n$ close to $\\sqrt n$ and a primitive root $g < p$ of $p^2$, concatenate the blocks $(0, g^l, g^l, 2g^l, \\dots, (p^2-1)g^l, (p^2-1)g^l)$ mod $p^2$ for $0 \\le l < p(p-1)/2$ between two zeros; an arithmetic progression is recovered from its set via its mean and sum of squares.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Chained arithmetic progressions modulo $p^2$",
+        "body": "Call a contiguous subsequence a *window*. Fix a prime $p > 2k + 1$ and let $q = p^2$. We build a sequence of residues mod $q$ (identified with $1, \\dots, q$) in which windows of length $2$ to $k$ have distinct multisets, of length more than $\\frac12 p^3(p-1)$.\n\n**A small primitive root.** *There is a primitive root $g$ modulo $q$ with $2 \\le g < p$.* For a primitive root $g_0$ mod $p$, $(g_0 + tp)^{p-1} \\equiv g_0^{p-1} + (p-1)g_0^{p-2}tp \\pmod{q}$ takes $p$ distinct values for $t = 0, \\dots, p-1$, so exactly one lift $g_0 + tp$ has order $p - 1$ mod $q$ and the others are primitive roots. If no primitive root mod $q$ lies in $(1, p)$, then every primitive root mod $p$ in $(1,p)$ has order $p - 1$ mod $q$. Take one, $g_0$, and let $h \\in (1,p)$ be its inverse mod $p$ (also a primitive root mod $p$, and $h \\ne g_0$ as $p > 3$). Both lie in the subgroup of order $p-1$ of $(\\mathbb Z/q)^\\times$, which has exactly one element in each nonzero class mod $p$; so $g_0h \\equiv 1 \\pmod q$, impossible since $4 \\le g_0h < q$.\n\nLet $a = \\frac{p(p-1)}2$. Then $g^a \\equiv -1$, and the $2a$ residues $\\pm g^l$ ($0 \\le l < a$) are distinct and nonzero (a coincidence would give $g^{d} \\equiv \\pm 1$ with $0 < d < a$).\n\n**The sequence.** Let $D_l = g^l$ and\n$$C_l = \\big(0,\\ D_l,\\ D_l,\\ 2D_l,\\ 3D_l, \\dots, (q-2)D_l,\\ -D_l,\\ -D_l\\big),$$\nthe multiples $jD_l$ for $j = 0, \\dots, q-1$ in order, with $j = 1$ and $j = q-1$ doubled (length $q + 2$). Let\n$$\\Sigma = (0,\\ C_0, C_1, \\dots, C_{a-1},\\ 0),$$\nof length $a(q+2) + 2 > \\frac12p^3(p-1)$. Its *doubled pairs* are the adjacent equal pairs $(D_l, D_l)$, $(-D_l, -D_l)$ and the initial $(0,0)$; by the remark above, distinct doubled pairs carry distinct values.\n\n**Lemma 1 (repeats are adjacent).** In any window of length at most $2k$, two positions with equal values are adjacent and form a doubled pair.\n\n*Proof.* Such a window meets at most two consecutive pieces among $(0), C_0, \\dots, C_{a-1}, (0)$, since each $C_l$ is longer than $2k$. Inside $C_l$ the values are $jD_l$ for distinct $j$ in a range shorter than $q$, hence distinct, apart from the doubled entries. Across the boundary of $C_{l-1}$ and $C_l$, the window holds tail values $-uD_{l-1}$ and head values $0$, $vD_l$ with $1 \\le u, v \\le 2k$; an equality $-uD_{l-1} \\equiv vD_l = vgD_{l-1}$ would mean $q \\mid u + vg$, but $0 < u + vg \\le 2k(1 + g) \\le 2kp < q$. The boundaries with the initial and final $0$ are checked the same way. $\\square$\n\n**Lemma 2 (arithmetic progressions).** Let $2 \\le i \\le k$ and let $X = \\{c + (t - \\frac{i-1}2)d : t = 0, \\dots, i-1\\}$ be an AP of residues mod $q$ with $\\gcd(d, q) = 1$. Then $X$ determines $c$, and $d$ up to sign.\n\n*Proof.* As $i$ is invertible mod $q$, $c = \\frac1i\\sum_{x\\in X} x$. Then $\\sum_{x \\in X}(x - c)^2 = d^2\\cdot\\frac{i(i^2-1)}{12}$, and $\\frac{i(i^2-1)}{12}$ is an integer all of whose prime factors are at most $i + 1 < p$, so it is invertible and $d^2$ is determined. Finally $d^2 \\equiv e^2 \\pmod{p^2}$ with $p \\nmid d$ forces $d \\equiv \\pm e$, since $p$ cannot divide both $d - e$ and $d + e$. $\\square$\n\n**Distinct windows have distinct multisets.** Suppose $W \\ne W'$ are windows of the same length $i \\in [2, k]$ with the same multiset $M$.\n\n*Overlapping windows.* Say $W'$ starts before $W$ and they overlap. Then $W' \\setminus W$ lies to the left of $W \\cap W' \\ne \\emptyset$ and $W \\setminus W'$ to the right, and these two parts have equal multisets. A value occurring in both appears at two non-adjacent positions of the window $W \\cup W'$ of length at most $2k - 1$, contradicting Lemma 1.\n\n*Disjoint windows with a repeated value.* If $M$ contains a value twice, by Lemma 1 each of $W$, $W'$ contains a doubled pair with that value; there is only one such pair, so $W$ and $W'$ overlap, a contradiction.\n\n*Repeat-free windows.* A window without repeated values either\n- (I) lies inside some $C_l$; then its values are $jD_l$ for $j$ in a range $[s, s+i-1] \\subseteq [0, q-1]$, an AP with difference $D_l$, and the window is determined by $(l, s)$; or\n- (II) crosses a boundary; since the tail of each $C_{l-1}$ is $-D_{l-1}, -D_{l-1}$ and the start $0, 0$ is a repeat, its value set is $\\{-D_{l-1}, 0\\}$ or $\\{-D_{l-1}, 0, D_l\\}$.\n\nTwo windows of type (I) with the same set: by Lemma 2, $\\pm D_l = \\pm D_{l'}$, so $l = l'$; then $\\{s, \\dots, s+i-1\\} \\equiv \\{s', \\dots, s'+i-1\\}$ mod $q$ within $[0, q-1]$ forces $s = s'$.\n\nType (I) against type (II): the 2-set $\\{-D_{l-1}, 0\\}$ has difference $\\pm D_{l-1}$, so it would come from $C_{l-1}$ with $\\{s, s+1\\} \\equiv \\{-1, 0\\}$, i.e. $s = q - 1$, which is out of range. The 3-set $\\{-x, 0, gx\\}$ ($x = D_{l-1}$) is not an AP: that would need $g \\equiv 1$, $g \\equiv -2$ or $2g \\equiv -1 \\pmod q$, all impossible for $2 \\le g < p$.\n\nTwo windows of type (II): the nonzero values $-D_{l-1}$ (and $D_l$) determine $l$, since all $\\pm D_l$ are distinct.\n\nHence $\\Sigma$ has the required property, with values in $\\{1, \\dots, p^2\\}$.\n\n**Choosing $p$.** By the prime number theorem, for every $\\varepsilon > 0$ and all large $n$ there is a prime $p$ with $(1 - \\varepsilon)\\sqrt n < p \\le \\sqrt n$; for large $n$ also $p > 2k+1$. Then all values lie in $\\{1, \\dots, n\\}$ and the length exceeds $\\frac12 p^3(p-1) > \\frac12(1-\\varepsilon)^4 n^2 \\big(1 - \\tfrac1p\\big)$, which is at least $0.499n^2$ once $\\varepsilon$ is small and $n$ is large. ∎"
+      }
+    ],
+    "topics": [
+      "counting",
+      "number-theory",
+      "sequences-series"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  }
+]

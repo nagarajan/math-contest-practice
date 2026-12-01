@@ -1,0 +1,207 @@
+[
+  {
+    "id": "usatst-tst-2024-01",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2024",
+      "year": 2024,
+      "number": 1,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2024.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "numeric",
+    "prompt": "Find the smallest constant $C > 1$ such that the following statement holds: for every integer $n \\ge 2$ and sequence of non-integer positive real numbers $a_1, a_2, \\ldots, a_n$ satisfying\n$$\\frac{1}{a_1} + \\frac{1}{a_2} + \\cdots + \\frac{1}{a_n} = 1,$$\nit's possible to choose positive integers $b_i$ such that\n\n(i) for each $i = 1, 2, \\ldots, n$, either $b_i = \\lfloor a_i \\rfloor$ or $b_i = \\lfloor a_i \\rfloor + 1$; and\n\n(ii) we have\n$$1 < \\frac{1}{b_1} + \\frac{1}{b_2} + \\cdots + \\frac{1}{b_n} \\le C.$$\n\n(Here $\\lfloor \\bullet \\rfloor$ denotes the floor function, as usual.)",
+    "image": null,
+    "choices": null,
+    "answer": "3/2",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Switch floors to ceilings one at a time",
+        "body": "The answer is $C = \\frac32$.\n\n**$C = \\frac32$ works.** Since $n \\ge 2$, each $a_i > 1$, so $\\lfloor a_i \\rfloor \\ge 1$. For $0 \\le k \\le n$ let\n$$c_k = \\sum_{i=1}^{k} \\frac{1}{\\lfloor a_i \\rfloor} + \\sum_{i=k+1}^{n} \\frac{1}{\\lfloor a_i \\rfloor + 1}.$$\nAs the $a_i$ are not integers, $\\lfloor a_i \\rfloor < a_i < \\lfloor a_i \\rfloor + 1$, so $c_0 < \\sum \\frac1{a_i} = 1 < c_n$. Also $c_0 < c_1 < \\cdots < c_n$, with\n$$c_k - c_{k-1} = \\frac{1}{\\lfloor a_k \\rfloor(\\lfloor a_k \\rfloor + 1)} \\le \\frac12.$$\nLet $k$ be the least index with $c_k > 1$. Then $c_{k-1} \\le 1$, so $1 < c_k \\le \\frac32$. Taking $b_i = \\lfloor a_i \\rfloor$ for $i \\le k$ and $b_i = \\lfloor a_i \\rfloor + 1$ for $i > k$ works.\n\n**No smaller $C$ works.** Let $a_1 = \\frac{4n-3}{2n-1} = 2 - \\frac{1}{2n-1}$ and $a_i = \\frac{4n-3}{2} = 2n - \\frac32$ for $i \\ge 2$. These are non-integers, and\n$$\\frac{1}{a_1} + \\sum_{i \\ge 2} \\frac1{a_i} = \\frac{2n-1}{4n-3} + \\frac{2(n-1)}{4n-3} = 1.$$\nHere $b_1 \\in \\{1, 2\\}$ and $b_i \\in \\{2n-2, 2n-1\\}$ for $i \\ge 2$. If $b_1 = 2$, the sum is at most $\\frac12 + \\frac{n-1}{2n-2} = 1$, which is not allowed. So $b_1 = 1$, and the sum is at least $1 + \\frac{n-1}{2n-1} = \\frac{3n-2}{2n-1}$. Hence $C \\ge \\frac{3n-2}{2n-1}$ for every $n$, and letting $n \\to \\infty$ gives $C \\ge \\frac32$.\n\n**Answer: $C = \\frac32$.**"
+      }
+    ],
+    "topics": [
+      "inequalities",
+      "fractions-decimals",
+      "algebra"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tst-2024-02",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2024",
+      "year": 2024,
+      "number": 2,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2024.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $ABC$ be a triangle with incenter $I$. Let segment $AI$ intersect the incircle of triangle $ABC$ at point $D$. Suppose that line $BD$ is perpendicular to line $AC$. Let $P$ be a point such that $\\angle BPA = \\angle PAI = 90^\\circ$. Point $Q$ lies on segment $BD$ such that the circumcircle of triangle $ABQ$ is tangent to line $BI$. Point $X$ lies on line $PQ$ such that $\\angle IAX = \\angle XAC$. Prove that $\\angle AXP = 45^\\circ$.",
+    "image": null,
+    "choices": null,
+    "answer": "Trigonometry turns $BD \\perp AC$ into $\\sin\\frac B2 \\cos\\frac A2 = \\sin\\angle DBI$, which gives $BP = BQ = BA\\cos\\frac A2$. Then $\\angle APQ = 45^\\circ - \\frac A4$ and $\\angle PAX = 90^\\circ + \\frac A4$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Show BP = BQ, then angle chase",
+        "body": "Let $A, B, C$ also denote the angles of the triangle and $r$ the inradius.\n\n**Step 1: $BP = BQ$.**\n- *The hypothesis.* Since $BD \\perp AC$, $\\angle DBA = 90^\\circ - A$, so $\\angle DBI = \\left|\\frac B2 - (90^\\circ - A)\\right| = \\frac{|A - C|}{2}$. As $D$ lies on segment $AI$, $\\angle BDI$ is an exterior angle of triangle $ABD$: $\\angle BDI = \\angle DBA + \\angle BAD = 90^\\circ - \\frac A2$. Since $ID = r = BI \\sin\\frac B2$, the law of sines in triangle $BDI$ gives\n$$\\sin\\frac B2 = \\frac{DI}{BI} = \\frac{\\sin\\angle DBI}{\\sin(90^\\circ - \\frac A2)}.$$\n- *$BP$.* $P$ is the foot of the perpendicular from $B$ to the external bisector of angle $A$ (the line through $A$ perpendicular to $AI$), and $\\angle PAB = 90^\\circ - \\frac A2$. So $BP = BA\\sin\\angle PAB = BA \\cos\\frac A2$.\n- *$BQ$.* By the tangent–chord angle for the tangent $BI$, $\\angle BAQ = \\angle(BI, BQ) = \\angle DBI$, and $\\sin\\angle AQB = \\sin\\angle ABI = \\sin\\frac B2$. By the law of sines in triangle $ABQ$,\n$$BQ = BA\\frac{\\sin\\angle BAQ}{\\sin\\angle AQB} = BA\\frac{\\sin\\angle DBI}{\\sin \\frac B2} = BA \\sin\\left(90^\\circ - \\tfrac A2\\right) = BA\\cos\\frac A2,$$\nusing the hypothesis.\n\nHence $BP = BQ$.\n\n**Step 2: angle chase.** We have $\\angle PBA = 90^\\circ - \\angle PAB = \\frac A2$, so $\\angle PBQ = \\angle PBA + \\angle ABD = \\frac A2 + (90^\\circ - A) = 90^\\circ - \\frac A2$. Triangle $PBQ$ is isosceles, so $\\angle BPQ = \\frac{180^\\circ - \\angle PBQ}{2} = 45^\\circ + \\frac A4$, and therefore $\\angle APQ = 90^\\circ - \\angle BPQ = 45^\\circ - \\frac A4$.\n\n$X$ lies on the bisector of $\\angle IAC$, which makes angle $\\frac A4$ with $AI$ on the side of $AC$; ray $AP$ is on the other side of $AI$, at $90^\\circ$. So $\\angle PAX = 90^\\circ + \\frac A4$. Since $\\angle APQ + \\angle PAX = 135^\\circ < 180^\\circ$, the line $PQ$ meets this bisector on the same side of $AP$ as $Q$. In triangle $APX$,\n$$\\angle AXP = 180^\\circ - \\left(45^\\circ - \\tfrac A4\\right) - \\left(90^\\circ + \\tfrac A4\\right) = 45^\\circ.$$\n∎"
+      }
+    ],
+    "topics": [
+      "geometry",
+      "trigonometry"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tst-2024-03",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2024",
+      "year": 2024,
+      "number": 3,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2024.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $n > k \\ge 1$ be integers and let $p$ be a prime dividing $\\binom{n}{k}$. Prove that the $k$-element subsets of $\\{1, \\ldots, n\\}$ can be split into $p$ classes of equal size, such that any two subsets with the same sum of elements belong to the same class.",
+    "image": null,
+    "choices": null,
+    "answer": "Pick $r$ with $n \\bmod p^r < k \\bmod p^r$ (Legendre). Then $\\Phi_{p^r}(x)$ divides $\\sum_{|S|=k} x^{\\sigma(S)}$ (roots of unity), so the residue counts of $\\sigma(S)$ mod $p^r$ are periodic with period $p^{r-1}$. Classify by $\\lfloor (\\sigma(S) \\bmod p^r)/p^{r-1}\\rfloor$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Generating function and cyclotomic divisibility",
+        "body": "For a set $S$ let $\\sigma(S)$ be the sum of its elements, and let\n$$F(x) = \\sum_{S \\subseteq \\{1, \\ldots, n\\},\\ |S| = k} x^{\\sigma(S)} = \\sum_j c_j x^j.$$\n\n**Choosing a modulus.** By Legendre's formula,\n$$\\nu_p\\binom nk = \\sum_{r \\ge 1}\\left(\\left\\lfloor \\frac{n}{p^r}\\right\\rfloor - \\left\\lfloor \\frac{k}{p^r}\\right\\rfloor - \\left\\lfloor \\frac{n-k}{p^r}\\right\\rfloor\\right),$$\nand each term is $0$ or $1$. Since $p \\mid \\binom nk$, some term equals $1$. Fix that $r$ and let $q = p^r$. A term equals $1$ exactly when the remainders satisfy $(n \\bmod q) < (k \\bmod q)$. Let $a = n \\bmod q < b = k \\bmod q$, and $n = qt + a$.\n\n**Claim.** $\\Phi_q(x) = 1 + x^{q/p} + x^{2q/p} + \\cdots + x^{(p-1)q/p}$ divides $F(x)$.\n\n*Proof.* $F(x)$ is the coefficient of $y^k$ in $\\prod_{j=1}^{n}(1 + x^j y)$. Let $\\omega$ be a primitive $q$-th root of unity. Since $\\omega, \\omega^2, \\ldots, \\omega^q$ are all the $q$-th roots of unity, $\\prod_{j=1}^{q}(1 + \\omega^j y) = 1 - (-y)^q$. Hence\n$$\\prod_{j=1}^{n}(1 + \\omega^j y) = \\big(1 - (-y)^q\\big)^t \\prod_{j=1}^{a}(1 + \\omega^j y).$$\nEvery power of $y$ occurring here has exponent congruent to one of $0, 1, \\ldots, a$ mod $q$. As $k \\equiv b \\pmod q$ with $a < b < q$, the coefficient of $y^k$ vanishes, so $F(\\omega) = 0$. This holds for every primitive $q$-th root of unity, and $\\Phi_q$ is monic with integer coefficients. So $F = \\Phi_q R$ for some $R \\in \\mathbb{Z}[x]$. $\\square$\n\n**Equal residue sums.** Let $m = q/p$ and $s_i = \\sum_{j \\equiv i \\ (\\mathrm{mod}\\ q)} c_j$ for $i \\in \\mathbb{Z}/q$. Reducing modulo $x^q - 1$, write $R(x) \\equiv \\sum_{u=0}^{q-1} \\rho_u x^u$. Then\n$$\\sum_i s_i x^i \\equiv \\Phi_q(x) R(x) \\pmod{x^q - 1}, \\quad\\text{so}\\quad s_i = \\sum_{v=0}^{p-1} \\rho_{\\,i - vm}.$$\nReplacing $i$ by $i + m$ permutes the indices $i - vm$ (as $pm = q$), so $s_{i+m} = s_i$ for all $i$.\n\n**The classes.** Put a subset $S$ into class $j = \\left\\lfloor \\frac{\\sigma(S) \\bmod q}{m} \\right\\rfloor \\in \\{0, 1, \\ldots, p-1\\}$. Subsets with equal sums land in the same class, and class $j$ has size\n$$\\sum_{i = jm}^{jm + m - 1} s_i = \\sum_{i=0}^{m-1} s_{i + jm} = \\sum_{i=0}^{m-1} s_i,$$\nwhich does not depend on $j$. So the $p$ classes have equal size. ∎"
+      }
+    ],
+    "topics": [
+      "counting",
+      "number-theory",
+      "polynomials"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tst-2024-04",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2024",
+      "year": 2024,
+      "number": 4,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2024.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Find all integers $n \\ge 2$ for which there exists a sequence of $2n$ pairwise distinct points $(P_1, \\ldots, P_n, Q_1, \\ldots, Q_n)$ in the plane satisfying the following four conditions:\n\n(i) no three of the $2n$ points are collinear;\n\n(ii) $P_iP_{i+1} \\ge 1$ for all $i = 1, 2, \\ldots, n$, where $P_{n+1} = P_1$;\n\n(iii) $Q_iQ_{i+1} \\ge 1$ for all $i = 1, 2, \\ldots, n$, where $Q_{n+1} = Q_1$; and\n\n(iv) $P_iQ_j \\le 1$ for all $i = 1, 2, \\ldots, n$ and $j = 1, 2, \\ldots, n$.",
+    "image": null,
+    "choices": null,
+    "answer": "Exactly the even $n$ (alternate near $(\\pm0.51,0)$ and $(0,\\pm0.51)$; for odd $n$, a lemma shows that two points within distance $1$ of both $P_1, P_2$ and on the same side of $P_1P_2$ are less than $1$ apart, so the $Q_i$ alternate sides).",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Alternating construction and a separation lemma",
+        "body": "The answer is: exactly the even $n$.\n\n**Even $n$ work.** Ignoring distinctness and collinearity for a moment, take $P_i = (0.51, 0)$ for odd $i$, $P_i = (-0.51, 0)$ for even $i$, $Q_i = (0, 0.51)$ for odd $i$, $Q_i = (0, -0.51)$ for even $i$. Since $n$ is even, consecutive points (including $P_n, P_1$ and $Q_n, Q_1$) alternate, so $P_iP_{i+1} = Q_iQ_{i+1} = 1.02 > 1$, while $P_iQ_j = 0.51\\sqrt2 \\approx 0.72 < 1$. All inequalities are strict, so moving every point by a tiny amount keeps them true and makes the points distinct with no three collinear.\n\n**Lemma.** Let $P_1P_2 \\ge 1$, and let $A, B$ be points on the same side of line $P_1P_2$ with $P_1A, P_1B, P_2A, P_2B \\le 1$, no three of the four points collinear. Then $AB < 1$.\n\n*Proof.* Consider the convex hull of $P_1, P_2, A, B$.\n- *Quadrilateral.* Since $A, B$ are on one side of line $P_1P_2$, segment $P_1P_2$ is a side of the hull. Relabel $A, B$ so that the hull is $P_1P_2AB$ in order. Its diagonals $P_1A$ and $P_2B$ meet at a point $X$, and by the strict triangle inequality\n$$P_1P_2 + AB < (P_1X + XP_2) + (AX + XB) = P_1A + P_2B \\le 2.$$\nSo $AB < 2 - P_1P_2 \\le 1$.\n- *Triangle.* The interior point is not $P_1$ or $P_2$: if, say, $P_1$ were inside triangle $P_2AB$, line $P_2P_1$ would cross segment $AB$, separating $A$ and $B$. So, say, $B$ lies inside triangle $P_1P_2A$. Then $\\angle P_1BA + \\angle P_2BA = 360^\\circ - \\angle P_1BP_2 > 180^\\circ$, so one of these angles is obtuse, say $\\angle P_1BA$. Then $P_1A$ is the longest side of triangle $P_1BA$, so $AB < P_1A \\le 1$. $\\square$\n\n**Odd $n$ fail.** By (i), no $Q_j$ lies on line $P_1P_2$. For each $i$, the points $Q_i, Q_{i+1}$ satisfy $Q_iQ_{i+1} \\ge 1$ and all distances to $P_1, P_2$ are at most $1$, while $P_1P_2 \\ge 1$. By the lemma, $Q_i$ and $Q_{i+1}$ lie on opposite sides of line $P_1P_2$. So the side alternates along $Q_1, Q_2, \\ldots, Q_{n+1} = Q_1$. With $n$ odd, $Q_1$ would be on the opposite side from itself, a contradiction. ∎"
+      }
+    ],
+    "topics": [
+      "geometry",
+      "logic"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tst-2024-05",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2024",
+      "year": 2024,
+      "number": 5,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2024.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "numeric",
+    "prompt": "Suppose $a_1 < a_2 < \\cdots < a_{2024}$ is an arithmetic sequence of positive integers, and $b_1 < b_2 < \\cdots < b_{2024}$ is a geometric sequence of positive integers. Find the maximum possible number of integers that could appear in both sequences, over all possible choices of the two sequences.",
+    "image": null,
+    "choices": null,
+    "answer": "11",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "p-adic valuations along an arithmetic progression",
+        "body": "The answer is $11$.\n\n**Construction.** $a_i = i$ and $b_i = 2^{i-1}$ share $1, 2, 4, \\ldots, 1024 = 2^{10}$, i.e. $11$ terms ($2^{11} = 2048 > 2024$).\n\n**Lemma.** Let $p$ be a prime, $C_p = \\lfloor \\log_p 2023 \\rfloor$. In an arithmetic progression of $2024$ positive integers, $\\nu_p$ takes at most $C_p + 2$ distinct values.\n\n*Proof.* Dividing all terms by the gcd $g$ of the first term and the difference shifts every $\\nu_p$ by $\\nu_p(g)$, so assume $a_i = a + (i-1)d$ with $\\gcd(a, d) = 1$. If $p \\mid d$, then $p \\nmid a$ and all $a_i \\equiv a \\not\\equiv 0 \\pmod p$, so $\\nu_p \\equiv 0$. Now let $p \\nmid d$, and let $M = \\nu_p(a_m)$ be the maximum. If $M \\le C_p$, all values lie in $\\{0, \\ldots, C_p\\}$. Otherwise, for $i \\ne m$ we have $|i - m| \\le 2023 < p^{C_p + 1}$, so $\\nu_p((i - m)d) = \\nu_p(i - m) \\le C_p < M$. Hence $\\nu_p(a_i) = \\nu_p(a_m + (i-m)d) = \\nu_p(i - m) \\le C_p$. So the values lie in $\\{0, \\ldots, C_p\\} \\cup \\{M\\}$. $\\square$\n\n**Bound.** Let $\\rho > 1$ be the (rational) common ratio of $(b_i)$. If $\\nu_p(\\rho) \\ne 0$, the terms $b_i$ have pairwise distinct $\\nu_p$. So the common terms have distinct $\\nu_p$, and by the lemma there are at most $C_p + 2$ of them.\n- If $\\nu_p(\\rho) \\ne 0$ for some prime $p \\ge 3$: at most $C_3 + 2 = 6 + 2 = 8$ common terms (since $3^6 = 729 \\le 2023 < 2187 = 3^7$).\n- Otherwise $\\rho = 2^e$ with $e \\ge 1$, and $C_2 = 10$ gives at most $12$. Suppose there are $12$. Write $a_i = g\\,a_i'$ as in the lemma, with $(a'_i)$ an arithmetic progression of positive integers with coprime first term and difference $d'$. Since the common terms have $12$ distinct values of $\\nu_2$, $d'$ is odd, and the values of $\\nu_2(a'_i)$ at the common terms are exactly $0, 1, \\ldots, 10, M$ with $M \\ge 11$. The common terms divided by $g$ differ by powers of $2$, so they are $\\beta, 2\\beta, 4\\beta, \\ldots, 2^{10}\\beta, 2^M\\beta$ for an odd integer $\\beta$, all terms of $(a'_i)$. As $\\beta$ and $2\\beta$ are both terms, $d' \\le \\beta$. Then every term of $(a'_i)$ is at most $\\beta + 2023d' \\le 2024\\beta < 2^{11}\\beta \\le 2^M\\beta$, a contradiction.\n\nHence at most $11$ integers appear in both sequences.\n\n**Answer: $11$.**"
+      }
+    ],
+    "topics": [
+      "number-theory",
+      "sequences-series"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tst-2024-06",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2024",
+      "year": 2024,
+      "number": 6,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2024.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Find all functions $f\\colon \\mathbb{R} \\to \\mathbb{R}$ such that for all real numbers $x$ and $y$,\n$$f(xf(y)) + f(y) = f(x + y) + f(xy).$$",
+    "image": null,
+    "choices": null,
+    "answer": "All constant functions and $f(x) = x + 1$ (show a periodic solution is constant, then derive $f(f(x)+y) = f(x)+f(y)$, $f(0)=1$, and $f(u)+f(v) = f(u+v)+1$).",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Kill periods, then derive Cauchy-type relations",
+        "body": "The answer: all constant functions, and $f(x) = x + 1$. Both work: constants trivially, and for $f(x) = x + 1$ both sides equal $xy + x + y + 2$. Let $P(x, y)$ denote the equation, and assume $f$ is not constant.\n\n**Claim 1. A periodic $f$ is constant.** If $d \\ne 0$ is a period, then comparing $P(x, y + d)$ with $P(x, y)$ gives $f(x(y + d)) = f(xy)$. With $y = 0$, $f(dx) = f(0)$ for all $x$. So our $f$ has no nonzero period.\n\n**Claim 2. $f(f(x) + y) = f(f(y) + x)$.** By $P(f(x), y)$ and then $P(y, x)$,\n$$f(f(x)f(y)) = f(f(x) + y) + f(f(x)y) - f(y) = f(f(x) + y) + f(x + y) + f(xy) - f(x) - f(y).$$\nThe left side and the terms $f(x+y) + f(xy) - f(x) - f(y)$ are symmetric in $x, y$, so $f(f(x) + y)$ is too.\n\n**Claim 3. $f(f(x) + y) = f(x) + f(y)$.** Using Claim 2 repeatedly, for all $z$:\n$$f\\big(z + f(f(x) + y)\\big) = f\\big(f(z) + f(x) + y\\big) = f\\big(x + f(f(z) + y)\\big) = f\\big(x + f(f(y) + z)\\big) = f\\big(f(x) + f(y) + z\\big).$$\nSo $f(f(x) + y) - f(x) - f(y)$ is a period of $f$, hence $0$ by Claim 1.\n\n**Claim 4. $f(0) = 1$ and $f(x + 1) = f(x) + 1$.** Let $c = f(0)$. $P(z, 0)$ gives $f(cz) = f(z)$. Then $P(cx, y)$ reads $f(cxf(y)) + f(y) = f(cx + y) + f(cxy)$, i.e. $f(xf(y)) + f(y) = f(cx + y) + f(xy)$. Comparing with $P(x, y)$ gives $f(y + cx) = f(y + x)$. So $(c - 1)x$ is a period for every $x$, forcing $c = 1$. Then Claim 3 with $x = 0$ gives $f(1 + y) = 1 + f(y)$.\n\n**Claim 5. $f(u) + f(v) = f(u + v) + 1$.** By Claim 3, $f((x+1)f(y)) = f(f(y) + xf(y)) = f(y) + f(xf(y)) = f(x+y) + f(xy)$, using $P(x, y)$. By $P(x + 1, y)$ and Claim 4,\n$$f((x+1)f(y)) = f(x + y + 1) + f(xy + y) - f(y) = f(x + y) + 1 + f(xy + y) - f(y).$$\nComparing, $f(xy) + f(y) = f(xy + y) + 1$. For $v \\ne 0$, put $y = v$, $x = u/v$. For $v = 0$ the claim is $f(0) = 1$.\n\n**Conclusion.** By Claims 3, 5 and 4,\n$$f(f(x) + y) = f(x) + f(y) = f(x + y) + 1 = f(x + y + 1).$$\nIf $f(x) \\ne x + 1$ for some $x$, then $f(x) - x - 1$ would be a nonzero period, contradicting Claim 1. Hence $f(x) = x + 1$ for all $x$. ∎"
+      }
+    ],
+    "topics": [
+      "functional-equations"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  }
+]

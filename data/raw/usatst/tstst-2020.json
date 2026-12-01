@@ -1,0 +1,308 @@
+[
+  {
+    "id": "usatst-tstst-2020-01",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2020",
+      "year": 2020,
+      "number": 1,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2020.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $a$, $b$, $c$ be fixed positive integers. There are $a+b+c$ ducks sitting in a circle, one behind the other. Each duck picks either *rock*, *paper*, or *scissors*, with $a$ ducks picking rock, $b$ ducks picking paper, and $c$ ducks picking scissors.\n\nA *move* consists of an operation of one of the following three forms:\n* If a duck picking rock sits behind a duck picking scissors, they switch places.\n* If a duck picking paper sits behind a duck picking rock, they switch places.\n* If a duck picking scissors sits behind a duck picking paper, they switch places.\n\nDetermine, in terms of $a$, $b$, and $c$, the maximum number of moves which could take place, over all possible initial configurations.",
+    "image": null,
+    "choices": null,
+    "answer": "$\\max(ab, bc, ca)$. Each move reverses the orientation of the rock–paper–scissors triples containing the two swapped ducks, always in the same direction, so a monovariant bounded by $abc$ drops by at least $\\min(a,b,c)$ per move; scissors filtering through papers attains the bound.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "A monovariant on triples",
+        "body": "**Answer: $\\max(ab, bc, ca)$.**\n\nOrient the circle so that \"forward\" is the direction the ducks face. Consider the $abc$ *triples* consisting of one rock duck $r$, one paper duck $p$ and one scissors duck $s$. Going forward around the circle, each triple appears either in the cyclic order $r\\to s\\to p$ (call the triple *feisty*) or $r\\to p\\to s$.\n\n**Effect of a move.** A move swaps two adjacent ducks. This reverses the cyclic order of every triple containing both of them and does not change any other triple. Check the three kinds of moves:\n* rock directly behind scissors: going forward, the triple reads $r, s, \\dots, p$, i.e. $r\\to s\\to p$ (feisty); after the swap it reads $s, r,\\dots,p$, i.e. $r\\to p\\to s$;\n* paper directly behind rock: $p, r,\\dots, s$ is $p\\to r\\to s$, the same cyclic order as $r\\to s\\to p$ (feisty); after the swap it is not;\n* scissors directly behind paper: $s, p, \\dots, r$ is $s\\to p\\to r$, again feisty, and after the swap it is not.\n\nSo each move turns feisty triples into non-feisty ones: a rock–scissors swap decreases the number of feisty triples by exactly $b$ (one for each paper duck), a paper–rock swap by $c$, and a scissors–paper swap by $a$. In every case the decrease is at least $\\min(a,b,c)$.\n\n**Upper bound.** There are at most $abc$ feisty triples at the start and never fewer than $0$, so the number of moves is at most $\\frac{abc}{\\min(a,b,c)} = \\max(ab,bc,ca)$.\n\n**Construction.** The rules are invariant under the cyclic relabeling rock $\\to$ paper $\\to$ scissors $\\to$ rock, so we may assume $a = \\min(a,b,c)$, and then $\\max(ab,bc,ca) = bc$. Going forward, seat the ducks as a block of rocks, then a block of scissors, then a block of papers. The frontmost scissors duck sits directly behind the first paper duck; let it swap forward through all $b$ papers. Then do the same with each of the remaining scissors ducks, front to back. Every swap is a valid scissors-behind-paper move, and every scissors duck passes every paper duck once, giving $bc$ moves. ∎"
+      }
+    ],
+    "topics": [
+      "counting",
+      "games",
+      "logic"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2020-02",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2020",
+      "year": 2020,
+      "number": 2,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2020.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $ABC$ be a scalene triangle with incenter $I$. The incircle of $ABC$ touches $\\overline{BC}$, $\\overline{CA}$, $\\overline{AB}$ at points $D$, $E$, $F$, respectively. Let $P$ be the foot of the altitude from $D$ to $\\overline{EF}$, and let $M$ be the midpoint of $\\overline{BC}$. The rays $AP$ and $IP$ intersect the circumcircle of triangle $ABC$ again at points $G$ and $Q$, respectively. Show that the incenter of triangle $GQM$ coincides with $D$.",
+    "image": null,
+    "choices": null,
+    "answer": "Inverting in the incircle shows $Q$ is the second intersection of $(AEIF)$ with $(ABC)$, so $QB/QC = BF/CE = BD/DC$; a harmonic projection gives $(Q,G;B,C) = -1$, so also $GB/GC = BD/DC$. Thus $QD$, $GD$ bisect $\\angle BQC$, $\\angle BGC$, and since $QG$, $GQ$ are symmedians while $QM$, $GM$ are medians, $D$ is the incenter of $GQM$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Inversion and a harmonic quadrilateral",
+        "body": "Let $\\Gamma$ be the circumcircle of $ABC$ and $\\omega$ the incircle (radius $r$).\n\n**Step 1: $Q$ lies on the circle $(AEIF)$.** Invert in $\\omega$. The points $D, E, F$ are fixed. The line $EF$ maps to the circle through $I, E, F$, which is the circle $(AEIF)$ with diameter $AI$. The midpoint $X$ of $EF$ maps to $A$, because $IX\\perp EF$ and $IX\\cdot IA = IE^2 = r^2$ in the right triangle $IEA$; likewise the midpoints of $FD$, $DE$ map to $B$, $C$. Hence the nine-point circle of $\\triangle DEF$ maps to $\\Gamma$. The foot $P$ lies on $EF$ and on that nine-point circle, so its inverse lies on $(AEIF)$, on $\\Gamma$ and on ray $IP$. Ray $IP$ meets $\\Gamma$ only once ($I$ is inside $\\Gamma$), so the inverse of $P$ is $Q$. (Since $ABC$ is scalene, $DE\\ne DF$, so $P\\ne X$ and $Q\\ne A$.)\n\n**Step 2: $QD$ bisects $\\angle BQC$.** $Q$ is the second intersection of the circles $(AFE)$ and $(ABC)$, and lines $FB$ and $EC$ meet at $A$, so $Q$ is the center of the spiral similarity taking $F\\mapsto B$, $E\\mapsto C$. Hence $\\triangle QFB\\sim\\triangle QEC$, and\n$$\\frac{QB}{QC} = \\frac{FB}{EC} = \\frac{DB}{DC},$$\nusing equal tangent lengths. By the angle bisector theorem, $QD$ bisects $\\angle BQC$.\n\n**Step 3: $(Q, G; B, C) = -1$ on $\\Gamma$.** In the kite $AEIF$ ($AE = AF$, $IE = IF$) inscribed in $(AEIF)$, we have $(A, I; E, F) = -1$. Project from $Q$ onto line $EF$: $A\\mapsto AQ\\cap EF$, $I\\mapsto P$ (as $Q, P, I$ are collinear), $E\\mapsto E$, $F\\mapsto F$. So $(AQ\\cap EF, P; E, F) = -1$. Now project line $EF$ from $A$ onto $\\Gamma$: $AQ\\cap EF\\mapsto Q$, $P\\mapsto G$, $E\\mapsto C$, $F\\mapsto B$. Hence $(Q, G; C, B) = -1$, i.e. $QBGC$ is a harmonic quadrilateral. In particular $Q$ and $G$ lie on opposite arcs $BC$, and\n$$\\frac{GB}{GC} = \\frac{QB}{QC} = \\frac{DB}{DC},$$\nso $GD$ bisects $\\angle BGC$.\n\n**Step 4: conclusion.** Since $QBGC$ is harmonic, $QG$ is the $Q$-symmedian of $\\triangle QBC$, while $QM$ is its median; these are isogonal, i.e. symmetric about the bisector $QD$ of $\\angle BQC$, and both lie inside that angle. So $QD$ is the internal bisector of $\\angle MQG$. In the same way, $GQ$ is the $G$-symmedian and $GM$ the median of $\\triangle GBC$, so $GD$ is the internal bisector of $\\angle MGQ$.\n\nThe internal bisectors of two angles of triangle $GQM$ meet at its incenter, so the incenter of $\\triangle GQM$ is $D$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2020-03",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2020",
+      "year": 2020,
+      "number": 3,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2020.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "We say a nondegenerate triangle whose angles have measures $\\theta_1$, $\\theta_2$, $\\theta_3$ is *quirky* if there exist integers $r_1$, $r_2$, $r_3$, not all zero, such that\n$$r_1\\theta_1 + r_2\\theta_2 + r_3\\theta_3 = 0.$$\nFind all integers $n \\ge 3$ for which a triangle with side lengths $n-1$, $n$, $n+1$ is quirky.",
+    "image": null,
+    "choices": null,
+    "answer": "$n = 3, 4, 5, 7$. Quirkiness means $\\cos(r\\alpha) = \\pm\\cos(s\\gamma)$ for some $r, s\\ge0$ not both zero, i.e. $P_r\\!\\big(\\tfrac{n+4}{n+1}\\big) = \\pm P_s\\!\\big(\\tfrac{n-4}{n-1}\\big)$ with monic integer Chebyshev-type $P_k$; comparing denominators forces $n+1$, $n-1$ to be of the form $2^i$ or $3\\cdot 2^i$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Chebyshev polynomials and denominators",
+        "body": "**Answer: $n \\in\\{3, 4, 5, 7\\}$.**\n\nLet $\\alpha<\\beta<\\gamma$ be the angles opposite $n-1, n, n+1$. By the law of cosines,\n$$2\\cos\\alpha = \\frac{n^2 + (n+1)^2 - (n-1)^2}{n(n+1)} = \\frac{n+4}{n+1},\\qquad 2\\cos\\gamma = \\frac{n^2 + (n-1)^2 - (n+1)^2}{n(n-1)} = \\frac{n-4}{n-1}.$$\n\n**Chebyshev-type polynomials.** For $k\\ge0$ there is $P_k\\in\\mathbb Z[X]$ with $P_k(X + X^{-1}) = X^k + X^{-k}$: $P_0 = 2$, $P_1 = X$, $P_{k+1} = XP_k - P_{k-1}$. By induction $P_k$ is monic of degree $k$ for $k\\ge1$, and $P_k(2\\cos\\theta) = 2\\cos k\\theta$.\n\n**Claim 1: the triangle is quirky iff $\\cos(r\\alpha) = \\pm\\cos(s\\gamma)$ for some integers $r, s\\ge0$, not both $0$.** If $x\\alpha + y\\beta + z\\gamma = 0$ with $x,y,z$ not all zero, substitute $\\beta = \\pi - \\alpha - \\gamma$: $(x-y)\\alpha = (y - z)\\gamma - y\\pi$, so $\\cos((x-y)\\alpha) = \\pm\\cos((y-z)\\gamma)$; take $r = |x-y|$, $s = |y-z|$. If $r = s = 0$ then $x = y = z$ and $x\\pi = 0$, so all are zero, a contradiction. Conversely, $\\cos(r\\alpha) = \\pm\\cos(s\\gamma)$ gives $r\\alpha = \\pm s\\gamma + k\\pi$ for an integer $k$, and with $\\pi = \\alpha+\\beta+\\gamma$ this is the relation $(r - k)\\alpha - k\\beta + (\\mp s - k)\\gamma = 0$, whose coefficients are not all zero.\n\nSo we need $P_r(u) = \\pm P_s(v)$ where $u = \\frac{n+4}{n+1}$, $v = \\frac{n-4}{n-1}$.\n\n**The case $rs = 0$.** If $r = 0$, then $s\\ge1$ and $v$ is a rational root of the monic integer polynomial $P_s(X)\\mp2$, so $v$ is an integer: $v = 1 - \\frac{3}{n-1}$ forces $n - 1\\mid 3$, i.e. $n = 4$. If $s = 0$, similarly $u = 1 + \\frac{3}{n+1}$ is an integer, impossible for $n\\ge3$. And $n = 4$ does work: the $3$-$4$-$5$ triangle has $\\alpha + \\beta - \\gamma = 0$.\n\n**The case $r, s\\ge1$.** *Lemma:* if $R$ is a monic integer polynomial of degree $k\\ge1$ and $x = p/q$ in lowest terms, then $R(x) = N/q^k$ with $N\\equiv p^k\\pmod q$, so $N$ is coprime to $q$ and the reduced denominator of $R(x)$ is $q^k$, which has the same prime factors as $q$. Applying this to $P_r(u) = \\pm P_s(v)$: the reduced denominators of $u$ and $v$ have the same set of prime factors.\n\nNow $\\gcd(n+4, n+1)\\mid 3$ and $\\gcd(n-4,n-1)\\mid3$, so the reduced denominators are $n+1$ or $\\frac{n+1}{3}$, and $n-1$ or $\\frac{n-1}{3}$. Since $\\gcd(n+1,n-1)\\mid 2$, their common prime set is contained in $\\{2\\}$; it is not empty, since $u$ is not an integer. Hence each of $n+1$, $n-1$ equals $2^i$ or $3\\cdot2^i$ (with $i\\ge1$), and they differ by $2$:\n* $n+1 = 2^i$, $n-1 = 2^j$: only $4, 2$, giving $n = 3$.\n* $n+1 = 3\\cdot 2^i$, $n - 1 = 2^j$: $3\\cdot2^{i-1} - 2^{j-1} = 1$ forces $i = 1$, $j=2$: $n = 5$.\n* $n+1 = 2^i$, $n-1 = 3\\cdot2^j$: $2^{i-1} - 3\\cdot 2^{j-1} = 1$ forces $j = 1$, $i = 3$: $n = 7$.\n* both divisible by $3$: impossible.\n\n**These work.**\n* $n=3$: $2\\cos\\gamma = -\\frac12$ and $P_2(-\\frac12) = \\frac14 - 2 = -\\frac74 = -2\\cos\\alpha$, so $\\cos2\\gamma = -\\cos\\alpha$.\n* $n=5$: $2\\cos\\alpha = \\frac32$ and $P_2(\\frac32) = \\frac94 - 2 = \\frac14 = 2\\cos\\gamma$, so $\\cos 2\\alpha = \\cos\\gamma$.\n* $n=7$: $2\\cos\\gamma = \\frac12$ and $P_3(\\frac12) = \\frac18 - \\frac32 = -\\frac{11}{8} = -2\\cos\\alpha$, so $\\cos3\\gamma = -\\cos\\alpha$.\n\nBy Claim 1 these triangles are quirky, and together with $n = 4$ these are all. ∎"
+      }
+    ],
+    "topics": [
+      "trigonometry",
+      "number-theory",
+      "polynomials"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2020-04",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2020",
+      "year": 2020,
+      "number": 4,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2020.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Find all pairs of positive integers $(a,b)$ satisfying the following conditions:\n\n(i) $a$ divides $b^4 + 1$,\n\n(ii) $b$ divides $a^4 + 1$,\n\n(iii) $\\lfloor \\sqrt{a} \\rfloor = \\lfloor \\sqrt{b} \\rfloor$.",
+    "image": null,
+    "choices": null,
+    "answer": "$(1,1)$, $(1,2)$, $(2,1)$. Here $ab\\mid(a-b)^4+1$, and the quotient $k$ is at most $15$, odd, and has only prime factors $\\equiv1\\pmod 8$, so $k = 1$; then $ab = (b-a)^4+1$ is solved via its discriminant.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Combine the divisibilities and bound the quotient",
+        "body": "**Answer: $(1,1)$, $(1,2)$, $(2,1)$**, which clearly work.\n\nA common divisor of $a$ and $b$ divides $b^4+1$ and $b$, hence $1$; so $\\gcd(a,b) = 1$. Since $(a - b)^4\\equiv b^4\\pmod a$ and $\\equiv a^4\\pmod b$, both $a$ and $b$ divide $(a-b)^4 + 1$, hence so does $ab$. Let\n$$k = \\frac{(b-a)^4+1}{ab}\\in\\mathbb Z_{>0}.$$\nIf $a = b$ then $a = b = 1$; assume now $a\\ne b$.\n\n**$k\\le 15$.** Let $m = \\lfloor\\sqrt a\\rfloor = \\lfloor\\sqrt b\\rfloor$, so $a, b\\in[m^2, m^2+2m]$ and $|b - a|\\le 2m$. As $a \\ne b$, $ab\\ge m^2(m^2+1)\\ge m^4+1$, while $(b-a)^4 + 1\\le 16m^4+1$. So $k\\le\\frac{16m^4+1}{m^4+1} < 16$.\n\n**$k$ is odd.** If $k$ were even, $ab$ would be even, so (as $\\gcd(a,b) = 1$) exactly one of $a, b$ is even and $b-a$ is odd. Then $(b-a)^4+1\\equiv 2\\pmod 4$, but $ab\\cdot k$ is divisible by $4$. Contradiction.\n\n**$k = 1$.** Let $\\ell$ be an odd prime dividing $k$, so $\\ell\\mid x^4+1$ with $x = b - a$. Then $x^4\\equiv-1\\not\\equiv 1$ and $x^8\\equiv 1\\pmod\\ell$, so $x$ has order $8$ mod $\\ell$ and $8\\mid\\ell-1$; thus $\\ell\\ge17$. Since $k\\le 15$ is odd, $k = 1$.\n\n**Solving $ab = (b-a)^4+1$.** By symmetry let $b = a + d$ with $d\\ge1$. Then $a^2 + da - (d^4+1) = 0$, whose discriminant $4d^4 + d^2 + 4$ must be a perfect square. For $d = 1$: $a^2 + a - 2 = 0$, so $a = 1$, giving $(1,2)$. For $d\\ge2$:\n$$(2d^2)^2 < 4d^4 + d^2 + 4 < 4d^4 + 4d^2 + 1 = (2d^2+1)^2,$$\nthe right inequality being $3 < 3d^2$; so there is no solution.\n\nHence the solutions are $(1,1)$, $(1,2)$, $(2,1)$. ∎"
+      }
+    ],
+    "topics": [
+      "number-theory"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2020-05",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2020",
+      "year": 2020,
+      "number": 5,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2020.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $\\mathbb{N}^2$ denote the set of ordered pairs of positive integers. A finite subset $S$ of $\\mathbb{N}^2$ is *stable* if whenever $(x,y)$ is in $S$, then so are all points $(x',y')$ of $\\mathbb{N}^2$ with both $x' \\le x$ and $y' \\le y$.\n\nProve that if $S$ is a stable set, then among all stable subsets of $S$ (including the empty set and $S$ itself), at least half of them have an even number of elements.",
+    "image": null,
+    "choices": null,
+    "answer": "Induct on $|S|$. Find a point $p=(x,y)\\in S$ with $(x+1,y+1)\\notin S$ and $xy$ even; stable subsets containing $p$ split as the rectangle $R(p)$ plus independent stable pieces above and to the right of $p$, giving $(E_1-O_1)(E_2-O_2)\\ge0$, and those not containing $p$ are the stable subsets of a smaller stable set.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Induction via a pivotal point",
+        "body": "For a stable set $T$ let $E(T)$, $O(T)$ be the numbers of its stable subsets of even and odd size; we prove $E(T)\\ge O(T)$ by strong induction on $|T|$. For $|T| = 0$ the only subset is $\\varnothing$; for $|T| = 1$ there are $\\varnothing$ and $T$. Now let $|S|\\ge2$.\n\nFor $p = (x,y)$ let $R(p) = \\{(x',y') : x'\\le x,\\ y'\\le y\\}$, of size $xy$. Call $p\\in S$ *pivotal* if $(x+1, y+1)\\notin S$ and $xy$ is even.\n\n**A pivotal point exists.** A stable set is a \"staircase\": its rows are left-justified and do not get longer going up. Let the top row be row $Y$, of length $L$.\n* If $L\\ge2$, take $(L-1, Y)$ and $(L, Y)$: one of $(L-1)Y$, $LY$ is even, and neither point has $(x+1, y+1)$ in $S$ since row $Y+1$ is empty.\n* If $L = 1$, then $Y\\ge2$ (otherwise $|S| = 1$). Take $(1, Y)$ and $(1, Y-1)$: one of $Y$, $Y - 1$ is even, and $(2, Y+1)$, $(2, Y)$ are not in $S$.\n\n**Splitting.** Fix a pivotal $p = (x, y)$. Let $S_1 = \\{(x', y')\\in S: y' > y\\}$ and $S_2 = \\{(x', y')\\in S: x' > x\\}$. No point of $S$ has both $x' > x$ and $y' > y$ (it would force $(x+1,y+1)\\in S$), so $S = R(p)\\sqcup S_1\\sqcup S_2$, every point of $S_1$ has $x'\\le x$, and every point of $S_2$ has $y'\\le y$. Shifting $S_1$ down by $y$ and $S_2$ left by $x$ gives stable sets $S_1'$, $S_2'$.\n\n*Stable subsets containing $p$.* Such a subset $T$ contains $R(p)$. One checks directly that $T\\mapsto(T\\cap S_1, T\\cap S_2)$ is a bijection onto pairs $(T_1, T_2)$ with $T_1\\subseteq S_1$, $T_2\\subseteq S_2$ whose shifts are stable subsets of $S_1'$, $S_2'$: a point below or to the left of a point of $T_1$ is either in $S_1$ (and then in $T_1$ by stability of the shift) or has $x'\\le x$, $y'\\le y$, i.e. lies in $R(p)$; similarly for $T_2$. Since $|T| = xy + |T_1| + |T_2|$ with $xy$ even, $T$ is even iff $|T_1|\\equiv|T_2|\\pmod 2$. Writing $E_i = E(S_i')$, $O_i = O(S_i')$, the even ones number $E_1E_2 + O_1O_2$ and the odd ones $E_1O_2 + O_1E_2$, and\n$$(E_1E_2 + O_1O_2) - (E_1O_2 + O_1E_2) = (E_1 - O_1)(E_2 - O_2)\\ge0$$\nby the induction hypothesis ($|S_i'| < |S|$).\n\n*Stable subsets not containing $p$.* Such a subset contains no point $\\ge p$ coordinatewise, so these are exactly the stable subsets of $S^- = S\\setminus\\{q\\in S: q\\ge p\\}$, which is stable and smaller than $S$. By induction, at least half of them are even.\n\nAdding the two parts, $E(S)\\ge O(S)$. ∎"
+      }
+    ],
+    "topics": [
+      "counting",
+      "logic"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2020-06",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2020",
+      "year": 2020,
+      "number": 6,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2020.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $A$, $B$, $C$, $D$ be four points such that no three are collinear and $D$ is not the orthocenter of triangle $ABC$. Let $P$, $Q$, $R$ be the orthocenters of $\\triangle BCD$, $\\triangle CAD$, $\\triangle ABD$, respectively. Suppose that lines $AP$, $BQ$, $CR$ are pairwise distinct and are concurrent. Show that the four points $A$, $B$, $C$, $D$ lie on a circle.",
+    "image": null,
+    "choices": null,
+    "answer": "The hexagon $AQCPBR$ has opposite sides parallel and concurrent main diagonals, so it is centrally symmetric about the concurrency point $T$; projecting onto each side line shows that the reflection of $T$ in the centroid of $A,B,C,D$ is equidistant from all four points.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Central symmetry and projections",
+        "body": "Let $T$ be the common point of $AP$, $BQ$, $CR$, and $H$ the orthocenter of $ABC$.\n\n**Step 1: $T$ is the midpoint of $AP$, $BQ$, $CR$.** We have $AQ\\parallel BP$ (both $\\perp CD$), $QC\\parallel BR$ (both $\\perp AD$), $CP\\parallel AR$ (both $\\perp BD$). These parallel pairs are distinct lines: e.g. if $AQ$ and $BP$ coincided, $A, Q, B, P$ would be collinear and lines $AP$, $BQ$ would coincide.\n\nFrom $AQ\\parallel PB$, with $A\\in TP$ and $Q\\in TB$, there is a homothety at $T$ with $A - T = \\lambda(P - T)$ and $Q - T = \\lambda(B - T)$. From $QC\\parallel BR$: $Q - T = \\mu(B - T)$ and $C - T = \\mu(R - T)$, so $\\mu = \\lambda$. From $CP\\parallel RA$: $C - T = \\nu(R - T)$ and $P - T = \\nu(A - T)$, so $\\nu = \\lambda$. Then $A - T = \\lambda^2(A - T)$, so $\\lambda = \\pm1$; $\\lambda = 1$ would give $A = P$, leaving line $AP$ undefined. Hence $\\lambda = -1$: $P$, $Q$, $R$ are the reflections of $A$, $B$, $C$ in $T$.\n\n**Step 2: $T$ is the midpoint of $DH$.** Since $QR$ is the reflection of $BC$ in $T$, $QR\\parallel BC\\perp DP$; similarly $RP\\parallel CA\\perp DQ$. So $D$ is the orthocenter of $\\triangle PQR$, the reflection of $\\triangle ABC$ in $T$. Hence $D$ is the reflection of $H$ in $T$.\n\n**Step 3: the circumcenter.** Let $S = \\frac14(A+B+C+D)$ and $O = 2S - T = \\frac12(A+B+C+D) - T$. Let $\\pi$ be the orthogonal projection onto line $BC$; it is affine, so $\\pi(O) = \\frac12\\big(\\pi(A) + B + C + \\pi(D)\\big) - \\pi(T)$. Since $DP\\perp BC$, $\\pi(P) = \\pi(D)$, and $T$ is the midpoint of $AP$, so $\\pi(T) = \\frac12(\\pi(A) + \\pi(D))$. Therefore $\\pi(O) = \\frac{B+C}2$, i.e. $O$ lies on the perpendicular bisector of $BC$: $OB = OC$. The same argument with line $CA$ gives $OC = OA$.\n\nFor line $AD$, let $\\pi'$ be the projection onto it. As $CQ\\perp AD$, $\\pi'(Q) = \\pi'(C)$, and $T$ is the midpoint of $BQ$, so $\\pi'(T) = \\frac12(\\pi'(B) + \\pi'(C))$ and\n$$\\pi'(O) = \\tfrac12\\big(A + \\pi'(B) + \\pi'(C) + D\\big) - \\tfrac12\\big(\\pi'(B)+\\pi'(C)\\big) = \\tfrac{A+D}{2},$$\nso $OA = OD$.\n\nThus $OA = OB = OC = OD$, and $A, B, C, D$ lie on the circle centered at $O$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2020-07",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2020",
+      "year": 2020,
+      "number": 7,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2020.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Find all nonconstant polynomials $P(z)$ with complex coefficients for which all complex roots of the polynomials $P(z)$ and $P(z) - 1$ have absolute value $1$.",
+    "image": null,
+    "choices": null,
+    "answer": "$P(z) = \\lambda z^n - \\mu$ with $n\\ge1$, $|\\lambda| = |\\mu|$ and $\\operatorname{Re}\\mu = -\\frac12$. Comparing the \"conjugate-reciprocal\" forms of $P$ and $P-1$ shows all middle coefficients vanish.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Conjugate-reciprocal polynomials",
+        "body": "**These work.** If $P = \\lambda z^n - \\mu$, the roots of $P$ satisfy $z^n = \\mu/\\lambda$ and those of $P - 1$ satisfy $z^n = (\\mu+1)/\\lambda$. Both have modulus $1$ iff $|\\mu| = |\\mu+1| = |\\lambda|$, and $|\\mu| = |\\mu + 1|$ iff $\\operatorname{Re}\\mu = -\\frac12$.\n\n**Only these.** Let $\\deg P = n\\ge1$ with leading coefficient $c$, and write $P = cA$, $P - 1 = cB$ with\n$$A(x) = \\prod_{i=1}^n(x - a_i),\\qquad B(x) = \\prod_{i=1}^n(x - b_i),\\qquad |a_i| = |b_i| = 1 .$$\nThen $A - B = 1/c$, so $A$ and $B$ have the same coefficients of $x^k$ for $k\\ge1$; write $A_k$ for these, and let $\\alpha = \\prod a_i$, $\\beta = \\prod b_i$. The constant terms are $(-1)^n\\alpha$ and $(-1)^n\\beta$, so $\\alpha - \\beta = (-1)^n/c\\ne0$.\n\nFor a polynomial $F$ of degree $\\le n$ let $F^*(x) = x^n\\,\\overline{F(1/\\bar x)}$. Since $\\bar a_i = 1/a_i$,\n$$A^*(x) = \\prod(1 - \\bar a_ix) = \\prod\\Big(1 - \\frac{x}{a_i}\\Big) = \\frac{(-1)^n}{\\alpha}A(x),\\qquad B^*(x) = \\frac{(-1)^n}{\\beta}B(x).$$\nSubtracting, and using $(A - B)^* = \\overline{c}^{\\,-1}x^n$,\n$$\\frac{A(x)}{\\alpha} - \\frac{B(x)}{\\beta} = (-1)^n\\,\\overline{c}^{\\,-1}x^n .$$\nFor $1\\le k\\le n-1$, comparing coefficients of $x^k$ gives $\\frac{A_k}{\\alpha} = \\frac{A_k}{\\beta}$, and since $\\alpha\\ne\\beta$, $A_k = 0$.\n\nHence $A(x) = x^n + A_0$ and $P(z) = cz^n + cA_0$, which has the form $\\lambda z^n - \\mu$; by the first paragraph, $|\\lambda| = |\\mu|$ and $\\operatorname{Re}\\mu = -\\frac12$. ∎"
+      }
+    ],
+    "topics": [
+      "polynomials",
+      "complex-numbers"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2020-08",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2020",
+      "year": 2020,
+      "number": 8,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2020.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "For every positive integer $N$, let $\\sigma(N)$ denote the sum of the positive integer divisors of $N$. Find all integers $m \\ge n \\ge 2$ satisfying\n$$\\frac{\\sigma(m) - 1}{m-1} = \\frac{\\sigma(n) - 1}{n-1} = \\frac{\\sigma(mn) - 1}{mn - 1}.$$",
+    "image": null,
+    "choices": null,
+    "answer": "Exactly the pairs where $m$ and $n$ are powers of the same prime. The divisors of $m$ together with $m$ times the divisors of $n$ already sum to $\\sigma(mn)$, so these are all divisors of $mn$, which forces $m$, $n$ to be powers of one prime.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Counting divisors of $mn$",
+        "body": "**These work.** For a prime power, $\\sigma(p^e) - 1 = p + \\dots + p^e = \\frac{p(p^e-1)}{p-1}$, so $\\frac{\\sigma(p^e)-1}{p^e - 1} = \\frac{p}{p-1}$, independent of $e$. If $m = p^e$, $n = p^f$, then $mn = p^{e+f}$ and all three fractions equal $\\frac{p}{p-1}$.\n\n**Only these.** Let $\\lambda$ be the common value, so $\\sigma(N) = \\lambda(N-1) + 1$ for $N\\in\\{m, n, mn\\}$. The divisors of $mn$ include all divisors of $m$, and the numbers $me$ for divisors $e>1$ of $n$; the latter exceed $m$, so all these are distinct. Hence\n$$\\sigma(mn)\\ge\\sigma(m) + m(\\sigma(n) - 1) = \\lambda(m-1) + 1 + m\\lambda(n-1) = \\lambda(mn - 1) + 1 = \\sigma(mn).$$\nEquality holds, so **every divisor of $mn$ is a divisor of $m$ or equals $me$ with $e\\mid n$.**\n\n* Every prime $q\\mid n$ divides $m$: otherwise $q$ is a divisor of $mn$ that does not divide $m$, so $q = me$ with $m\\ge2$, forcing $m = q$, a contradiction.\n* Let $p$ be a prime dividing $n$ (so also $m$), with $\\nu_p(m) = a\\ge1$, $\\nu_p(n) = b\\ge1$. The divisor $p^{a+b}$ of $mn$ does not divide $m$, so $p^{a+b} = me$ with $e\\mid n$; thus $m\\mid p^{a+b}$ and $m = p^a$ is a power of $p$. Then every prime factor of $n$ divides $m$, i.e. equals $p$, so $n$ is a power of $p$ too.\n\n**Answer:** all $m\\ge n\\ge 2$ that are powers of the same prime. ∎"
+      }
+    ],
+    "topics": [
+      "number-theory"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2020-09",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2020",
+      "year": 2020,
+      "number": 9,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2020.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "numeric",
+    "prompt": "Ten million fireflies are glowing in $\\mathbb{R}^3$ at midnight. Some of the fireflies are friends, and friendship is always mutual. Every second, one firefly moves to a new position so that its distance from each one of its friends is the same as it was before moving. This is the only way that the fireflies ever change their positions. No two fireflies may ever occupy the same point.\n\nInitially, no two fireflies, friends or not, are more than a meter away. Following some finite number of seconds, all fireflies find themselves at least ten million meters away from their original positions. Given this information, find the greatest possible number of friendships between the fireflies.",
+    "image": null,
+    "choices": null,
+    "answer": "33333333333333",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Turán's theorem plus a rigidity argument",
+        "body": "Let $n = 10^7$ and $f(m) = \\lfloor m^2/3\\rfloor$. The answer is $f(n) = \\frac{n^2-1}{3} = 33\\,333\\,333\\,333\\,333$.\n\n**Construction.** Take three parallel lines $\\ell_A, \\ell_B, \\ell_C$ through the vertices of an equilateral triangle of side $\\frac12$, and put the fireflies on them, as equally as possible ($3333334$, $3333333$, $3333333$), all within a segment of length $\\frac12$ across the lines; then all distances are less than $1$. Two fireflies are friends iff they lie on different lines: $3x^2+2x = \\frac{n^2-1}{3}$ friendships with $x = 3333333$.\n\nReflecting $\\ell_A$ together with its fireflies (one firefly at a time) in the plane through $\\ell_B$, $\\ell_C$ is allowed: every friend of a firefly on $\\ell_A$ lies in the mirror plane, so its distances are preserved, and the images land on an empty line. Repeating this for $\\ell_B$, $\\ell_C$, $\\ell_A, \\dots$ in cyclic order \"rolls\" the triangle along a strip of the triangular lattice: if the successive vertex positions are $v_0, v_1, v_2, \\dots$, then $v_{i+3}$ is the reflection of $v_i$ in line $v_{i+1}v_{i+2}$, which is $v_{i+1}$ translated by one side length along the strip. So after enough steps every firefly is more than $10^7$ meters from its start.\n\n**Upper bound.** Every firefly ends far from its start, so **every firefly moves at least once**. A moving firefly keeps its distances to all its friends; if its friends' positions are not coplanar, these distances determine its position, so **when a firefly moves, its friends are coplanar**. Also, distances between friends never change.\n\n*No coplanar $K_4$.* Suppose $a,b,c,d$ are pairwise friends; their mutual distances are fixed, so the shape $ABCD$ is fixed. If it is planar and $B, C, D$ are not collinear, the only point with $a$'s distances to $B, C, D$ in that plane is $A$ itself, and its mirror image is $A$, so $a$ never moves. If three of them, say $B, C, D$, are collinear, then $b$'s distances to $C$ and $D$ determine $B$ (two spheres tangent at $B$), so $b$ never moves. Either way we contradict the fact that all fireflies move. So every $K_4$ of friends spans a non-degenerate tetrahedron $ABCD$ of fixed shape; we use it as a reference frame.\n\n*Key claim: at most $12$ fireflies $e\\notin\\{a,b,c,d\\}$ are friends with at least three of $a,b,c,d$.* No $e$ is friends with all four: its position in the frame would be fixed, and, since each of $a, b, c, d$ moves, it would lie in all four face planes, which have no common point. Suppose $e$ is friends with exactly $a, b, c$. Then in the frame $e$ is always at one of the two mirror points $E_1, E_2$ with respect to plane $ABC$ ($E_1\\ne E_2$, else $e$ is in plane $ABC$ and then $e$ could not move). When $a$ moves, its friends $b, c, d, e$ are coplanar, so the current position of $e$ lies in plane $BCD$; similarly when $b$, $c$ move it lies in planes $ACD$, $ABD$. Label the two points so that $e$ was at $E_1$ at two of these three moments; then $E_1$ lies in two of the planes, say $E_1\\in BCD\\cap ACD = $ line $CD$. It is not in the third plane $ABD$ (otherwise $E_1 = D$, but $e$ was at $E_1$ while $d$ was at $D$), so at the third moment $e$ was at $E_2$, and $E_2$ lies in plane $ABD$. Then $E_1$ is the intersection of line $CD$ with the mirror image of plane $ABD$ in plane $ABC$; this intersection is a single point, since the mirror image contains $A$ and $B$ and cannot contain line $CD$ (it would then be plane $ABC$). So $\\{E_1, E_2\\}$ is determined by the choice of the triple (4 ways) and of the two planes (3 ways): at most $12$ possible pairs. Two fireflies cannot share the same pair $\\{E_1,E_2\\}$: they would occupy both points at all times, and neither could ever move, since its only possible destination is occupied by the other. This proves the claim.\n\nConsequently the number of friendships with at least one endpoint in $\\{a, b, c, d\\}$ is at most $6 + 3\\cdot 12 + 2(m - 16) = 2m + 10$, where $m\\ge16$ is the number of fireflies.\n\n*Removing $K_4$'s.* Deleting some fireflies (and their friendships) and keeping the moves of the others gives a configuration that still satisfies all the hypotheses. Starting from all $n$ fireflies, repeatedly delete a $K_4$ as long as one exists and at least $25$ fireflies remain. Suppose we delete $t$ times, the $j$-th time ($0\\le j<t$) from $n - 4j\\ge 25$ fireflies, ending with $m' = n - 4t$ fireflies. The total number of friendships is at most\n$$\\sum_{j=0}^{t-1}\\big(2(n-4j) + 10\\big) + R ,$$\nwhere $R$ counts the friendships among the remaining $m'$ fireflies.\n\n* If we stopped because no $K_4$ is left, then $R\\le f(m')$ by Turán's theorem. For $k\\ge 24$, $f(k) - f(k-4)\\ge\\frac{k^2-1}{3} - \\frac{(k-4)^2}{3} = \\frac{8k-17}{3}\\ge 2k+10$. Applying this with $k = n, n-4, \\dots, n - 4(t-1)$ (all $\\ge 25$) gives a total of at most $f(n)$.\n* Otherwise $m'\\le 24$, so $R\\le\\binom{24}{2} = 276$, and the total is at most $t(2n+14) - 4t^2 + 276\\le\\frac{(n+7)^2}{4} + 276$, which is far below $\\frac{n^2-1}{3}$ for $n = 10^7$.\n\nSo there are at most $f(n) = 33\\,333\\,333\\,333\\,333$ friendships, and this is attained.\n\n**Answer: $33\\,333\\,333\\,333\\,333$** $\\left(= \\frac{10^{14}-1}{3}\\right)$. ∎"
+      }
+    ],
+    "topics": [
+      "graph-theory",
+      "geometry",
+      "counting"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null,
+    "answerDisplay": "$\\left\\lfloor \\frac{10^{14}}{3}\\right\\rfloor = 33\\,333\\,333\\,333\\,333$"
+  }
+]

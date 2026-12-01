@@ -1,0 +1,204 @@
+[
+  {
+    "id": "usemo-2024-01",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 1",
+      "year": 2024,
+      "number": 1,
+      "url": "https://web.evanchen.cc/exams/USEMO-2024.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "numeric",
+    "prompt": "There are $1001$ stacks of coins $S_1, S_2, \\dots, S_{1001}$. Initially, stack $S_k$ has $k$ coins for each $k = 1, 2, \\dots, 1001$. In an operation, one selects an ordered pair $(i, j)$ of indices $i$ and $j$ satisfying $1 \\le i < j \\le 1001$ subject to two conditions:\n\n- The stacks $S_i$ and $S_j$ must each have at least one coin.\n- The ordered pair $(i, j)$ must not have been selected in any previous operation.\n\nThen, if $S_i$ and $S_j$ have $a$ coins and $b$ coins, respectively, one removes $\\gcd(a, b)$ coins from each stack.\n\nWhat is the maximum number of times this operation could be performed?",
+    "image": null,
+    "choices": null,
+    "answer": "250500",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Construction and a two-part count",
+        "body": "**Answer: $500 \\cdot 501 = 250500$.**\n\n**Upper bound.** Every operation removes at least one coin from each of its two stacks. So stack $S_k$ takes part in at most $k$ operations, and the operations involving at least one of $S_1, \\dots, S_{500}$ number at most $1 + 2 + \\cdots + 500 = \\frac{500 \\cdot 501}{2}$. Every other operation uses two stacks among the $501$ stacks $S_{501}, \\dots, S_{1001}$, and each pair is used at most once, giving at most $\\binom{501}{2} = \\frac{500 \\cdot 501}{2}$ more. In total at most $500 \\cdot 501$ operations.\n\n**Construction.** Perform $(1000, 1001), (999, 1001), \\dots, (1, 1001)$ in this order. Before the operation $(j, 1001)$, stack $S_{1001}$ has $j + 1$ coins and $S_j$ has $j$ coins, and $\\gcd(j+1, j) = 1$, so one coin is removed from each. After these $1000$ operations, $S_{1001}$ has $1$ coin (we never use it again) and $S_2, \\dots, S_{1000}$ have $1, 2, \\dots, 999$ coins, with no pair among them used yet. This is the same situation with $999$ stacks of sizes $1, \\dots, 999$, so we repeat with the largest stack $S_{1000}$: $998$ more operations, and so on. The total is\n$$1000 + 998 + 996 + \\cdots + 2 = 2(1 + 2 + \\cdots + 500) = 500 \\cdot 501 = 250500.$$\n\n**Answer: $250500$.**"
+      }
+    ],
+    "topics": [
+      "counting",
+      "number-theory"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usemo-2024-02",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 1",
+      "year": 2024,
+      "number": 2,
+      "url": "https://web.evanchen.cc/exams/USEMO-2024.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $k$ be a fixed positive integer. For each integer $1 \\le i \\le 4$, let $x_i$ and $y_i$ be positive integers such that their least common multiple is $k$. Suppose that the four points $(x_1, y_1)$, $(x_2, y_2)$, $(x_3, y_3)$, $(x_4, y_4)$ are the vertices of a non-degenerate rectangle in the Cartesian plane. Prove that $x_1x_2x_3x_4$ is a perfect square.",
+    "image": null,
+    "choices": null,
+    "answer": "Use $x_1 + x_3 = x_2 + x_4$, $y_1 + y_3 = y_2 + y_4$ and (from equal diagonals) $x_2x_4 - x_1x_3 = y_1y_3 - y_2y_4$, and check prime by prime that $\\nu_p(x_1x_2x_3x_4)$ is even, splitting by which coordinates attain $\\nu_p(k)$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Rectangle identities and $p$-adic valuations",
+        "body": "The product is symmetric, so relabel the vertices so that $1, 2, 3, 4$ go around the rectangle; then $1, 3$ and $2, 4$ are the diagonals.\n\n**Identities.** The diagonals bisect each other and have equal length:\n$$x_1 + x_3 = x_2 + x_4, \\qquad y_1 + y_3 = y_2 + y_4, \\qquad (x_1 - x_3)^2 + (y_1 - y_3)^2 = (x_2 - x_4)^2 + (y_2 - y_4)^2.$$\nSince $(x_1 - x_3)^2 = (x_1 + x_3)^2 - 4x_1x_3$ and similarly for the others, the third equation becomes\n$$x_2x_4 - x_1x_3 = y_1y_3 - y_2y_4. \\qquad (\\ast)$$\n\n**Valuations.** Each $x_i$ divides $k$, so only primes $p \\mid k$ matter. Fix such $p$ and let $m = \\nu_p(k) \\ge 1$. For each $i$, $\\nu_p(x_i), \\nu_p(y_i) \\le m$ and $\\max(\\nu_p(x_i), \\nu_p(y_i)) = m$ (as $\\operatorname{lcm}(x_i, y_i) = k$). We use that if $\\nu_p(u) \\ne \\nu_p(v)$ then $\\nu_p(u \\pm v) = \\min(\\nu_p(u), \\nu_p(v))$. Call $x_i$ *full* if $\\nu_p(x_i) = m$, and likewise $y_i$.\n\n- **At least three $x_i$ full.** The fourth is a signed sum of the other three by $x_1 + x_3 = x_2 + x_4$, so it is divisible by $p^m$, hence full; $\\nu_p(x_1x_2x_3x_4) = 4m$.\n- **At least three $y_i$ full.** As above all four $y_i$ are full, so $p^{2m}$ divides the right side of $(\\ast)$, hence $p^{2m} \\mid x_2x_4 - x_1x_3$. Both $\\nu_p(x_1x_3)$ and $\\nu_p(x_2x_4)$ are at most $2m$; if they differed, $x_2x_4 - x_1x_3$ would have valuation equal to the smaller one, which is less than $2m$. So they are equal and $\\nu_p(x_1x_2x_3x_4)$ is even.\n- **Otherwise** at most two $x_i$ and at most two $y_i$ are full, while every index has a full coordinate; so exactly two $x_i$ are full. If they are adjacent, say $x_1, x_2$ (the other adjacent cases are symmetric), then $x_3 - x_4 = x_2 - x_1$ is divisible by $p^m$ while $\\nu_p(x_3), \\nu_p(x_4) < m$, forcing $\\nu_p(x_3) = \\nu_p(x_4)$. If they are opposite, say $x_1, x_3$, then $x_2 + x_4 = x_1 + x_3$ is divisible by $p^m$ and the same argument gives $\\nu_p(x_2) = \\nu_p(x_4)$. Either way $\\nu_p(x_1x_2x_3x_4) = 2m + 2\\nu_p(x_j)$ is even.\n\nEvery prime appears to an even power, so $x_1x_2x_3x_4$ is a perfect square. ∎"
+      }
+    ],
+    "topics": [
+      "number-theory",
+      "geometry"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usemo-2024-03",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 1",
+      "year": 2024,
+      "number": 3,
+      "url": "https://web.evanchen.cc/exams/USEMO-2024.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $ABC$ be an acute triangle with incenter $I$. Two distinct points $P$ and $Q$ are chosen on the circumcircle of $ABC$ such that\n$$\\angle API = \\angle AQI = 45^\\circ.$$\nLines $PQ$ and $BC$ meet at $S$. Let $H$ denote the foot of the altitude from $A$ to $BC$. Prove that $\\angle AHI = \\angle ISH$.",
+    "image": null,
+    "choices": null,
+    "answer": "Both angles equal $\\measuredangle A^*IA$ ($A^*$ the antipode of $A$): $\\triangle AHI \\sim \\triangle AI_AA^*$ by the $\\sqrt{bc}$-inversion, and a cross-ratio argument shows $SI$ passes through the circumcenter of $AIA^*$, after which an angle chase finishes.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "The circumcenter of $AIA^*$ lies on $SI$",
+        "body": "We use directed angles $\\measuredangle$ mod $180^\\circ$ and prove $\\measuredangle AHI = \\measuredangle ISH$. Let $\\Gamma$ be the circumcircle, $A^*$ the antipode of $A$, $I_A$ the $A$-excenter, and $U$, $V$ the midpoints of arcs $AB$ (not containing $C$) and $AC$ (not containing $B$). Recall $C, I, U$ and $B, I, V$ are collinear, and $UA = UI$, $VA = VI$, so $UV$ is the perpendicular bisector of $AI$.\n\n**Lemma 1. $\\measuredangle AHI = \\measuredangle A^*IA$.**\n\n*Proof.* Let $\\varphi$ be inversion at $A$ with radius $\\sqrt{AB \\cdot AC}$ followed by reflection in $AI$. Since $AH$ and $AA^*$ are isogonal and $AH \\cdot AA^* = AB \\cdot AC$ (from $\\triangle ABH \\sim \\triangle AA^*C$), $\\varphi(H) = A^*$; since $AI \\cdot AI_A = AB \\cdot AC$ (from $\\triangle ABI \\sim \\triangle AI_AC$), $\\varphi(I) = I_A$. In complex coordinates with $A = 0$ and $AI$ real, $\\varphi(z) = r^2/z$, from which triangle $AHI$ is directly similar to triangle $A\\,\\varphi(I)\\,\\varphi(H) = A I_A A^*$. Hence $\\measuredangle AHI = \\measuredangle AI_AA^*$. Let $M$ be the midpoint of $II_A$; it lies on $\\Gamma$ (incenter–excenter lemma) and on line $AI$. As $AA^*$ is a diameter, $A^*M \\perp AM$, i.e. $A^*M \\perp II_A$, so $A^*$ is on the perpendicular bisector of $II_A$. In the isosceles triangle $A^*II_A$, $\\measuredangle II_AA^* = \\measuredangle A^*II_A = \\measuredangle A^*IA$. So $\\measuredangle AHI = \\measuredangle A^*IA$. $\\square$\n\n**The points $K$, $L$.** Let $PI$ and $QI$ meet $\\Gamma$ again at $K$ and $L$. Since $\\angle APK = \\angle AQL = 45^\\circ$, the arcs $AK$ and $AL$ are $90^\\circ$, so $K, L$ are among the two points of $\\Gamma$ at a quarter circle from $A$. They are different (if $K = L$, then $P$ and $Q$ would both be the second intersection of line $KI$ with $\\Gamma$). So $KL$ is the diameter perpendicular to $AA^*$, i.e. the perpendicular bisector of $AA^*$.\n\nLet $O'$ be the circumcenter of triangle $AIA^*$; it lies on $UV$ (perpendicular bisector of $AI$) and on $KL$ (perpendicular bisector of $AA^*$).\n\n**Lemma 2. $O'$ lies on line $SI$.**\n\n*Proof.* Let line $SI$ meet $\\Gamma$ at $X$ and $Y$. Projecting from $C$ onto $\\Gamma$ and then from $V$ back onto line $SI$ (using $S \\in CB$, $I \\in CU$, $I \\in VB$):\n$$(S, I; X, Y) \\overset{C}{=} (B, U; X, Y)_\\Gamma \\overset{V}{=} (I, UV \\cap SI; X, Y).$$\nProjecting from $P$ onto $\\Gamma$ and then from $L$ (using $S \\in PQ$, $I \\in PK$, $I \\in LQ$):\n$$(S, I; X, Y) \\overset{P}{=} (Q, K; X, Y)_\\Gamma \\overset{L}{=} (I, KL \\cap SI; X, Y).$$\nA cross ratio determines the fourth point, so $UV \\cap SI = KL \\cap SI$; this point lies on both $UV$ and $KL$, hence equals $O'$. $\\square$\n\n**Angle chase.** Let $t$ be the tangent at $I$ to circle $(AIA^*)$, so $t \\perp O'I$. Since $KL \\perp AA^*$ and $BC \\perp AH$,\n$$\\measuredangle(SI, KL) = \\measuredangle(O'I, KL) = \\measuredangle(t, AA^*) = \\measuredangle(t, IA) + \\measuredangle(IA, AA^*) = \\measuredangle IA^*A + \\measuredangle IAA^*,$$\nusing the tangent–chord angle, and\n$$\\measuredangle(KL, BC) = \\measuredangle(AA^*, AH) = \\measuredangle A^*AH = 2\\measuredangle A^*AI,$$\nbecause $AI$ bisects the angle between the isogonal lines $AA^*$ and $AH$. Adding, and using $\\measuredangle IAA^* = -\\measuredangle A^*AI$ and the angle sum in triangle $AIA^*$,\n$$\\measuredangle ISH = \\measuredangle(SI, BC) = \\measuredangle IA^*A + \\measuredangle A^*AI = -\\measuredangle AIA^* = \\measuredangle A^*IA = \\measuredangle AHI$$\nby Lemma 1. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usemo-2024-04",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 2",
+      "year": 2024,
+      "number": 4,
+      "url": "https://web.evanchen.cc/exams/USEMO-2024.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Find all sequences $a_1, a_2, \\dots$ of nonnegative integers such that for all positive integers $n$, the polynomial\n$$1 + x^{a_1} + x^{a_2} + \\cdots + x^{a_n}$$\nhas at least one integer root. (Here $x^0 = 1$.)",
+    "image": null,
+    "choices": null,
+    "answer": "Only $a_1 = 1$ and $a_2 = a_3 = \\cdots = 0$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Look at $n = p - 1$",
+        "body": "**Answer: $a_1 = 1$ and $a_i = 0$ for all $i \\ge 2$.** This works: then $F_n(x) := 1 + x^{a_1} + \\cdots + x^{a_n} = x + n$, with root $-n$.\n\n**Only this.** All coefficients of $F_n$ are positive and $F_n(0) \\ge 1$, so an integer root must be $-r$ with $r \\ge 1$. Since $u - v \\mid F(u) - F(v)$ for integer polynomials, $1 + r \\mid F_n(1) - F_n(-r) = n + 1$.\n\nTake $n = p - 1$ for a prime $p$. Then $1 + r \\mid p$ and $r \\ge 1$ force $r = p - 1$, so with $q = p - 1$:\n$$1 + \\sum_{i=1}^{p-1} (-q)^{a_i} = 0. \\qquad (\\ast)$$\n\n*$p = 2$:* $(\\ast)$ reads $1 + (-1)^{a_1} = 0$, so $a_1$ is odd.\n\n*$p \\ge 3$, so $q \\ge 2$:* let $M = \\max(a_1, \\dots, a_{p-1})$, attained $k \\ge 1$ times. If $M = 0$ the left side of $(\\ast)$ is $p \\ne 0$, so $M \\ge 1$. Isolating the largest terms and taking absolute values,\n$$k\\,q^M = \\Big|1 + \\sum_{a_i < M} (-q)^{a_i}\\Big| \\le 1 + (q - k)\\,q^{M-1},$$\ni.e. $q^{M-1}\\big((k-1)q + k\\big) \\le 1$. Since $q \\ge 2$, this forces $M = 1$ and $k = 1$: exactly one of $a_1, \\dots, a_{p-1}$ equals $1$ and the rest are $0$.\n\nFor $p = 3$ this says $\\{a_1, a_2\\} = \\{0, 1\\}$, and $a_1$ is odd, so $a_1 = 1$. Then for every prime $p \\ge 3$, the unique $1$ among $a_1, \\dots, a_{p-1}$ is $a_1$, so $a_2 = \\cdots = a_{p-1} = 0$. Letting $p \\to \\infty$, $a_i = 0$ for all $i \\ge 2$. ∎"
+      }
+    ],
+    "topics": [
+      "polynomials",
+      "number-theory"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usemo-2024-05",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 2",
+      "year": 2024,
+      "number": 5,
+      "url": "https://web.evanchen.cc/exams/USEMO-2024.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $ABC$ be a scalene triangle whose incircle is tangent to $BC$, $CA$, $AB$ at $D$, $E$, $F$ respectively. Lines $BE$ and $CF$ meet at $G$. Prove that there exists a point $X$ on the circumcircle of triangle $EFG$ such that the circumcircles of triangles $BCX$ and $EFG$ are tangent, and\n$$\\angle BGC = \\angle BXC + \\angle EDF.$$",
+    "image": null,
+    "choices": null,
+    "answer": "Take $X$ as the second intersection of circles $(BDE)$ and $(CDF)$; angle chasing (Miquel in triangle $GBC$, tangent–chord at $D$) shows $X \\in (EFG)$, the angle relation, and $\\measuredangle BCX = \\measuredangle FEX + \\measuredangle BXF$, which is the tangency condition.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Miquel point of $D, E, F$ in triangle $GBC$",
+        "body": "We use directed angles $\\measuredangle$ mod $180^\\circ$. Let $X \\ne D$ be the second intersection of circles $(BDE)$ and $(CDF)$.\n\n**$X$ lies on $(EFG)$.** Since $E \\in BG$, $F \\in CG$, $D \\in BC$:\n$$\\measuredangle EXF = \\measuredangle EXD + \\measuredangle DXF = \\measuredangle EBD + \\measuredangle DCF = \\measuredangle GBC + \\measuredangle BCG = \\measuredangle BGC = \\measuredangle EGF.$$\n(This is Miquel's theorem for triangle $GBC$ with $D, E, F$ on its side lines.)\n\n**The angle relation.** Using the two circles through $X$,\n$$\\measuredangle BXC = \\measuredangle BXD + \\measuredangle DXC = \\measuredangle BED + \\measuredangle DFC = \\measuredangle(BE, DE) + \\measuredangle(DF, CF).$$\nInserting $CF$: $\\measuredangle(BE, DE) = \\measuredangle(BE, CF) + \\measuredangle(CF, DE)$, so the sum is $\\measuredangle(BE, CF) + \\measuredangle(DF, DE) = \\measuredangle BGC - \\measuredangle EDF$. Hence $\\measuredangle BGC = \\measuredangle BXC + \\measuredangle EDF$, which in this configuration is the stated equality of angles.\n\n**Tangency.** Let $t$ be the tangent at $X$ to $(BCX)$, so $\\measuredangle(t, XB) = \\measuredangle XCB$. Then $\\measuredangle(t, XF) = \\measuredangle XCB + \\measuredangle BXF$, and $t$ is also tangent to $(EFX)$ iff this equals $\\measuredangle XEF$, i.e. iff\n$$\\measuredangle BCX = \\measuredangle FEX + \\measuredangle BXF.$$\nNow, using $D \\in BC$, the circle $(CDFX)$, the tangent–chord angle for the incircle at $D$ (so $\\measuredangle BDE = \\measuredangle DFE$), and the circle $(BDEX)$:\n$$\\measuredangle BCX = \\measuredangle DCX = \\measuredangle DFX = \\measuredangle DFE + \\measuredangle EFX = \\measuredangle BDE + \\measuredangle EFX = \\measuredangle BXE + \\measuredangle EFX.$$\nFinally $\\measuredangle BXE = \\measuredangle BXF + \\measuredangle FXE$ and, in triangle $XEF$, $\\measuredangle FXE + \\measuredangle EFX = \\measuredangle FEX$. So $\\measuredangle BCX = \\measuredangle BXF + \\measuredangle FEX$, and the circles $(BCX)$ and $(EFX) = (EFG)$ are tangent at $X$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usemo-2024-06",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 2",
+      "year": 2024,
+      "number": 6,
+      "url": "https://web.evanchen.cc/exams/USEMO-2024.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $n$ be an odd positive integer and consider an $n \\times n$ chessboard of $n^2$ unit squares. In some of the cells of the chessboard, we place a knight. A knight in a cell $c$ is said to *attack* a cell $c'$ if the distance between the centers of $c$ and $c'$ is exactly $\\sqrt{5}$ (in particular, a knight does not attack the cell which it occupies).\n\nSuppose each cell of the board is attacked by an even number of knights (possibly zero). Show that the configuration of knights is symmetric with respect to all four axes of symmetry of the board (i.e. the configuration of knights is both horizontally and vertically symmetric, and also unchanged by reflection along either diagonal of the chessboard).",
+    "image": null,
+    "choices": null,
+    "answer": "Work mod $2$: summing the conditions over a set $S$ of cells gives the sum of $f$ over the cells with an odd number of knight-neighbours in $S$. The outer frame of width $2$ determines everything, and well-chosen sets $S$ (checkerboard squares, alternate cells of a row, anti-diagonals) force the frame to be symmetric.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Parity identities on the outer frame",
+        "body": "Let $n = 2k + 1$ and give the cells coordinates $(x, y)$, $0 \\le x, y \\le 2k$. Let $f(x, y) \\in \\{0, 1\\}$ indicate a knight, computed mod $2$, with $f = 0$ outside the board. Call two cells *neighbours* if they are a knight's move apart. The hypothesis says: for every cell, the sum of $f$ over its neighbours is $0$. Valid configurations form a vector space over $\\mathbb{F}_2$, and every symmetry of the board maps valid configurations to valid ones.\n\n**Small boards.** For $n = 1$ there is nothing to prove. For $n = 3$ the centre is isolated and the other eight cells form the knight cycle $(0,0), (1,2), (2,0), (0,1), (2,2), (1,0), (0,2), (2,1)$; each cell's condition says its two cycle-neighbours agree, so all corners agree and all edge-midpoints agree, which is fully symmetric. Assume $k \\ge 2$ from now on.\n\n**(A) The basic identity.** For a set $S$ of cells, summing the conditions over $S$ gives $\\sum_t |N(t) \\cap S|\\, f(t) = 0$, where $N(t)$ is the set of neighbours of $t$. So the sum of $f$ over the set $T$ of cells having an *odd* number of neighbours in $S$ is $0$.\n\n**The frame determines everything.** Let $F$ be the frame of cells with $x \\le 1$, $x \\ge 2k-1$, $y \\le 1$ or $y \\ge 2k-1$. If two valid configurations agree on $F$, their sum $g$ is valid and vanishes on $F$. If $g \\ne 0$, take the first cell $(x, y)$ with $g = 1$ in the order \"increasing $y$, then increasing $x$\"; it is not in $F$, so $x, y \\ge 2$. The neighbours of $(x-1, y-2)$ are $(x, y)$, $(x-2, y)$ and cells in rows $y-1, y-3, y-4$, all earlier than $(x, y)$ except $(x, y)$ itself. So exactly one neighbour of $(x-1, y-2)$ has $g = 1$, a contradiction. Hence it suffices to show that $f$ restricted to $F$ is symmetric under all four reflections: then each reflected configuration is valid and agrees with $f$ on $F$, so equals $f$.\n\n**Notation.** For a cell $(x, y)$ let $f_{p,q}(x, y)$ be the sum of the eight values $f(x \\pm p, y \\pm q)$, $f(x \\pm q, y \\pm p)$ (coinciding terms cancel mod $2$).\n\n**(B)** Let $1 \\le m$ and $m \\le x, y \\le 2k - m$. Apply (A) to $S$ = the cells of the $(2m+1) \\times (2m+1)$ square centred at $(x, y)$ having the colour of $(x, y)$ in the chessboard colouring. A direct count shows that the cells with an odd number of neighbours in $S$ are exactly those at offsets $(\\pm(m-1), \\pm m)$, $(\\pm m, \\pm(m-1))$, $(\\pm(m+1), \\pm(m+2))$, $(\\pm(m+2), \\pm(m+1))$, counted mod $2$. So $f_{m-1,m}(x,y) + f_{m+1,m+2}(x,y) = 0$. Adding these identities for $m, m-2, m-4, \\dots$ (all valid at $(x,y)$), the terms telescope down to $f_{0,1}(x, y) = 0$ (its eight terms cancel in pairs) or $f_{1,2}(x,y) = 0$ (the hypothesis at $(x, y)$). Therefore\n$$f_{m+1, m+2}(x, y) = 0 \\quad\\text{for } m \\le x, y \\le 2k - m.$$\n\n**(C)** (B) with $(x, y) = (k, k+1)$, $m = k - 1$: the only cells among the eight are $(0,0)$ and $(2k,0)$, so $f(0,0) = f(2k,0)$.\n\n**(D)** (A) with $S = \\{(0,y), (2,y), \\dots, (2k,y)\\}$: the cells with an odd number of neighbours in $S$ are $(0, y\\pm1)$ and $(2k, y\\pm1)$. So $f(0,y-1) + f(2k,y-1) = f(0,y+1) + f(2k,y+1)$.\n\n**(E)** From (C), (D) at $y = 0$, and induction with (D): $f(0, y) = f(2k, y)$ for all $y$.\n\n**(F)** (B) with $(x, y) = (k+1, k+1)$, $m = k-1$ gives $f(1,0) = f(0,1)$; with $(x, y) = (k-1, k+1)$ it gives $f(2k-1, 0) = f(2k, 1)$.\n\n**(G)** By (F) and (E) at $y = 1$: $f(1, 0) = f(0, 1) = f(2k, 1) = f(2k-1, 0)$.\n\n**(H)** (A) with $S = \\{(1,y), (3,y), \\dots, (2k-1,y)\\}$: the odd cells are $(1, y\\pm1)$, $(2k-1, y\\pm1)$, $(0, y\\pm2)$, $(2k, y\\pm2)$. By (E) the last four cancel in pairs, so $f(1,y-1) + f(2k-1,y-1) = f(1,y+1) + f(2k-1,y+1)$.\n\n**(I)** From (G), (H) at $y = 0$ and induction: $f(1, y) = f(2k-1, y)$ for all $y$.\n\n**(J)** Transposing the board (a symmetry of the hypothesis), also $f(x, 0) = f(x, 2k)$ and $f(x, 1) = f(x, 2k-1)$ for all $x$.\n\n**(K)** (A) with $S$ = the anti-diagonal $\\{(a, b) : a + b = x\\}$, $0 \\le x \\le 2k$: the odd cells are $(x\\pm1, 0)$, $(x, 1)$, $(x+2, 1)$ and their transposes, so\n$$f(x-1,0) + f(x,1) + f(x+1,0) + f(x+2,1) = f(0,x-1) + f(1,x) + f(0,x+1) + f(1,x+2).$$\n\n**(L)** Applying (K) to the configuration rotated by $180^\\circ$ and replacing $x$ by $2k - x$ gives the analogous identity at the corner $(2k, 2k)$:\n$$f(x+1,2k) + f(x,2k-1) + f(x-1,2k) + f(x-2,2k-1) = f(2k,x+1) + f(2k-1,x) + f(2k,x-1) + f(2k-1,x-2),$$\nand by (E), (I), (J) this becomes\n$$f(x+1,0) + f(x,1) + f(x-1,0) + f(x-2,1) = f(0,x+1) + f(1,x) + f(0,x-1) + f(1,x-2).$$\n\n**(M)** Put $u_x = f(x,0) + f(0,x)$ and $v_x = f(x,1) + f(1,x)$ (zero for indices outside $[0, 2k]$). Then $u_0 = v_1 = 0$, and $u_1 = v_0 = 0$ by (F). (K) and (L) read\n$$u_{x-1} + v_x + u_{x+1} + v_{x+2} = 0, \\qquad v_{x-2} + u_{x-1} + v_x + u_{x+1} = 0.$$\nIf $u_j = 0$ for $j \\le x$ and $v_j = 0$ for $j \\le x+1$, the second gives $u_{x+1} = 0$ and then the first gives $v_{x+2} = 0$. By induction all $u_x, v_x$ vanish: $f(x,0) = f(0,x)$ and $f(x,1) = f(1,x)$ for all $x$.\n\n**(N)** Applying (M) to the configuration rotated by $180^\\circ$: $f(x, 2k) = f(2k, x)$ and $f(x, 2k-1) = f(2k-1, x)$.\n\n**Conclusion.** By (M) and (N), $f$ on $F$ is symmetric about the diagonal $x = y$; applying the same reasoning to the board rotated by $90^\\circ$, it is symmetric about the other diagonal too. For a cell $(x, y) \\in F$ with $x \\le 1$ or $x \\ge 2k-1$, (E) and (I) give $f(x,y) = f(2k-x, y)$. Otherwise $y \\le 1$ or $y \\ge 2k-1$, and\n$$f(x,y) = f(y,x) = f(2k-y, x) = f(2k-x, y)$$\nby diagonal symmetry, (E)/(I), and the other diagonal symmetry. So $f|_F$ is symmetric about the vertical midline, and by the same argument about the horizontal midline. By the frame argument, the whole configuration has all four symmetries. ∎"
+      }
+    ],
+    "topics": [
+      "counting",
+      "logic"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  }
+]

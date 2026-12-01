@@ -1,0 +1,205 @@
+[
+  {
+    "id": "usatst-tst-2020-01",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2020",
+      "year": 2020,
+      "number": 1,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2020.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Choose positive integers $b_1, b_2, \\ldots$ satisfying\n$$1 = \\frac{b_1}{1^2} > \\frac{b_2}{2^2} > \\frac{b_3}{3^2} > \\frac{b_4}{4^2} > \\cdots$$\nand let $r$ denote the largest real number satisfying $\\frac{b_n}{n^2} \\ge r$ for all positive integers $n$. What are the possible values of $r$ across all possible choices of the sequence $(b_n)$?",
+    "image": null,
+    "choices": null,
+    "answer": "$0 \\le r \\le \\frac12$ (induction gives $b_n \\le \\frac{n(n+1)}{2}$; constructions such as $b_n = \\lfloor rn^2\\rfloor + 2n$ for large $n$ achieve every value).",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Induction bound and constructions",
+        "body": "The answer is $0 \\le r \\le \\tfrac12$.\n\nSince the ratios $b_n/n^2$ are positive and strictly decreasing, $r = \\lim_{n\\to\\infty} b_n/n^2 = \\inf_n b_n/n^2 \\ge 0$.\n\n**Upper bound.** We show $b_n \\le \\frac{n(n+1)}{2}$ for all $n$ by induction. For $n=1$ this is $b_1 = 1$. If $b_{n-1} \\le \\frac{(n-1)n}{2}$ for some $n \\ge 2$, then\n$$b_n < n^2 \\cdot \\frac{b_{n-1}}{(n-1)^2} \\le \\frac{n^3}{2(n-1)} = \\frac{n(n+1)}{2} + \\frac12\\left(1 + \\frac{1}{n-1}\\right) \\le \\frac{n(n+1)}{2} + 1.$$\nAs $b_n$ and $\\frac{n(n+1)}{2}$ are integers, $b_n \\le \\frac{n(n+1)}{2}$. Hence $\\frac{b_n}{n^2} \\le \\frac12 + \\frac1{2n}$, and letting $n \\to \\infty$ gives $r \\le \\frac12$.\n\n**Constructions.**\n- $r = \\frac12$: take $b_n = \\frac{n(n+1)}{2}$. Then $\\frac{b_n}{n^2} = \\frac{n+1}{2n}$ is strictly decreasing with limit $\\frac12$, and $b_1 = 1$.\n- $r = 0$: take $b_n = 1$; then $\\frac{1}{n^2}$ is strictly decreasing with limit $0$.\n- $0 < r < \\frac12$: choose an integer $N \\ge 2$ with $rn^2 + 2n < \\frac{n(n+1)}{2}$ for all $n \\ge N$ (possible since $\\frac12 - r > 0$; any $N > \\frac{3}{1-2r}$ works). Put\n$$b_n = \\frac{n(n+1)}{2} \\ (n < N), \\qquad b_n = \\lfloor rn^2 \\rfloor + 2n \\ (n \\ge N).$$\nFor $n < N-1$ the ratios $\\frac{n+1}{2n}$ decrease. At the switch, $\\frac{b_N}{N^2} < \\frac{N+1}{2N} < \\frac{N}{2(N-1)} = \\frac{b_{N-1}}{(N-1)^2}$. For $n \\ge N$, using $x - 1 < \\lfloor x \\rfloor \\le x$,\n$$\\frac{b_n}{n^2} > r + \\frac{2n-1}{n^2} \\ge r + \\frac{2}{n+1} \\ge \\frac{b_{n+1}}{(n+1)^2},$$\nwhere the middle inequality is $(2n-1)(n+1) \\ge 2n^2$, i.e. $n \\ge 1$. So the ratios strictly decrease, and $\\frac{b_n}{n^2} = r + O(1/n) \\to r$, so the infimum is exactly $r$.\n\nTherefore every $r \\in [0, \\frac12]$ occurs and no other value does. ∎"
+      }
+    ],
+    "topics": [
+      "sequences-series",
+      "inequalities",
+      "number-theory"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tst-2020-02",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2020",
+      "year": 2020,
+      "number": 2,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2020.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Two circles $\\Gamma_1$ and $\\Gamma_2$ have common external tangents $\\ell_1$ and $\\ell_2$ meeting at $T$. Suppose $\\ell_1$ touches $\\Gamma_1$ at $A$ and $\\ell_2$ touches $\\Gamma_2$ at $B$. A circle $\\Omega$ through $A$ and $B$ intersects $\\Gamma_1$ again at $C$ and $\\Gamma_2$ again at $D$, such that quadrilateral $ABCD$ is convex.\n\nSuppose lines $AC$ and $BD$ meet at point $X$, while lines $AD$ and $BC$ meet at point $Y$. Show that $T$, $X$, $Y$ are collinear.",
+    "image": null,
+    "choices": null,
+    "answer": "Both $T$ and $Y$ satisfy $d(\\cdot,AC):d(\\cdot,BD) = AC:BD$ (similar triangles $YAC \\sim YBD$; tangent–chord and law of sines at $T$), and both lie in the vertical angles $\\angle AXB$, $\\angle CXD$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Equal distance ratios",
+        "body": "Let $r_1, r_2$ be the radii of $\\Gamma_1, \\Gamma_2$, and write $d(P, m)$ for the distance from a point $P$ to a line $m$. We show that $T$ and $Y$ have the same ratio $d(\\cdot, AC) : d(\\cdot, BD)$ and lie in the same pair of vertical angles at $X$.\n\n**The ratio for $Y$.** Since $A, B, C, D$ lie on $\\Omega$, the power of $Y$ gives $YA \\cdot YD = YB \\cdot YC$, so $\\frac{YA}{YB} = \\frac{YC}{YD}$. Also $\\angle AYC = \\angle BYD$ (both are angles between lines $AD$ and $BC$). Hence $\\triangle YAC \\sim \\triangle YBD$, and comparing the altitudes from $Y$,\n$$\\frac{d(Y, AC)}{d(Y, BD)} = \\frac{AC}{BD}.$$\n\n**The ratio for $T$.** $T$ is the external homothety centre of the two circles, so the homothety at $T$ with ratio $r_2/r_1$ maps $\\Gamma_1$ to $\\Gamma_2$ and the tangency point of $\\ell_2$ with $\\Gamma_1$ to $B$. Tangent lengths from $T$ to $\\Gamma_1$ are equal, so $\\frac{TA}{TB} = \\frac{r_1}{r_2}$. Let $\\alpha$ be the angle between $\\ell_1$ and $AC$ and $\\beta$ the angle between $\\ell_2$ and $BD$. By the tangent–chord angle and the extended law of sines, $AC = 2r_1 \\sin\\alpha$ and $BD = 2r_2 \\sin\\beta$. Since $A \\in AC$ and $T \\in \\ell_1$, $d(T, AC) = TA \\sin\\alpha$, and similarly $d(T, BD) = TB\\sin\\beta$. Therefore\n$$\\frac{d(T, AC)}{d(T, BD)} = \\frac{r_1 \\sin\\alpha}{r_2 \\sin\\beta} = \\frac{AC}{BD}.$$\n\n**Configuration.** For a fixed $k > 0$, the points $P$ with $d(P, AC) = k\\, d(P, BD)$ form two lines through $X$: one lying in the vertical angles $\\angle AXB, \\angle CXD$, the other in $\\angle BXC, \\angle DXA$. Since $ABCD$ is convex, $X$ is interior to both diagonals, and the rays $XA, XB, XC, XD$ occur in this cyclic order. A line through $X$ lies in the pair $\\angle AXB, \\angle CXD$ exactly when it separates $A$ from $B$.\n- $Y$ lies on line $BC$ outside segment $BC$ (by convexity), so $Y$ is in $\\angle AXB$ or $\\angle CXD$, and line $XY$ separates $A$ and $B$.\n- $X$ is interior to chord $AC$ of $\\Gamma_1$, hence strictly inside the disc $\\Gamma_1$, hence strictly inside the angle at $T$ formed by the rays of $\\ell_1, \\ell_2$ that contain the circles. $A$ lies on one bounding ray and $B$ on the other, so line $TX$ separates $A$ and $B$.\n\nThus $T$ and $Y$ both lie on the same line through $X$ from the locus above, so $T$, $X$, $Y$ are collinear. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tst-2020-03",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2020",
+      "year": 2020,
+      "number": 3,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2020.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $\\alpha \\ge 1$ be a real number. Hephaestus and Poseidon play a turn-based game on an infinite grid of unit squares. Before the game starts, Poseidon chooses a finite number of cells to be *flooded*. Hephaestus is building a *levee*, which is a subset of unit edges of the grid (called *walls*) forming a connected, non-self-intersecting path or loop.\n\nThe game then begins with Hephaestus moving first. On each of Hephaestus's turns, he adds one or more walls to the levee, as long as the total length of the levee is at most $\\alpha n$ after his $n$th turn. On each of Poseidon's turns, every cell which is adjacent to an already flooded cell and with no wall between them becomes flooded as well.\n\nHephaestus wins if the levee forms a closed loop such that all flooded cells are contained in the interior of the loop — hence stopping the flood and saving the world. For which $\\alpha$ can Hephaestus guarantee victory in a finite number of turns no matter how Poseidon chooses the initial cells to flood?\n\n(More formally, there must exist lattice points $A_0, A_1, \\ldots, A_k$, pairwise distinct except possibly $A_0 = A_k$, such that the set of walls is exactly $\\{A_0A_1, A_1A_2, \\ldots, A_{k-1}A_k\\}$. Once a wall is built it cannot be destroyed; in particular, if the levee is a closed loop (i.e. $A_0 = A_k$) then Hephaestus cannot add more walls. Since each wall has length $1$, the length of the levee is $k$.)",
+    "image": null,
+    "choices": null,
+    "answer": "Exactly $\\alpha > 2$ (for $\\alpha>2$, build a growing rectangle; for $\\alpha \\le 2$, a single flooded cell forces at least $2n+4$ walls by turn $n+1$, by a laser-counting argument).",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Rectangle strategy and laser counting",
+        "body": "The answer is all $\\alpha > 2$.\n\nGive cell $(x, y)$ integer coordinates; its edges lie on the lines $x \\pm \\frac12$, $y \\pm \\frac12$. Each Poseidon turn spreads the water by one step, so if before the game the flood lies in $|x| + |y| \\le d$, then after Poseidon's $t$-th turn it lies in $|x| + |y| \\le d + t$. Hephaestus's turn $t$ comes before Poseidon's turn $t$.\n\n**Strategy for $\\alpha > 2$.** Adding flooded cells never helps Hephaestus, so assume the initial flood is the diamond $|x| + |y| \\le d$. Choose integers $M \\ge 1$ and $P \\ge 0$ with\n$$(\\alpha - 2)(M+1) \\ge 4d + 1, \\qquad (\\alpha-2)(M+P+1) \\ge 8d + 4M + 2,$$\nand put $K = d + M$, $T = M + P + 1$.\n\n1. *Turns $1, \\ldots, M$:* after turn $t$ the levee is the horizontal segment on the line $y = d + \\frac12$ above the columns $|x| \\le t-1$ (length $2t - 1 \\le \\alpha t$). By induction the flood stays in rows $y \\le d$: a flooded cell $(x, d)$ before Poseidon's turn $t$ has $|x| \\le d + (t-1) - d = t-1$, so a wall lies above it.\n2. *Turns $M+1, \\ldots, M+P$:* at turn $M+1$ extend the top segment to the columns $|x| \\le K$ and add vertical walls on the lines $x = \\pm(K + \\frac12)$ going down from $y = d + \\frac12$; after turn $t$ they cover the rows $-(t-1-M) \\le y \\le d$. The total length is $(2K+1) + 2(d + t - M) = 4d + 2t + 1 \\le \\alpha t$ by the choice of $M$. Before Poseidon's turn $t$ the flood lies in $|x| + |y| \\le d + t - 1$; so it lies in $|x| \\le K$ when $t = M+1$, and a flooded cell in column $\\pm K$ has $|y| \\le t - 1 - M$, so it is walled off on its outer side. By induction the flood stays in the region $|x| \\le K$, $y \\le d$.\n3. *Turn $T$:* extend both vertical walls down to $y = -(d + T - 1) - \\frac12$ and close them with a horizontal segment along that line. The levee is now the boundary of a rectangle, of length $2(2K+1) + 2(2d + T) = 8d + 4M + 2 + 2T \\le \\alpha T$. Before Poseidon's turn $T$ the flood lies in $|x| \\le K$, $y \\le d$ and $y \\ge -(d + T - 1)$, which is inside the rectangle. Hephaestus wins.\n\nEvery turn adds at least one wall, and the levee is always a simple path, so all moves are legal.\n\n**$\\alpha \\le 2$ fails.** Let Poseidon flood a single cell $c_0$, and suppose Hephaestus closes his loop on turn $n+1$ (after Poseidon's turns $1, \\ldots, n$). We show the levee then has at least $2n + 4 > 2(n+1)$ walls, so $\\alpha > 2$.\n\n*A chain of cells.* Walls are never removed, so if a cell flooded on turn $i$ has a neighbour flooded on turn $j < i - 1$, there must be a wall between them (otherwise it would have been flooded on turn $j+1$); and a cell flooded on turn $i$ has a wall-free neighbour flooded on turn $i - 1$. Moreover, each of Poseidon's turns $1, \\ldots, n$ floods a new cell: otherwise the flooded region would be finite and surrounded by walls, but the boundary of a finite set of cells contains a closed loop, while the levee was still a path. Going back from a cell flooded on turn $n$, we get cells $c_0, c_1, \\ldots, c_n$ with $c_i$ flooded exactly on turn $i$ and $c_{i-1}, c_i$ adjacent.\n\n*The chain is induced.* If $c_i, c_j$ were adjacent with $|i - j| > 1$, a wall would separate them. But crossing an edge of a simple closed loop switches between inside and outside, while both cells are inside the final loop. Contradiction. So $c_i, c_j$ are adjacent only when $|i - j| = 1$, and the same argument shows no wall separates $c_{i-1}$ from $c_i$.\n\nCall an edge *green* if it is an edge of exactly one $c_i$. Then $c_0, c_n$ have $3$ green edges each and the others $2$ each, so there are $2n + 4$ green edges (for $n = 0$, there are $4$).\n\n*Lasers.* From the centre of each $c_i$, shine a laser through each of its green edges and let it stop at the first wall it meets. It does meet one, since $c_i$ is inside the loop and the ray goes to infinity. We claim no wall is hit by two lasers. Two lasers from the same cell go in different directions, so they cannot hit the same edge. Suppose lasers from $c_i$ and $c_j$, $i < j$, both hit wall $w$; say $w$ is horizontal, so $c_i, c_j$ are in the same column, at distance $\\rho \\ge 1$.\n- If $w$ lies between $c_i$ and $c_j$, the segment joining their centres crosses the levee exactly once (at $w$), so its endpoints are on opposite sides of the loop. But both are inside. Contradiction.\n- Otherwise $w$ is on the same side of both, say above them, and the column segment between $c_i$ and $c_j$ contains no wall at any time. The water then runs straight from $c_i$ to $c_j$, so $j \\le i + \\rho$. On the other hand $c_i, c_{i+1}, \\ldots, c_j$ is a lattice path of length $j - i$, so $j - i \\ge \\rho$. Hence $j - i = \\rho$, and this path is the unique shortest one, the straight column. So the neighbour of the lower of $c_i, c_j$ towards the upper one is in the chain, and the edge between them is not green. But the lower cell's laser points towards $w$, i.e. through that edge. Contradiction.\n\nSo at least $2n + 4$ walls are hit, and the levee has length at least $2n + 4 \\le \\alpha(n+1)$, giving $\\alpha \\ge \\frac{2n+4}{n+1} > 2$. ∎"
+      }
+    ],
+    "topics": [
+      "games",
+      "geometry",
+      "logic"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tst-2020-04",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2020",
+      "year": 2020,
+      "number": 4,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2020.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "For a finite simple graph $G$, we define $G'$ to be the graph on the same vertex set as $G$, where for any two vertices $u \\ne v$, the pair $\\{u, v\\}$ is an edge of $G'$ if and only if $u$ and $v$ have a common neighbor in $G$.\n\nProve that if $G$ is a finite simple graph which is isomorphic to $(G')'$, then $G$ is also isomorphic to $G'$.\n\n(A *finite simple graph* $G = (V, E)$ is a finite set $V$ of vertices, together with a set $E$ of edges, where each edge in $E$ is a set of two distinct vertices of $V$. If $v$ is a vertex of $G$, the *neighbors* of $v$ are the vertices $u$ for which $\\{u, v\\} \\in E$. Two graphs $G_1 = (V_1, E_1)$ and $G_2 = (V_2, E_2)$ are *isomorphic* if there exists a bijection $f\\colon V_1 \\to V_2$ such that $\\{u, v\\} \\in E_1$ if and only if $\\{f(u), f(v)\\} \\in E_2$.)",
+    "image": null,
+    "choices": null,
+    "answer": "$G \\to G'$ never decreases the number of triangles (strictly increases it if some vertex of degree $\\ge 3$ has two non-adjacent neighbours), so $G$ consists of cliques, paths and cycles; paths and even cycles split into more components, so only vertices, cliques ($\\ge 3$) and odd cycles remain, and these are fixed by the operation.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Count triangles, then components",
+        "body": "Write $G''$ for $(G')'$, $t(H)$ for the number of triangles of a graph $H$ and $c(H)$ for its number of connected components. Call a vertex *fatal* if it has degree at least $3$ and two of its neighbours are non-adjacent.\n\n**Triangles.** If $uvw$ is a triangle in $G$, then any two of its vertices have the third as a common neighbour, so it is a triangle in $G'$. Hence $t(G') \\ge t(G)$. If $v$ is fatal in $G$, with neighbours $a, b, c$ where $ab \\notin E(G)$, then $a, b, c$ have common neighbour $v$, so $abc$ is a triangle of $G'$ that is not in $G$; thus $t(G') > t(G)$.\n\nSince $G \\cong G''$, we get $t(G) \\le t(G') \\le t(G'') = t(G)$, so equality holds throughout, and neither $G$ nor $G'$ has a fatal vertex.\n\n**Graphs without fatal vertices.** Let $H$ be such a graph and $C$ a component of it. If some $v \\in C$ has degree at least $3$, its closed neighbourhood $N[v]$ is a clique. Each neighbour $u$ of $v$ then also has degree at least $3$, so $N[u]$ is a clique containing $v$; hence $N[u] \\subseteq N[v]$, and symmetrically $N[v] \\subseteq N[u]$. So $N[u] = N[v]$ for all neighbours $u$, and by connectedness $C = N[v]$ is a clique. Otherwise all degrees in $C$ are at most $2$, so $C$ is a single vertex, a path, or a cycle.\n\n**The operation on these components.** Edges of $H'$ join vertices of the same component of $H$, so $H'$ is the disjoint union of the graphs $C'$.\n- A single vertex gives a single vertex.\n- A clique $K_m$ with $m \\ge 3$ gives $K_m$.\n- An odd cycle $0, 1, \\ldots, 2k$ ($k \\ge 1$) gives the graph with edges $\\{i, i+2\\}$ mod $2k+1$. The map $i \\mapsto 2i$ is an isomorphism from the cycle to it, so $C' \\cong C$.\n- An even cycle gives two disjoint cycles (or two edges, for $C_4$): its even and odd vertices.\n- A path with $m \\ge 2$ vertices gives two components: its vertices in odd positions and those in even positions.\n\nSo $c(H') \\ge c(H)$, with equality if and only if every component of $H$ is a single vertex, a clique on at least $3$ vertices, or an odd cycle.\n\n**Conclusion.** Applying this to $G$ and to $G'$ (both free of fatal vertices), $c(G) \\le c(G') \\le c(G'') = c(G)$. So $c(G') = c(G)$, and every component of $G$ is a single vertex, a clique on at least $3$ vertices, or an odd cycle. Each such component $C$ satisfies $C' \\cong C$, and $G'$ is the disjoint union of the $C'$. Hence $G' \\cong G$. ∎"
+      }
+    ],
+    "topics": [
+      "graph-theory"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tst-2020-05",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2020",
+      "year": 2020,
+      "number": 5,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2020.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Find all integers $n \\ge 2$ for which there exists an integer $m$ and a polynomial $P(x)$ with integer coefficients satisfying the following three conditions:\n- $m > 1$ and $\\gcd(m, n) = 1$;\n- the numbers $P(0), P^2(0), \\ldots, P^{m-1}(0)$ are not divisible by $n$; and\n- $P^m(0)$ is divisible by $n$.\n\nHere $P^k$ means $P$ applied $k$ times, so $P^1(0) = P(0)$, $P^2(0) = P(P(0))$, etc.",
+    "image": null,
+    "choices": null,
+    "answer": "Exactly the $n$ having a prime divisor $p$ and a prime $p' < p$ with $p' \\nmid n$ (i.e. the primes dividing $n$ are not the first few primes). Key fact: the first return time of $0$ under $P$ mod $p^e$ has only prime factors $\\le p$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Orbit of 0 modulo prime powers",
+        "body": "The answer: exactly those $n$ for which there are primes $p' < p$ with $p \\mid n$ and $p' \\nmid n$. Equivalently, the set of prime divisors of $n$ is not of the form $\\{2, 3, 5, \\ldots, p_k\\}$ (the first $k$ primes).\n\nFor $f \\in \\mathbb{Z}[x]$ and a modulus $N$, let $z_N(f)$ be the least $k \\ge 1$ with $f^k(0) \\equiv 0 \\pmod N$, if one exists.\n\n**Lemma 1.** If $z = z_N(f)$ exists, then $f^k(0) \\equiv 0 \\pmod N$ if and only if $z \\mid k$, and $f^0(0) = 0, f(0), \\ldots, f^{z-1}(0)$ are distinct mod $N$.\n\n*Proof.* Since $f^z(0) \\equiv 0$ and integer polynomials respect congruences, $f^{k+z}(0) \\equiv f^k(0)$ for all $k$. Writing $k = sz + r$ with $0 \\le r < z$, $f^k(0) \\equiv f^r(0)$, which is $0$ only if $r = 0$, by minimality. If $f^i(0) \\equiv f^j(0)$ with $0 \\le i < j < z$, then applying $f^{z-j}$ gives $f^{z-j+i}(0) \\equiv 0$ with $0 < z - j + i < z$, a contradiction. $\\square$\n\n**Lemma 2.** Let $q = p^e$ be a prime power. If $z_q(f)$ exists, all its prime factors are at most $p$.\n\n*Proof.* Induction on $e$. For $e = 1$, the residues $f^i(0)$, $0 \\le i < z$, are distinct mod $p$, so $z \\le p$. For $e \\ge 2$, $z' = z_{p^{e-1}}(f)$ exists, and by Lemma 1 (mod $p^{e-1}$) every $k$ with $f^k(0) \\equiv 0 \\pmod{p^e}$ is a multiple of $z'$. Let $g = f^{z'} \\in \\mathbb{Z}[x]$; then $z_{p^e}(f) = z' \\cdot w$ where $w = z_{p^e}(g)$. Every $g^j(0) = f^{jz'}(0)$ is divisible by $p^{e-1}$, so $g^0(0), \\ldots, g^{w-1}(0)$ are distinct (Lemma 1) multiples of $p^{e-1}$ mod $p^e$, of which there are only $p$. So $w \\le p$, and the prime factors of $z' w$ are at most $p$. $\\square$\n\n**Necessity.** Suppose $m, P$ work for $n$. For each prime power $q$ exactly dividing $n$, $z_q(P)$ exists (as $P^m(0) \\equiv 0$). By Lemma 1 and the Chinese remainder theorem, $P^k(0) \\equiv 0 \\pmod n$ iff $L \\mid k$, where $L = \\operatorname{lcm}_q z_q(P)$. The conditions say $m$ is the least such $k$, so $m = L$. As $m > 1$ and $\\gcd(m, n) = 1$, $m$ has a prime factor $\\ell \\nmid n$, and $\\ell \\mid z_q(P)$ for some $q = p^e \\mid n$. By Lemma 2, $\\ell \\le p$, and $\\ell \\ne p$ since $p \\mid n$. So $\\ell < p$ with $p \\mid n$, $\\ell \\nmid n$.\n\n**Construction.** Let $p \\mid n$ and $p' < p$ a prime with $p' \\nmid n$. Write $n = p^e n_1$ with $p \\nmid n_1$ and set $k = p'$. Since $k - 1 < p$, $(k-1)!$ is invertible mod $p^e$; let $u$ be an inverse and\n$$g(x) = x + 1 - k u \\cdot x(x-1)\\cdots(x - (k-2)).$$\nFor $0 \\le x \\le k-2$ the product vanishes, so $g(x) = x + 1$; and $g(k-1) \\equiv k - k = 0 \\pmod{p^e}$. By the Chinese remainder theorem on coefficients, choose $P \\in \\mathbb{Z}[x]$ with $P \\equiv g \\pmod{p^e}$ and $P \\equiv x \\pmod{n_1}$. Take $m = p'$.\n- $m > 1$ and $\\gcd(m, n) = 1$ since $p' \\nmid n$.\n- Mod $p^e$: $P^i(0) \\equiv i$ for $1 \\le i \\le k - 1$, which is not divisible by $p$ (as $i < p$), so $n \\nmid P^i(0)$; and $P^k(0) \\equiv 0$.\n- Mod $n_1$: $P^i(0) \\equiv 0$ for all $i$.\n\nSo $n \\mid P^m(0)$, as required. ∎"
+      }
+    ],
+    "topics": [
+      "number-theory",
+      "polynomials"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tst-2020-06",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2020",
+      "year": 2020,
+      "number": 6,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2020.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $P_1P_2\\cdots P_{100}$ be a cyclic $100$-gon, and let $P_i = P_{i+100}$ for all $i$. Define $Q_i$ as the intersection of diagonals $\\overline{P_{i-2}P_{i+1}}$ and $\\overline{P_{i-1}P_{i+2}}$ for all integers $i$.\n\nSuppose there exists a point $P$ satisfying $\\overline{PP_i} \\perp \\overline{P_{i-1}P_{i+1}}$ for all integers $i$. Prove that the points $Q_1, Q_2, \\ldots, Q_{100}$ are concyclic.",
+    "image": null,
+    "choices": null,
+    "answer": "$P$ and $O$ are isogonal conjugates in the polygon, so the side midpoints are concyclic; inverting, the poles $T_i$ of the sides lie on a circle $\\Omega$, and $\\operatorname{Pow}(Q_i,\\Gamma)/\\operatorname{Pow}(Q_i,\\Omega)$ is the same for all $i$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Poncelet-style power ratio",
+        "body": "Let $\\Gamma$ be the circumcircle, with centre $O$. Write $\\operatorname{Pow}(X, \\omega)$ for the power of $X$ with respect to a circle $\\omega$. We work in the standard convex configuration.\n\n**Lemma 1.** Let $ABCD$ be inscribed in a circle; let the tangents at $A, B$ meet at $E$, the tangents at $C, D$ meet at $F$, and let $AC \\cap BD = X$. Then $E, F, X$ are collinear.\n\n*Proof.* Let $Z = AD \\cap BC$. Pascal's theorem for the hexagon $AACBBD$ gives that $E = AA \\cap BB$, $X = AC \\cap BD$, $Z = CB \\cap DA$ are collinear. For $CCADDB$ it gives that $F = CC \\cap DD$, $X = CA \\cap DB$, $Z = AD \\cap BC$ are collinear. So $E$ and $F$ both lie on line $XZ$. $\\square$\n\n**Lemma 2.** If $\\omega_1, \\omega_2$ are circles and $c \\ne 1$, the locus $\\operatorname{Pow}(X, \\omega_1) = c \\operatorname{Pow}(X, \\omega_2)$ is a circle (possibly empty or a point).\n\n*Proof.* With centres $O_1, O_2$ and radii $R_1, R_2$, the equation reads $|X - O_1|^2 - R_1^2 = c(|X - O_2|^2 - R_2^2)$, i.e. $(1-c)|X|^2 + (\\text{linear in } X) + \\text{const} = 0$. $\\square$\n\n**Step 1: the midpoints of the sides are concyclic.** In triangle $P_{i-1}P_iP_{i+1}$, line $P_iP$ is the altitude line from $P_i$ and $P_iO$ is the circumradius, and these are isogonal: they are symmetric about the bisector of $\\angle P_{i-1}P_iP_{i+1}$. Let $D_i$ and $M_i$ be the feet of the perpendiculars from $P$ and $O$ to side $P_iP_{i+1}$; $M_i$ is its midpoint. Let $\\varphi$ be the angle between $P_iP$ and $P_iP_{i-1}$, and $\\psi$ the angle between $P_iP$ and $P_iP_{i+1}$. By isogonality these are the angles between $P_iO$ and $P_iP_{i+1}$, and between $P_iO$ and $P_iP_{i-1}$, respectively. Hence\n$$P_iD_{i-1} \\cdot P_iM_{i-1} = (P_iP \\cos\\varphi)(P_iO\\cos\\psi) = P_iD_i \\cdot P_iM_i,$$\nso $D_{i-1}, M_{i-1}, D_i, M_i$ are concyclic by the converse of the power of a point. Let $M$ be the midpoint of $PO$. The projection of $M$ onto any side is the midpoint of the projections of $P$ and $O$, so $M$ lies on the perpendicular bisectors of $D_{i-1}M_{i-1}$ and of $D_iM_i$. These bisectors are perpendicular to two non-parallel sides, so they meet only at $M$, and $M$ is the centre of this circle. So $M_{i-1}$ and $M_i$ are at the same distance from $M$ for every $i$. All $M_i$ lie on one circle $\\omega$ centred at $M$.\n\n**Step 2: the poles of the sides are concyclic.** Let $T_i$ be the intersection of the tangents to $\\Gamma$ at $P_i$ and $P_{i+1}$. Then $O, M_i, T_i$ are collinear with $OM_i \\cdot OT_i = R^2$, so inversion in $\\Gamma$ swaps $M_i$ and $T_i$. Hence the $T_i$ lie on the image $\\Omega$ of $\\omega$. This image is a circle, not a line, since $T_{i-1}$ and $T_i$ lie on the tangent at $P_i$, and 100 such points cannot be collinear.\n\n**Step 3: positions of the $Q_i$.** Lemma 1 for the quadrilateral $P_{i-2}P_{i-1}P_{i+1}P_{i+2}$ shows that $Q_i = P_{i-2}P_{i+1} \\cap P_{i-1}P_{i+2}$ lies on line $T_{i-2}T_{i+1}$. Likewise $Q_{i+1}$ lies on $T_{i-1}T_{i+2}$. Note that both $Q_i$ and $Q_{i+1}$ lie on the chord $\\ell = P_{i-1}P_{i+2}$.\n\n**Step 4: a constant power ratio.** Let\n$$f_i = \\frac{\\operatorname{Pow}(Q_i, \\Gamma)}{\\operatorname{Pow}(Q_i, \\Omega)} = \\frac{Q_iP_{i-1} \\cdot Q_iP_{i+2}}{Q_iT_{i-2} \\cdot Q_iT_{i+1}},$$\nwhich is positive since $Q_i$ lies inside both chords. We claim $f_i = f_{i+1}$, where\n$$f_{i+1} = \\frac{Q_{i+1}P_{i-1} \\cdot Q_{i+1}P_{i+2}}{Q_{i+1}T_{i-1} \\cdot Q_{i+1}T_{i+2}}.$$\n\nUse directed angles mod $180^\\circ$. The tangent at $P_{i-1}$ is line $T_{i-2}T_{i-1}$ and the tangent at $P_{i+2}$ is line $T_{i+1}T_{i+2}$. The chord $\\ell$ makes opposite angles with the tangents at its ends: if $a = \\measuredangle(\\ell, T_{i-2}T_{i-1})$ then $\\measuredangle(\\ell, T_{i+1}T_{i+2}) = -a$. Since $T_{i-2}, T_{i-1}, T_{i+1}, T_{i+2}$ lie on $\\Omega$, $c := \\measuredangle(T_{i-2}T_{i-1}, T_{i-2}T_{i+1}) = \\measuredangle(T_{i+2}T_{i-1}, T_{i+2}T_{i+1})$. Therefore\n$$\\measuredangle(\\ell, T_{i-2}T_{i+1}) = a + c, \\qquad \\measuredangle(\\ell, T_{i-1}T_{i+2}) = -a - c.$$\nSo in triangles $P_{i-1}Q_iT_{i-2}$ and $P_{i+2}Q_{i+1}T_{i+2}$, the angles at $P_{i-1}, Q_i$ are opposite to those at $P_{i+2}, Q_{i+1}$. The triangles are oppositely similar, and\n$$\\frac{Q_iP_{i-1}}{Q_iT_{i-2}} = \\frac{Q_{i+1}P_{i+2}}{Q_{i+1}T_{i+2}}.$$\nIn the same way, triangles $P_{i+2}Q_iT_{i+1}$ and $P_{i-1}Q_{i+1}T_{i-1}$ are oppositely similar, giving $\\frac{Q_iP_{i+2}}{Q_iT_{i+1}} = \\frac{Q_{i+1}P_{i-1}}{Q_{i+1}T_{i-1}}$. Multiplying the two equalities gives $f_i = f_{i+1}$.\n\n**Conclusion.** All $f_i$ equal a common value $c > 0$, so every $Q_i$ lies on the locus $\\operatorname{Pow}(X, \\Gamma) = c \\operatorname{Pow}(X, \\Omega)$, which is a circle by Lemma 2 (a line only in the degenerate case $c = 1$). Hence $Q_1, \\ldots, Q_{100}$ are concyclic. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  }
+]

@@ -1,4 +1,4 @@
-import type { BankId, BankMeta, ExamKind, Grade, Question, Solution } from '../types'
+import { bankSubject, type BankId, type BankMeta, type ExamKind, type Grade, type Question, type Solution, type Subject } from '../types'
 
 export interface ChunkMeta {
   file: string
@@ -11,6 +11,8 @@ export interface BankIndex {
   banks: BankMeta[]
   /** Questions available per grade (all banks). */
   gradeCounts: Record<string, number>
+  /** Questions available per grade for each subject. */
+  subjectGradeCounts?: Partial<Record<Subject, Record<string, number>>>
   /** Question files, one per bank and set of grades. */
   chunks: ChunkMeta[]
 }
@@ -52,6 +54,7 @@ export function expandChunk(c: StoredChunk): Question[] {
 
 export interface LoadedBanks {
   grade: Grade
+  subject: Subject
   all: Question[]
   byId: Map<string, Question>
   /** Banks that have questions for this grade, in display order. */
@@ -81,18 +84,23 @@ function loadChunk(file: string): Promise<Question[]> {
   return p
 }
 
-export async function loadGradeQuestions(index: BankIndex, g: Grade): Promise<Question[]> {
-  const lists = await Promise.all(index.chunks.filter((c) => c.grades.includes(g)).map((c) => loadChunk(c.file)))
+export async function loadGradeQuestions(index: BankIndex, g: Grade, subject?: Subject): Promise<Question[]> {
+  const inSubject = new Set(index.banks.filter((b) => !subject || bankSubject(b) === subject).map((b) => b.id))
+  const lists = await Promise.all(index.chunks.filter((c) => c.grades.includes(g) && inSubject.has(c.bank)).map((c) => loadChunk(c.file)))
   return lists.flat()
 }
 
-export async function loadGrade(index: BankIndex, g: Grade): Promise<LoadedBanks> {
-  const all = await loadGradeQuestions(index, g)
+export const subjectGradeCounts = (index: BankIndex, subject: Subject): Record<string, number> =>
+  index.subjectGradeCounts?.[subject] ?? (subject === 'math' ? index.gradeCounts : {})
+
+export async function loadGrade(index: BankIndex, g: Grade, subject: Subject = 'math'): Promise<LoadedBanks> {
+  const all = await loadGradeQuestions(index, g, subject)
   return {
     grade: g,
+    subject,
     all,
     byId: new Map(all.map((q) => [q.id, q])),
-    banks: index.banks.filter((b) => (b.countsByGrade[String(g)] ?? 0) > 0),
+    banks: index.banks.filter((b) => bankSubject(b) === subject && (b.countsByGrade[String(g)] ?? 0) > 0),
   }
 }
 

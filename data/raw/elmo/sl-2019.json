@@ -1,0 +1,614 @@
+[
+ {
+  "id": "elmo-sl-2019-a1",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Algebra",
+   "year": 2019,
+   "number": 1,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $a$, $b$, $c$ be positive reals such that $\\frac1a+\\frac1b+\\frac1c=1$. Show that $$a^abc+b^bca+c^cab\\ge 27(ab+bc+ca).$$",
+  "image": null,
+  "choices": null,
+  "answer": "Dividing by $abc$ it becomes $a^{a-1}+b^{b-1}+c^{c-1}\\ge 27$, which follows from Jensen for the convex function $x^{1-1/x}$ with $x=1/a$ (equality at $a=b=c=3$).",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Jensen's inequality",
+    "body": "Since $abc>0$ and $\\frac{ab+bc+ca}{abc}=\\frac1a+\\frac1b+\\frac1c=1$, dividing by $abc$ turns the inequality into\n$$a^{a-1}+b^{b-1}+c^{c-1}\\ge 27.$$\nPut $x=\\frac1a$, $y=\\frac1b$, $z=\\frac1c$, so $x,y,z>0$ and $x+y+z=1$. Then $a^{a-1}=x^{-(1/x-1)}=x^{1-1/x}$, so we must show $\\varphi(x)+\\varphi(y)+\\varphi(z)\\ge27$ where $\\varphi(x)=x^{1-1/x}$ for $x>0$.\n\n**$\\varphi$ is convex.** Write $\\varphi=e^{h}$ with $h(x)=\\left(1-\\frac1x\\right)\\ln x$. Then\n$$h'(x)=\\frac{\\ln x}{x^2}+\\frac{x-1}{x^2}=\\frac{\\ln x+x-1}{x^2},\\qquad h''(x)=\\frac{3-x-2\\ln x}{x^3}.$$\nWith $L=\\ln x$,\n$$h'^2+h''=\\frac{(L+x-1)^2+x(3-x-2L)}{x^4}=\\frac{L^2-2L+1+x}{x^4}=\\frac{(L-1)^2+x}{x^4}>0,$$\nso $\\varphi''=\\varphi\\,(h'^2+h'')>0$ on $(0,\\infty)$.\n\n**Conclusion.** By Jensen's inequality,\n$$\\varphi(x)+\\varphi(y)+\\varphi(z)\\ge 3\\varphi\\!\\left(\\tfrac{x+y+z}{3}\\right)=3\\varphi\\!\\left(\\tfrac13\\right)=3\\cdot\\left(\\tfrac13\\right)^{1-3}=27.$$\nEquality holds for $a=b=c=3$. ∎"
+   },
+   {
+    "title": "Weighted AM-GM",
+    "body": "As in the first solution it suffices to show $a^{a-1}+b^{b-1}+c^{c-1}\\ge27$. Since $\\frac1a<1$ we have $a>1$, and likewise $b,c>1$. Let $s=a+b+c$; by AM-HM, $s\\ge\\frac{9}{1/a+1/b+1/c}=9$.\n\nApply weighted AM-GM to the numbers $\\frac1a,\\frac1b,\\frac1c$ with the positive weights $\\frac{a-1}{s-3},\\frac{b-1}{s-3},\\frac{c-1}{s-3}$ (which sum to $1$):\n$$\\sum_{\\text{cyc}}\\frac{a-1}{s-3}\\cdot\\frac1a\\ \\ge\\ \\prod_{\\text{cyc}}\\left(\\frac1a\\right)^{\\frac{a-1}{s-3}}.$$\nThe left side equals $\\frac{1}{s-3}\\sum\\left(1-\\frac1a\\right)=\\frac{3-1}{s-3}=\\frac{2}{s-3}$. Raising to the power $s-3>0$ and inverting,\n$$a^{a-1}b^{b-1}c^{c-1}\\ge\\left(\\frac{s-3}{2}\\right)^{s-3}\\ge 3^{6}=729,$$\nbecause $\\frac{s-3}{2}\\ge3>1$ and $s-3\\ge6$. Finally, by AM-GM,\n$$a^{a-1}+b^{b-1}+c^{c-1}\\ge3\\sqrt[3]{a^{a-1}b^{b-1}c^{c-1}}\\ge3\\sqrt[3]{729}=27.\\ ∎$$"
+   }
+  ],
+  "topics": [
+   "inequalities",
+   "algebra"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-a2",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Algebra",
+   "year": 2019,
+   "number": 2,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Find all functions $f\\colon\\mathbb Z\\to\\mathbb Z$ with the property that for any surjective function $g\\colon\\mathbb Z\\to\\mathbb Z$, the function $f+g$ is also surjective.",
+  "image": null,
+  "choices": null,
+  "answer": "Exactly the constant functions.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Build a bad $g$ for nonconstant $f$",
+    "body": "**Constant functions work.** If $f\\equiv c$ and $g$ is surjective, then for every integer $t$ there is $x$ with $g(x)=t-c$, so $(f+g)(x)=t$.\n\n**Nonconstant functions fail.** Let $f$ be nonconstant. We construct a surjective $g$ (in fact a bijection) such that $f(x)+g(x)\\ne0$ for all $x$; then $f+g$ misses $0$. There are two cases.\n\n*Case 1: some value $c$ is taken by $f$ at all but finitely many integers.* Let $F=\\{x: f(x)\\ne c\\}$; it is finite, and nonempty because $f$ is nonconstant. Let $N>\\max_{x\\in F}|f(x)|+|c|$. Pick one $x^*\\in F$ and set $g(x^*)=-c$; then $f(x^*)+g(x^*)=f(x^*)-c\\ne0$. Give the other elements of $F$ distinct values $g(x)\\ge N$; then $f(x)+g(x)\\ge N-|f(x)|>0$. The set $\\mathbb Z\\setminus F$ is infinite, and so is the set $V$ of integers not used so far; let $g$ map $\\mathbb Z\\setminus F$ bijectively onto $V$. Since $-c\\notin V$, for $x\\notin F$ we get $f(x)+g(x)=c+g(x)\\ne0$. Then $g$ is a bijection of $\\mathbb Z$ and $f+g$ never takes the value $0$.\n\n*Case 2: no value is taken at all but finitely many integers.* Then for every integer $t$, the set $\\{x: f(x)\\ne -t\\}$ is infinite. List the integers as $s_0,s_1,s_2,\\dots$ (domain) and as $z_0,z_1,z_2,\\dots$ (values). Define $g(s_k)$ for $k=0,1,2,\\dots$ in turn: $g(s_k)$ is the $z_j$ with smallest index $j$ that has not been used yet and satisfies $z_j\\ne -f(s_k)$. Such a $z_j$ exists because infinitely many values are unused. By construction $g$ is injective and $f(s_k)+g(s_k)\\ne0$ for all $k$.\n\n$g$ is surjective: we show by induction on $j$ that $z_j$ is used. Suppose $z_0,\\dots,z_{j-1}$ are all used by step $K$. At any later step $k$ at which $z_j$ is still unused, $z_j$ is the unused value of smallest index, so it is chosen unless $f(s_k)=-z_j$. Since $f(s_k)\\ne -z_j$ for infinitely many $k$, the value $z_j$ is eventually chosen.\n\nIn both cases $g$ is surjective but $f+g$ is not, so the answer is: **exactly the constant functions**. ∎"
+   }
+  ],
+  "topics": [
+   "functional-equations",
+   "logic"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-a3",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Algebra",
+   "year": 2019,
+   "number": 3,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $n\\ge3$ be a fixed positive integer. Evan has a convex $n$-gon in the plane and wishes to construct the centroid of its vertices. He has no standard ruler or compass, but he does have a device with which he can dissect the segment between two given points into $m$ equal parts. For which $m$ can Evan necessarily accomplish his task?",
+  "image": null,
+  "choices": null,
+  "answer": "Exactly those $m$ that are even and divisible by every prime factor of $n$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [],
+  "topics": [
+   "geometry",
+   "number-theory"
+  ],
+  "difficulty": 3,
+  "duplicateOf": "elmo-2019-02",
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-a4",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Algebra",
+   "year": 2019,
+   "number": 4,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Find all nondecreasing functions $f\\colon\\mathbb R\\to\\mathbb R$ such that for all real numbers $x$, $y$, $$f(f(x))+f(y)=f(x+f(y))+1.$$",
+  "image": null,
+  "choices": null,
+  "answer": "$f\\equiv1$, $f(x)=x+1$, and, for a positive integer $n$ and $0\\le\\alpha<1$, $f(x)=\\frac1n\\lfloor nx+\\alpha\\rfloor+1$ or $f(x)=\\frac1n\\lceil nx-\\alpha\\rceil+1$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Shift by one and study the image",
+    "body": "**Answer.** $f\\equiv1$; $f(x)=x+1$; and for each positive integer $n$ and real $0\\le\\alpha<1$,\n$$f(x)=\\tfrac1n\\lfloor nx+\\alpha\\rfloor+1\\qquad\\text{and}\\qquad f(x)=\\tfrac1n\\lceil nx-\\alpha\\rceil+1 .$$\n\n**Reformulation.** Let $g(x)=f(x)-1$; $g$ is nondecreasing and the equation becomes\n$$P(x,y):\\quad g(g(x)+1)+g(y)=g(x+g(y)+1).$$\n- $P(0,0)$ gives $g(0)=0$.\n- $P(x,0)$ gives $g(g(x)+1)=g(x+1)$, and $P(0,y)$ gives $g(g(y)+1)=g(y)+g(1)$. Hence, with $c=g(1)$,\n$$g(x+1)=g(x)+c\\quad\\text{for all }x. \\tag{1}$$\n- Using (1) on both sides of $P(x,y)$: $g(x)+c+g(y)=g(x+g(y))+c$, i.e.\n$$Q(x,y):\\quad g(x+g(y))=g(x)+g(y). \\tag{2}$$\nIn particular $Q(0,y)$ gives $g(g(y))=g(y)$: every value of $g$ is a fixed point.\n\nConversely, if a function $g$ satisfies $g(0)=0$, (1) and (2), then $P$ holds: $g(g(x)+1)=g(g(x))+c=g(x)+c$ and $g(x+g(y)+1)=g(x+g(y))+c=g(x)+g(y)+c$.\n\n**The case $c=0$.** Since $g(0)=0$ and $c\\ge g(0)=0$ by monotonicity, $c\\ge0$. If $c=0$, (1) gives $g(k)=0$ for all integers $k$, and monotonicity gives $0=g(\\lfloor x\\rfloor)\\le g(x)\\le g(\\lceil x\\rceil)=0$. So $g\\equiv0$, i.e. $f\\equiv1$, which indeed works.\n\n**The case $c>0$.** Let $S=g(\\mathbb R)$. For $s_1=g(x)$, $s_2=g(y)$, $Q(x-g(y),y)$ gives $g(x-g(y))=g(x)-g(y)$, so $s_1-s_2\\in S$. Thus $S$ is an additive subgroup of $\\mathbb R$, containing $c\\ne0$. Every additive subgroup of $\\mathbb R$ is either dense or of the form $d\\mathbb Z$ with $d>0$.\n\n*$S$ dense.* Elements of $S$ are fixed points of $g$. For any $x$ and $s<x<s'$ with $s,s'\\in S$, monotonicity gives $s\\le g(x)\\le s'$. Letting $s,s'\\to x$ through $S$ we get $g(x)=x$. So $f(x)=x+1$, which works.\n\n*$S=d\\mathbb Z$.* For $s\\in S$ we have $s=g(s)$, so $Q(x,s)$ reads $g(x+s)=g(x)+s$. Let $I=\\{x: g(x)=0\\}$, an interval (monotonicity) containing $0$. If $g(x)=kd$, then $g(x-kd)=0$, so $x\\in I+kd$. Conversely $g\\equiv kd$ on $I+kd$. So the translates $I+kd$ $(k\\in\\mathbb Z)$ are pairwise disjoint and cover $\\mathbb R$. An interval with this property has length exactly $d$ and contains exactly one endpoint. So either $I=[-\\beta,d-\\beta)$, or $I=(\\gamma-d,\\gamma]$. Since $0\\in I$, $0\\le\\beta<d$ and $0\\le\\gamma<d$. Correspondingly,\n$$g(x)=d\\left\\lfloor\\frac{x+\\beta}{d}\\right\\rfloor\\qquad\\text{or}\\qquad g(x)=d\\left\\lceil\\frac{x-\\gamma}{d}\\right\\rceil .$$\nNow (1) requires $g(x+1)-g(x)$ to be constant. In the first case $g(x+1)-g(x)=d\\big(\\lfloor u+\\tfrac1d\\rfloor-\\lfloor u\\rfloor\\big)$ with $u=\\frac{x+\\beta}d$ ranging over all reals. This equals $d\\lfloor\\tfrac1d\\rfloor$ when $u$ is an integer and $d\\lceil\\tfrac1d\\rceil$ when $\\{u\\}$ is close to $1$. So it is constant only if $\\frac1d$ is an integer. The same holds in the second case. Write $d=\\frac1n$, $\\alpha=n\\beta$ (resp. $n\\gamma$) $\\in[0,1)$:\n$$g(x)=\\tfrac1n\\lfloor nx+\\alpha\\rfloor\\qquad\\text{or}\\qquad g(x)=\\tfrac1n\\lceil nx-\\alpha\\rceil .$$\n\n**Verification.** For these $g$: $g$ is nondecreasing, $g(0)=0$ (as $0\\le\\alpha<1$), and $g$ takes values in $\\frac1n\\mathbb Z$ with $g(x+s)=g(x)+s$ for every $s\\in\\frac1n\\mathbb Z$. Hence (2) holds, and (1) holds with $c=g(1)=1$. By the converse remark above, $P$ holds, so every listed $f$ is a solution, and there are no others. ∎"
+   }
+  ],
+  "topics": [
+   "functional-equations"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-a5",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Algebra",
+   "year": 2019,
+   "number": 5,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Define the set of functional expressions to be the smallest set of expressions so that the following properties hold:\n\n- Any variable $x_i$, or any fixed real number, is a functional expression.\n- Given any functional expression $V$, the expression $f(V)$ is a functional expression, and given any two functional expressions $V,W$, the expressions $V+W$ and $V\\cdot W$ are functional expressions.\n\nA functional equation is an equation of the form $V=0$ for any functional expression $V$; a function *satisfies* it if that equation holds for all choices of each $x_i$ in the real numbers. (For example, the equation $f(x_1)+f(x_2)+(-1)(x_1+x_2)=0$ is a functional equation satisfied by only the identity function, while the equation $f(x_1)+f(x_2)+(-1)f(x_1+x_2)=0$ is a functional equation satisfied by infinitely many functions. The equation $f\\!\\left(\\frac1{1+x_1^2}\\right)=0$ is not a functional equation at all.)\n\nDoes there exist a functional equation satisfied by exactly one function $f$, and the function $f$ satisfies $f(\\mathbb R)=\\mathbb Z$?",
+  "image": null,
+  "choices": null,
+  "answer": "Yes.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [],
+  "topics": [
+   "functional-equations"
+  ],
+  "difficulty": 3,
+  "duplicateOf": "elmo-2019-06",
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-c1",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Combinatorics",
+   "year": 2019,
+   "number": 1,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $n\\ge3$ be fixed positive integer. Elmo is playing a game with his clone. Initially, $n\\ge3$ points are given on a circle. On a player's turn, that player must draw a triangle using three unused points as vertices, without creating any crossing edges. The first player who cannot move loses. If Elmo's clone goes first and players alternate turns, which player wins for each $n$?",
+  "image": null,
+  "choices": null,
+  "answer": "Elmo's clone (the first player) wins for every $n\\ge3$: draw a first triangle leaving two arcs with equal numbers of points (and a third arc with at most one point), then mirror the opponent's moves.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Split into two equal arcs and copy",
+    "body": "**Answer: the first player (Elmo's clone) wins for every $n$.**\n\n**Moves stay inside arcs.** Suppose a triangle $PQR$ has been drawn. The remaining points lie on the three open arcs $PQ$, $QR$, $RP$. Take a chord $XY$ with $X$ on the open arc $PQ$ and $Y$ not on it (and $Y\\ne P,Q$). Going around the circle the points appear in the order $P,X,Q,Y$, so chord $XY$ crosses chord $PQ$. Hence every later triangle has all three vertices on one of these arcs. Two chords with endpoints on different arcs never cross, since their endpoints do not interleave. Also, a chord inside an arc does not cross a side of $PQR$. Whether two chords with endpoints on one arc cross depends only on the order of their endpoints along that arc. So the rest of the game is a sum of independent games, one per arc, and each arc game depends only on the number of points on the arc.\n\n**First move.** Write $n-3=2k+e$ with $e\\in\\{0,1\\}$. The first player draws a triangle whose vertices split the other $n-3$ points into arcs with $k$, $k$ and $e$ points. Label the points of the two big arcs $u_1,\\dots,u_k$ and $v_1,\\dots,v_k$, each in the clockwise direction. The small arc has at most one point, so no triangle can ever use it.\n\n**Mirror strategy.** Whenever the second player draws a triangle $u_iu_ju_l$, the first player draws $v_iv_jv_l$, and vice versa. By induction, after each of the first player's moves the drawn triangles in the two big arcs correspond under $u_i\\leftrightarrow v_i$. So right after the second player's move, the arc he did not play in is still in the position the other arc had before his move. The mirrored triangle uses unused points of that arc and crosses no edge there, because the second player's triangle crossed nothing in the identical position. By the first paragraph it crosses no other edge either. Hence the reply is always legal.\n\nSo the first player always has a move. The game ends after at most $n/3$ moves, so the second player is the one who eventually cannot move. ∎"
+   }
+  ],
+  "topics": [
+   "games",
+   "logic"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-c2",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Combinatorics",
+   "year": 2019,
+   "number": 2,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Adithya and Bill are playing a game on a connected graph with $n>2$ vertices and $m$ edges. First, Adithya labels two of the vertices $A$ and $B$, so that $A$ and $B$ are distinct and non-adjacent, and announces his choice to Bill. Then Adithya starts on vertex $A$ and Bill starts on $B$.\n\nNow the game proceeds in a series of rounds in which both players move simultaneously. In each round, Bill must move to an adjacent vertex, while Adithya may either move to an adjacent vertex or stay at his current vertex. Adithya loses if he is ever on the same vertex as Bill, and wins if he reaches $B$ alone. Adithya cannot see where Bill is, but Bill can see where Adithya is.\n\nGiven that Adithya has a winning strategy, what is the maximum possible value of $m$, in terms of $n$?",
+  "image": null,
+  "choices": null,
+  "answer": "$m_{\\max}=\\binom{n-1}{2}+1$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "$B$ cannot lie on a triangle",
+    "body": "**Answer: $\\binom{n-1}{2}+1$.**\n\n**Construction.** Take a clique on $n-1$ vertices, two of which are called $A$ and $C$, and attach one more vertex $B$ joined only to $C$. The graph is connected, $A,B$ are non-adjacent, and $m=\\binom{n-1}2+1$. Adithya plays: stay, move to $C$, move to $B$.\n- Round 1: Bill must leave $B$, and $C$ is its only neighbour, so Bill is at $C$ while Adithya is at $A$.\n- Round 2: Bill must leave $C$; Adithya moves to $C$. They are at different vertices.\n- Round 3: Adithya moves to $B$. If Bill was at $B$, he must move to $C$. Otherwise Bill is at a clique vertex other than $C$, and none of these is adjacent to $B$. Either way Adithya reaches $B$ alone.\n\n**Bound.** Adithya never learns anything about Bill's position, so a strategy for him is just a fixed walk $A=w_0,w_1,w_2,\\dots$ (each step stays or moves along an edge), and it wins only if it reaches $B$ at some first time $T$. Since $A$ and $B$ are not adjacent, $T\\ge2$.\n\n*Claim: if Adithya wins, $B$ lies on no triangle.* Suppose $B,X,Y$ form a triangle. Bill can be at $B$ at time $T$. If $T$ is even, he walks $B,X,B,X,\\dots,B$. If $T\\ge3$ is odd, he walks $B,X,Y,B$ and then alternates $X,B$. Then at time $T$ (or earlier) Bill and Adithya share a vertex, so Adithya does not win against this play. This contradicts that the walk is winning.\n\nSo the $d\\ge1$ neighbours of $B$ are pairwise non-adjacent. The other $n-1$ vertices span at most $\\binom{n-1}2-\\binom d2$ edges, and $B$ has $d$ edges, so\n$$m\\le\\binom{n-1}2-\\binom d2+d=\\binom{n-1}2+\\frac{d(3-d)}2\\le\\binom{n-1}2+1,$$\nsince $d(3-d)/2$ equals $1$ for $d=1,2$ and is $\\le0$ for $d\\ge3$. ∎"
+   }
+  ],
+  "topics": [
+   "graph-theory",
+   "games"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-c3",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Combinatorics",
+   "year": 2019,
+   "number": 3,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "In the game of Ring Mafia, there are $2019$ counters arranged in a circle, $673$ of these which are mafia, and the remaining $1346$ which are town. Two players, Tony and Madeline, take turns with Tony going first. Tony does not know which counters are mafia but Madeline does.\n\nOn Tony's turn, he selects any subset of the counters (possibly the empty set) and removes all counters in that set. On Madeline's turn, she selects a town counter which is adjacent to a mafia counter and removes it. (Whenever counters are removed, the remaining counters are brought closer together without changing their order so that they still form a circle.) The game ends when either all mafia counters have been removed, or all town counters have been removed.\n\nIs there a strategy for Tony that guarantees, no matter where the mafia counters are placed and what Madeline does, that at least one town counter remains at the end of the game?",
+  "image": null,
+  "choices": null,
+  "answer": "No. With one mafia in each of $673$ blocks of three consecutive counters, Madeline can play so that every remaining counter of a block could still be the mafia; then whenever the mafia are all gone, nothing is left.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Blocks of three that keep Tony in the dark",
+    "body": "**Answer: no.**\n\nFix any strategy for Tony. We show there is a placement of the mafia and a legal play by Madeline after which no town counter remains. Divide the circle into $673$ *blocks* of $3$ consecutive counters. We only use placements with exactly one mafia per block. We describe Madeline's play together with a growing list of counters that are declared *town*. At every moment the possible placements are those with one mafia per block among the counters not declared town. At the end we fix any such placement. Madeline's moves will be legal for every such placement, and they depend only on what Tony sees. So the game against that fixed placement runs exactly as described.\n\n**Rule for Tony's moves.** After Tony removes a set of counters, in every block that still has a remaining counter we declare all its removed counters town. A block whose remaining counters Tony removed completely gets no declaration; its mafia (one of those counters) is gone.\n\n**Invariant.** In every block with at least one remaining counter, the counters not declared town are exactly the remaining ones. In particular, the block's mafia is one of its remaining counters, and the block holds exactly (remaining $-1$) town counters. A block with no remaining counter has lost its mafia. The invariant holds at the start and is kept by Tony's moves, by the rule above.\n\n**Madeline's move.** If the game is not over, some town counter remains, so by the invariant some block has at least two remaining counters. She picks the first such block in a fixed order of the blocks.\n- If all $3$ remain, she removes the middle one and we declare it town. Whichever end is the mafia, the middle counter is a town counter adjacent to it.\n- If exactly $2$ remain, they are adjacent in the current circle, since only removed counters of the block were between them. She removes the one that comes first clockwise within the block, and we declare it town. It is adjacent to the other one, which is then the mafia.\n\nIn both cases the invariant is preserved.\n\n**End of the game.** Each Madeline turn removes a counter, so the game ends. If it ends because all town counters are gone, Tony has failed. If all mafia are gone, then by the invariant every block is empty, so no town counter remains either. Thus Tony cannot guarantee that a town counter survives. ∎"
+   }
+  ],
+  "topics": [
+   "games",
+   "logic"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-c4",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Combinatorics",
+   "year": 2019,
+   "number": 4,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $n\\ge3$ be a positive integer. In a game, $n$ players sit in a circle in that order. Initially, a deck of $3n$ cards labeled $\\{1,\\dots,3n\\}$ is shuffled and distributed among the players so that every player holds $3$ cards in their hand. Then, every hour, each player simultaneously gives the smallest card in their hand to their left neighbor, and the largest card in their hand to their right neighbor. (Thus after each exchange, each player still has exactly $3$ cards.)\n\nProve that each player's hand after the first $n-1$ exchanges is the same as their hand after the first $2n-1$ exchanges.",
+  "image": null,
+  "choices": null,
+  "answer": "After $n-1$ exchanges every hand holds one card from $\\{1,\\dots,n\\}$ (passed left forever), one from $\\{2n+1,\\dots,3n\\}$ (passed right forever) and a fixed middle card, so the configuration has period $n$ from then on.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [],
+  "topics": [
+   "counting",
+   "logic"
+  ],
+  "difficulty": 3,
+  "duplicateOf": "elmo-2019-03",
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-c5",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Combinatorics",
+   "year": 2019,
+   "number": 5,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Given a permutation of $1,2,3,\\dots,n$, with consecutive elements $a,b,c$ (in that order), we may perform either of the moves:\n\n- If $a$ is the median of $a$, $b$, and $c$, we may replace $a,b,c$ with $b,c,a$ (in that order).\n- If $c$ is the median of $a$, $b$, and $c$, we may replace $a,b,c$ with $c,a,b$ (in that order).\n\nWhat is the least number of sets in a partition of all $n!$ permutations, such that any two permutations in the same set are obtainable from each other by a sequence of moves?",
+  "image": null,
+  "choices": null,
+  "answer": "$n^2-3n+4$ (for $n\\ge2$): the classes are determined by the number of inversions and by whether $1$ comes before $n$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Invariants and induction",
+    "body": "**Answer: $n^2-3n+4=2\\binom{n-1}2+2$ (for $n\\ge2$; for $n=1$ there is just $1$ set).**\n\nCall two permutations *equivalent* if one can be obtained from the other by moves. The second move undoes the first and vice versa, so this is an equivalence relation. The least number of sets is the number of equivalence classes. A move says: an element $x$ may jump over an adjacent pair $u,v$ (in either order) with $u<x<v$. The *disorder* of a permutation is its number of inversions (pairs $i<j$ with $j$ before $i$).\n\n**Invariants.** When $x$ jumps over $u<x<v$, only the pairs $\\{x,u\\}$ and $\\{x,v\\}$ change relative order. One of them becomes an inversion and the other stops being one, so the disorder is unchanged. Neither $1$ nor $n$ can be a median, so neither ever jumps. The pair $\\{1,n\\}$ only changes order if one of them jumps, so the relative order of $1$ and $n$ is invariant too.\n\n**Lower bound.** *Lemma 1.* Permutations of $k$ elements realise every disorder $0,1,\\dots,\\binom k2$. Indeed, starting from the increasing order, repeatedly swapping an adjacent increasing pair raises the disorder by exactly $1$ and ends at the decreasing order.\n\nIf $1$ is before $n$, then for each $1<k<n$ at most one of the pairs $\\{1,k\\},\\{k,n\\}$ is an inversion. Otherwise $n$ would be before $k$ and $k$ before $1$. So the disorder is at most $\\binom{n-1}2$. Every value $0,\\dots,\\binom{n-1}2$ occurs: put $1$ first, followed by a permutation of $2,\\dots,n$ of that disorder (Lemma 1). Reversal maps permutations with $1$ before $n$ bijectively to those with $n$ before $1$ and sends disorder $d$ to $\\binom n2-d$. So the second kind realise exactly $\\binom{n-1}2+1$ disorders as well. Hence the invariants take $2\\binom{n-1}2+2$ distinct values, and at least that many classes are needed.\n\n**Upper bound.** We show by induction on $n\\ge2$: two permutations with the same disorder and the same relative order of $1,n$ are equivalent. For $n=2$ each class is a single permutation. Moves only depend on which of three values is the median, so they commute with the *complement* $x\\mapsto n+1-x$. The complement swaps the two possible orders of $1$ and $n$ and maps disorder $d$ to $\\binom n2-d$. So it suffices to treat permutations with $1$ before $n$. Any block of consecutive positions holding a set of values can be treated as a permutation of that set: moves inside the block are moves of the whole permutation.\n\n*Lemma 2.* By moves, the largest element of a permutation can be brought to the first or last position. By complementing, the smallest element can be brought there too.\n\n*Proof.* Let $N$ be the largest element, not at an end, with neighbours $k<l$. Then $l$ is the median of the three and sits at an end of the triple, so $l$ jumps over the pair $N,k$. Afterwards $N$ and $k$ are still adjacent, and $l$ has crossed from the far side of $N$ to $k$'s side. Consider the pair $(x,y)$, where $x$ is the smaller neighbour of $N$ and $y$ is the number of elements on the other side of $N$ from $x$. After the move, $x$ either decreases (a new smaller neighbour) or stays $k$ while $y$ drops by $1$. So $(x,y)$ decreases lexicographically and the process stops. It can only stop with $N$ at an end. $\\square$\n\n*Induction step* ($n\\ge3$). Let $\\sigma,\\pi$ have $1$ before $n$ and disorder $d$. By Lemma 2 move $n$ to an end; it cannot be the front, so it is the last position. Now the first $n-1$ entries are permutations $\\sigma',\\pi'$ of $\\{1,\\dots,m\\}$, $m=n-1$, both of disorder $d$, since $n$ at the end adds no inversions. If $1$ and $m$ are in the same order in $\\sigma'$ and $\\pi'$, the induction hypothesis finishes.\n\nOtherwise, say $1$ is before $m$ in $\\sigma'$ and after $m$ in $\\pi'$. By the bounds above (for $m$), $m-1\\le d\\le\\binom{m-1}2$, which forces $m\\ge4$. We build a bridge between the two subclasses.\n\n*A representative.* We want a permutation $\\rho$ of $\\{1,\\dots,m\\}$ ending in $x,1,m$ with $x\\ne m-1$ and disorder $d$. Its disorder is $(m-2)$ (all of $2,\\dots,m-1$ precede $1$) plus the disorder of its first $m-2$ entries. These form a permutation of the $k=m-2\\ge2$ values $2,\\dots,m-1$ ending in $x$. If $x$ is the $r$-th smallest of them, $r\\le k-1$, the possible disorders are $k-r+[0,\\binom{k-1}2]$ by Lemma 1. Over $r=1,\\dots,k-1$ these intervals cover $[1,\\binom k2]$. Since $d-(m-2)\\in[1,\\binom{m-1}2-(m-2)]=[1,\\binom{k}2]$, such a $\\rho$ exists. It has $1$ before $m$, so by induction $\\sigma'\\sim\\rho$, and the whole permutation is equivalent to $(\\dots,x,1,m,n)$.\n\n*The bridge.* Now\n$$(\\dots,x,1,m,n)\\to(\\dots,1,m,x,n)\\to(\\dots,1,x,n,m),$$\nfirst because $1<x<m$ (so $x$ jumps over $1,m$), then because $x<m<n$ (so $m$ jumps over $x,n$). The first $n-2$ entries form a permutation of $\\{1,\\dots,m-1\\}$ ending in $1,x$. Since $x\\ne m-1$, the element $m-1$ is before $1$ there, and this order is invariant. Bringing $1$ to an end of this block (Lemma 2) therefore puts it at the block's end, giving $(\\dots,1,n,m)$. Since $1<m<n$, $m$ jumps over $1,n$, giving $(\\dots,m,1,n)$. Its first $m$ entries have $1$ after $m$ and disorder $d$. By induction they can be turned into $\\pi'$, so $\\sigma\\sim\\pi$.\n\nSo the classes are exactly the $2\\binom{n-1}2+2=n^2-3n+4$ invariant classes. ∎"
+   }
+  ],
+  "topics": [
+   "counting",
+   "logic"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-g1",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Geometry",
+   "year": 2019,
+   "number": 1,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $ABC$ be an acute triangle with orthocenter $H$ and circumcircle $\\Gamma$. Let $BH$ intersect $AC$ at $E$, and let $CH$ intersect $AB$ at $F$. Let $AH$ intersect $\\Gamma$ again at $P\\ne A$. Let $PE$ intersect $\\Gamma$ again at $Q\\ne P$. Prove that $BQ$ bisects segment $\\overline{EF}$.",
+  "image": null,
+  "choices": null,
+  "answer": "With $X,Y$ the midpoints of $EF,AH$: triangles $BFE$ and $BHA$ are oppositely similar, so $BX,BY$ are isogonal in $\\angle B$. Also $YEPB$ is cyclic, so $\\angle ABQ=\\angle APQ=\\angle YBE$, which forces $Q\\in BX$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Isogonal medians",
+    "body": "All angles $\\measuredangle$ are directed, modulo $180^\\circ$. Let $D$ be the foot of the altitude from $A$, let $X$ be the midpoint of $EF$ and $Y$ the midpoint of $AH$. Since the triangle is acute, $H$ lies inside it and $E,F,D$ lie inside the sides.\n\n**Step 1: a reflection-similarity at $B$.** Since $\\angle AEH=\\angle AFH=90^\\circ$, the points $A,F,H,E$ lie on the circle with diameter $AH$. The power of $B$ gives $BF\\cdot BA=BH\\cdot BE$. Consider the map $\\Phi$: reflect in the bisector of angle $ABE$, then apply the homothety at $B$ with ratio $BH/BF$. The reflection swaps rays $BA$ and $BE$. So $\\Phi(F)$ is the point of ray $BE$ at distance $BH$, namely $H$. And $\\Phi(E)$ is the point of ray $BA$ at distance $BE\\cdot BH/BF=BA$, namely $A$. Hence $\\Phi$ maps segment $FE$ to segment $HA$ and its midpoint $X$ to $Y$. A reflection reverses directed angles, so\n$$\\measuredangle(BA,BX)=\\measuredangle(BF,BX)=-\\measuredangle(BH,BY)=\\measuredangle(BY,BH).$$\n\n**Step 2: $Y,E,P,B$ are concyclic.** It is well known that $P$ is the reflection of $H$ in $BC$. (Indeed $\\angle BPA=\\angle BCA$ and $\\angle BHD=90^\\circ-\\angle HBC=\\angle BCA$, so triangle $BHP$ is isosceles with altitude $BD$.) Hence $HP=2HD$, and with $HY=\\tfrac12HA$ we get $HY\\cdot HP=HA\\cdot HD$. The points $A,B,D,E$ lie on the circle with diameter $AB$, so $HA\\cdot HD=HB\\cdot HE$. Thus $HY\\cdot HP=HB\\cdot HE$. Here $H$ lies between $Y$ and $P$ and between $B$ and $E$, so by the converse of the power of a point $Y,E,P,B$ are concyclic.\n\n**Step 3: conclusion.** Since $A,Y,H,P$ lie on line $AD$ and $P,E,Q$ are collinear,\n$$\\measuredangle(BA,BQ)=\\measuredangle(PA,PQ)\\ (\\text{circle }\\Gamma)=\\measuredangle(PY,PE)=\\measuredangle(BY,BE)\\ (\\text{circle }YEPB)=\\measuredangle(BY,BH).$$\nComparing with Step 1, $\\measuredangle(BA,BQ)=\\measuredangle(BA,BX)$, so lines $BQ$ and $BX$ coincide. Hence $BQ$ passes through the midpoint $X$ of $EF$. ∎"
+   }
+  ],
+  "topics": [
+   "geometry"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-g2",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Geometry",
+   "year": 2019,
+   "number": 2,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Snorlax is given three pairwise non-parallel lines $\\ell_1$, $\\ell_2$, $\\ell_3$ and a circle $\\omega$ in the plane. In addition to a normal straightedge, Snorlax has a special straightedge which takes a line $\\ell$ and a point $P$ and constructs a new line $\\ell'$ passing through $P$ parallel to $\\ell$. Determine if it is always possible for Snorlax to construct a triangle $XYZ$ such that the sides of $\\triangle XYZ$ are parallel to $\\ell_1$, $\\ell_2$, $\\ell_3$ in some order, and $X$, $Y$, $Z$ each lie on $\\omega$.",
+  "image": null,
+  "choices": null,
+  "answer": "Yes.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [],
+  "topics": [
+   "geometry"
+  ],
+  "difficulty": 3,
+  "duplicateOf": "elmo-2019-04",
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-g3",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Geometry",
+   "year": 2019,
+   "number": 3,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $\\triangle ABC$ be an acute triangle with incenter $I$ and circumcenter $O$. The incircle touches sides $BC$, $CA$, and $AB$ at $D$, $E$, and $F$ respectively, and $A'$ is the reflection of $A$ over $O$. The circumcircles of $ABC$ and $A'EF$ meet at $G$, and the circumcircles of $AMG$ and $A'EF$ meet at a point $H\\ne G$, where $M$ is the midpoint of $EF$. Prove that if $GH$ and $EF$ meet at $T$, then $DT\\perp EF$.",
+  "image": null,
+  "choices": null,
+  "answer": "Let $T$ be the foot from $D$ to $EF$ and $T'$ the second point of $(AI)\\cap(ABC)$. Then $I,T,T'$ are collinear (inversion in the incircle), $X=AT'\\cap EF$ lies on $A'G$ and on $(AMG)$, and $(X,T;E,F)=-1$ gives $TM\\cdot TX=TE\\cdot TF$, so $T$ is on the radical axis $GH$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Inversion and a harmonic division",
+    "body": "**Setup.** If $AB=AC$, the circles $(ABC)$ and $(A'EF)$ are both symmetric about line $AO$ and meet at $A'$ on that line. Their second meeting point would have to be $A'$ or $A$ again. But $A$ is not on $(A'EF)$: the circle through $A,E,F$ has diameter $AI$, and $A'$ is not on it. So the circles are tangent and $G$ is not defined. Hence $AB\\ne AC$.\n\nLet $r$ be the inradius. Since $\\angle AEI=\\angle AFI=90^\\circ$, the points $A,E,I,F$ lie on the circle $(AI)$ with diameter $AI$. Also $AI\\perp EF$ at $M$, and $IM\\cdot IA=IE^2=r^2$. Let $T$ be the foot of the perpendicular from $D$ to $EF$. We prove that $T$ lies on line $GH$; then $GH\\cap EF=T$ and $DT\\perp EF$.\n\n**Step 1: the point $T'$.** The circles $(AI)$ and $(ABC)$ are tangent at $A$ only if the midpoint of $AI$ lies on $AO$, i.e. only if $AB=AC$. So they meet again at a point $T'\\ne A$. Invert in the incircle. $A\\mapsto M$, and similarly $B,C$ go to the midpoints of $FD$ and $DE$. So $(ABC)$ maps to the nine-point circle of $DEF$, which meets line $EF$ at $M$ and at $T$. The circle $(AI)$ passes through the centre $I$ and through the fixed points $E,F$, so it maps to line $EF$. Hence the image of $T'$ lies on $EF$ and on the nine-point circle, and it is not $M$ (the image of $A$). So it is $T$, and $I,T,T'$ are collinear. ($T\\ne M$, because $T=M$ would mean $DE=DF$, i.e. $2r\\cos\\frac C2=2r\\cos\\frac B2$, i.e. $B=C$.)\n\n**Step 2: a harmonic division.** On circle $(AI)$ we have $AE=AF$ and $IE=IF$, so $AEIF$ is a harmonic quadrilateral: $(A,I;E,F)=-1$. Project from $T'$ onto line $EF$: $A\\mapsto X:=T'A\\cap EF$, $I\\mapsto T$, $E\\mapsto E$, $F\\mapsto F$. Thus $(X,T;E,F)=-1$. Since $T\\ne M$, the point $X$ is not at infinity, and $X\\ne M$.\n\nTake coordinates on line $EF$ with $M=0$, $E=-1$, $F=1$. Then $(X,T;E,F)=-1$ means $X=x$ and $T=1/x$ for some $x$, and\n$$\\overline{TE}\\cdot\\overline{TF}=\\tfrac1{x^2}-1=\\overline{TM}\\cdot\\overline{TX}. \\tag{$*$}$$\n\n**Step 3: $X$ lies on $(AMG)$.** $X$ lies on $EF$ and on $AT'$, so its powers with respect to $(AI)$, $(A'EF)$ and $(ABC)$ are $XE\\cdot XF=XA\\cdot XT'$, i.e. all equal. Hence $X$ is on the radical axis of $(ABC)$ and $(A'EF)$, which is line $A'G$. Because $AA'$ is a diameter, $\\angle AGX=\\angle AGA'=90^\\circ$ (if $X\\ne G$). Also $\\angle AMX=90^\\circ$ since $AM\\perp EF$. So $M$ and $G$ lie on the circle with diameter $AX$. That circle is $(AMG)$, and $X\\in(AMG)$.\n\n**Step 4: conclusion.** Line $EF$ meets $(AMG)$ at $M$ and $X$, and meets $(A'EF)$ at $E$ and $F$. By $(*)$ the point $T$ has equal power with respect to these two circles. So $T$ lies on their radical axis, which is line $GH$. Hence $T=GH\\cap EF$ and $DT\\perp EF$. ∎"
+   }
+  ],
+  "topics": [
+   "geometry"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-g4",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Geometry",
+   "year": 2019,
+   "number": 4,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let triangle $ABC$ have altitudes $\\overline{BE}$ and $\\overline{CF}$ which meet at $H$. The reflection of $A$ over $BC$ is $A'$. The circumcircles of $\\triangle AA'E$ and $\\triangle AA'F$ meet the circumcircle of $\\triangle ABC$ at $P\\ne A$ and $Q\\ne A$ respectively. Lines $BC$ and $PQ$ meet at $R$. Prove that $\\overline{EF}\\parallel\\overline{HR}$.",
+  "image": null,
+  "choices": null,
+  "answer": "With $Y=(AH)\\cap(ABC)$ and $H'$ the second intersection of $AH$ with $(ABC)$: inverting at $A$ with power $AH\\cdot AD$ gives $(Y,H';Q,P)=-1$, and also $(Y,H';B,C)=-1$. So $R$ is where the tangents at $Y,H'$ meet, $RH$ is tangent to $(BHC)$, and an angle chase gives $HR\\parallel EF$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Inversion at $A$ and harmonic quadrilaterals",
+    "body": "We assume the configuration is non-degenerate: the triangle has no right angle (otherwise $E$ or $F$ is a vertex), and $AB\\ne AC$ (otherwise $PQ\\parallel BC$ and $R$ does not exist). All lengths along a line through $A$ are signed, and $\\measuredangle$ denotes directed angles modulo $180^\\circ$. Let $D$ be the foot of the altitude from $A$, $N$ the midpoint of $AH$, $\\Gamma=(ABC)$, $X=EF\\cap BC$, and let line $AD$ meet $\\Gamma$ again at $H'$. It is well known that $H'$ is the reflection of $H$ in $BC$.\n\n**Step 1: the point $Y$.** The circle $(AH)$ with diameter $AH$ passes through $E$ and $F$. It is tangent to $\\Gamma$ at $A$ only if its centre $N$ is on $AO$, i.e. only if $AB=AC$; so it meets $\\Gamma$ again at $Y\\ne A$. The radical axes of $\\Gamma$, $(AH)$ and the circle $(BCEF)$ are $AY$, $EF$, $BC$. The point $X$ lies on the last two, so it lies on $AY$: $A,X,Y$ are collinear.\n\n**Step 2: a harmonic division on $EF$.** In triangle $ABC$ with cevians $AD,BE,CF$ through $H$, the standard Ceva–Menelaus argument gives $(X,D;B,C)=-1$. Project line $BC$ onto line $EF$ from $N$, which lies on $AD$. This maps $X\\mapsto X$, $D\\mapsto Z:=AD\\cap EF$, $B\\mapsto Q':=NB\\cap EF$, $C\\mapsto P':=NC\\cap EF$. Hence $(X,Z;Q',P')=-1$.\n\n**Step 3: an inversion.** Let $k=AH\\cdot AD$. Since $B,D,H,F$ lie on the circle with diameter $BH$ and $C,D,H,E$ on the circle with diameter $CH$, we have $k=AF\\cdot AB=AE\\cdot AC$. Let $\\Psi$ be the inversion at $A$ with power $k$ (composed with the half-turn about $A$ if $k<0$). It swaps $B\\leftrightarrow F$, $C\\leftrightarrow E$, $H\\leftrightarrow D$. It also swaps $N\\leftrightarrow A'$, because $AN\\cdot AA'=\\tfrac12AH\\cdot2AD=k$. Therefore:\n- $\\Gamma$ maps to line $EF$;\n- circle $(AA'E)$ maps to line $NC$, so $P\\in(AA'E)\\cap\\Gamma$ maps to $NC\\cap EF=P'$; similarly $Q\\mapsto Q'$;\n- $X\\in EF$ maps to the point of $\\Gamma$ on line $AX$, which is $Y$ (Step 1), and $Z\\in EF\\cap AD$ maps to $H'$.\n\n$\\Psi$ preserves harmonic quadruples, so $(Y,H';Q,P)=-1$ on $\\Gamma$.\n\n**Step 4: the point $R$.** Projecting $\\Gamma$ from $A$ onto $BC$ sends $Y\\mapsto X$, $H'\\mapsto D$, $B\\mapsto B$, $C\\mapsto C$, so also $(Y,H';B,C)=-1$. In a harmonic quadrilateral $UVWZ$ (that is, $(U,V;W,Z)=-1$), the tangents at $U$ and $V$ meet on line $WZ$. Applying this twice, the tangents to $\\Gamma$ at $Y$ and $H'$ meet at a point lying on both $PQ$ and $BC$. (They are not parallel, since otherwise $PQ\\parallel BC$.) That point is $R$. In particular, $RH'$ is tangent to $\\Gamma$.\n\n**Step 5: conclusion.** Reflect in $BC$. This fixes $R$, $B$, $C$, sends $H'$ to $H$, and sends $\\Gamma$ to the circle $(BHC)$. So $RH$ is tangent to $(BHC)$ at $H$, and by the tangent–chord angle\n$$\\measuredangle(HR,HB)=\\measuredangle(CH,CB).$$\nSince $CH\\perp AB$ and $CB\\perp AD$, we have $\\measuredangle(CH,CB)=\\measuredangle(AB,AD)=\\measuredangle(AF,AH)$. As $A,F,H,E$ are concyclic, this equals $\\measuredangle(EF,EH)=\\measuredangle(EF,HB)$. Hence $\\measuredangle(HR,HB)=\\measuredangle(EF,HB)$, i.e. $EF\\parallel HR$. ∎"
+   }
+  ],
+  "topics": [
+   "geometry"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-n1",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Number Theory",
+   "year": 2019,
+   "number": 1,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $P$ be a polynomial with integer coefficients so that $P(0)=1$. Let $x_0=0$, and let $x_{i+1}=P(x_i)$ for all $i\\ge0$. Show that there are infinitely many positive integers $n$ so that $\\gcd(x_n,n+2019)=1$.",
+  "image": null,
+  "choices": null,
+  "answer": "Every prime $n=p>2019$ works: if $q\\mid p+2019$ and $q\\mid x_p$, the sequence $x_i \\bmod q$ would be periodic with period dividing $p$, which is impossible since its period is greater than $1$ and less than $p$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [],
+  "topics": [
+   "number-theory",
+   "polynomials"
+  ],
+  "difficulty": 2,
+  "duplicateOf": "elmo-2019-01",
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-n2",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Number Theory",
+   "year": 2019,
+   "number": 2,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $f\\colon\\mathbb Z_{>0}\\to\\mathbb Z_{>0}$ be a function. Prove that the following two conditions are equivalent:\n\n(i) $f(m)+n$ divides $f(n)+m$ for all positive integers $m\\le n$;\n\n(ii) $f(m)+n$ divides $f(n)+m$ for all positive integers $m\\ge n$.",
+  "image": null,
+  "choices": null,
+  "answer": "Each condition is equivalent to $f(x)=x+c$ for a constant integer $c\\ge0$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Both conditions force $f(x)=x+c$",
+    "body": "We show that each of (i) and (ii) is equivalent to: $f(x)=x+c$ for all $x$, for some integer $c\\ge0$. Such $f$ satisfy both conditions, since then $f(m)+n=f(n)+m=m+n+c$.\n\n**(i) implies $f(x)=x+c$.** Let $g(x)=f(x)-x$. For $m\\le n$ the positive number $f(m)+n$ divides the positive number $f(n)+m$, so $f(m)+n\\le f(n)+m$, i.e. $g(m)\\le g(n)$. So $g$ is nondecreasing. Since $f(m)+n=g(m)+m+n$ and $f(n)+m=g(n)+m+n$, the condition says\n$$g(m)+m+n\\ \\mid\\ g(n)-g(m)\\qquad(m\\le n).$$\nFix $m$ and let $d=g(m+1)-g(m)+1\\ge1$. Note $(g(m+1)+m+1+n)-(g(m)+m+n)=d$. Choose $n\\ge m+1$ with $d\\mid g(m)+m+n$; then $d$ also divides $g(m+1)+m+1+n$. Applying the condition to the pairs $(m,n)$ and $(m+1,n)$ gives $d\\mid g(n)-g(m)$ and $d\\mid g(n)-g(m+1)$. Hence $d\\mid g(m+1)-g(m)=d-1$, so $d=1$ and $g(m+1)=g(m)$. Thus $g$ is constant, $f(x)=x+c$ with $c=g(1)=f(1)-1\\ge0$.\n\n**(ii) implies $f(x)=x+c$.** Put $n=1$: $f(m)+1\\mid f(1)+m$ for all $m\\ge1$. For a prime $p>f(1)$ let $m=p-f(1)\\ge1$. Then $f(m)+1\\ge2$ divides $p$, so $f(m)+1=p$, i.e. $f(m)=m+c$ with $c=f(1)-1\\ge0$. So $f(X)=X+c$ for infinitely many $X$.\n\nNow fix any $m$ and take such an $X\\ge m$. Condition (ii) for the pair $(X,m)$ gives\n$$f(X)+m=X+c+m\\ \\mid\\ f(m)+X,\\quad\\text{hence}\\quad X+c+m\\ \\mid\\ f(m)-m-c .$$\nThe right side does not depend on $X$, while $X$ can be arbitrarily large. So $f(m)=m+c$.\n\nBoth conditions are therefore equivalent to $f(x)=x+c$ with $c\\ge0$, hence to each other. ∎"
+   }
+  ],
+  "topics": [
+   "number-theory",
+   "functional-equations"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-n3",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Number Theory",
+   "year": 2019,
+   "number": 3,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $S$ be a nonempty set of integers so that, for any (not necessarily distinct) integers $a$ and $b$ in $S$, $ab+1$ is also in $S$. Show that there are finitely many (possibly zero) primes which do not divide any element of $S$.",
+  "image": null,
+  "choices": null,
+  "answer": "Modulo a prime $p$, a nonempty set of residues closed under $(a,b)\\mapsto ab+1$ is either a single residue or all of $\\mathbb F_p$; it is a single residue $s$ only if $p\\mid s^2-s+1$, which happens for finitely many $p$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [],
+  "topics": [
+   "number-theory"
+  ],
+  "difficulty": 3,
+  "duplicateOf": "elmo-2019-05",
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-n4",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Number Theory",
+   "year": 2019,
+   "number": 4,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "A positive integer $b\\ge2$ and a sequence $a_0,a_1,a_2,\\dots$ of base-$b$ digits $0\\le a_i<b$ is given. It is known that $a_0\\ne0$ and the sequence $\\{a_i\\}$ is eventually periodic but has infinitely many nonzero terms. Let $S$ be the set of positive integers $n$ so that the base-$b$ number $(a_0a_1\\dots a_n)_b$ is divisible by $n$. Given that $S$ is infinite, show that there are infinitely many primes dividing at least one element of $S$.",
+  "image": null,
+  "choices": null,
+  "answer": "Writing $\\sum a_ib^{-i}=x/y$, every $n\\in S$ satisfies $xb^n\\equiv t\\pmod{yn}$ with $1\\le t\\le y<x$. For a fixed $t$ occurring infinitely often, each $v_p(n)$ is bounded ($p^k\\mid t$ if $p\\mid b$, and $p^k\\mid x^{p-1}-t^{p-1}$ otherwise), so finitely many primes would allow only finitely many $n$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Rational value of the digit sequence",
+    "body": "**Setup.** Let $\\alpha=\\sum_{i\\ge0}a_ib^{-i}$. The digits are eventually periodic, so $\\alpha=x/y$ is rational with $\\gcd(x,y)=1$. Since $a_0\\ge1$ and infinitely many later digits are nonzero, $\\alpha>1$, so $x>y$.\n\nLet $N_n=(a_0a_1\\dots a_n)_b=\\sum_{i=0}^n a_ib^{n-i}$ and $\\rho_n=\\sum_{i>n}a_ib^{n-i}$. Then\n$$\\frac{x}{y}b^n=N_n+\\rho_n,\\qquad 0<\\rho_n\\le\\sum_{j\\ge1}(b-1)b^{-j}=1 .$$\nHere $\\rho_n>0$ because some later digit is nonzero. So $t_n:=y\\rho_n=xb^n-yN_n$ is an integer with $1\\le t_n\\le y<x$.\n\nIf $n\\in S$ then $n\\mid N_n$, so $yn\\mid yN_n=xb^n-t_n$, i.e.\n$$xb^n\\equiv t_n\\pmod{yn}.$$\nSince $S$ is infinite and $t_n$ takes finitely many values, there is a fixed $t\\in\\{1,\\dots,y\\}$ such that $S'=\\{n\\in S: t_n=t\\}$ is infinite. For $n\\in S'$ we have $xb^n\\equiv t\\pmod n$.\n\n**Claim: for each prime $p$, the exponents $v_p(n)$, $n\\in S'$, are bounded.** Let $n\\in S'$ and $p^k\\mid n$ with $k\\ge1$. Then $xb^n\\equiv t\\pmod{p^k}$.\n- If $p\\mid b$: since $n\\ge p^k>k$, we have $p^k\\mid b^n$, hence $p^k\\mid t$. As $1\\le t\\le y$, this gives $p^k\\le y$.\n- If $p\\nmid b$: raise the congruence to the power $p-1$: $x^{p-1}b^{n(p-1)}\\equiv t^{p-1}\\pmod{p^k}$. Now $\\varphi(p^k)=p^{k-1}(p-1)$ divides $n(p-1)$, so $b^{n(p-1)}\\equiv1\\pmod{p^k}$ by Euler's theorem. Hence $p^k\\mid x^{p-1}-t^{p-1}$, which is a positive integer because $x>t\\ge1$. So $p^k\\le x^{p-1}-t^{p-1}$.\n\nIn both cases $k$ is bounded in terms of $p$ only.\n\n**Conclusion.** Suppose only finitely many primes $p_1,\\dots,p_r$ divide elements of $S$. Every $n\\in S'$ is a product $p_1^{k_1}\\cdots p_r^{k_r}$ with each $k_i$ bounded by the claim. So $S'$ is finite, a contradiction. Hence infinitely many primes divide elements of $S$. ∎"
+   }
+  ],
+  "topics": [
+   "number-theory"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "elmo-sl-2019-n5",
+  "bank": "elmo",
+  "source": {
+   "contest": "ELMO Shortlist",
+   "paper": "Shortlist 2019 Number Theory",
+   "year": 2019,
+   "number": 5,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $m$ be a fixed even positive integer. Find all positive integers $n$ for which there exists a bijection $f$ from $\\{1,\\dots,n\\}$ to itself such that for all $x,y\\in\\{1,\\dots,n\\}$ with $mx-y$ divisible by $n$, we also have $$(n+1)\\mid f(x)^m-f(y).$$",
+  "image": null,
+  "choices": null,
+  "answer": "Exactly the $n$ with $n+1$ prime (take $f(x)\\equiv g^x$ for a primitive root $g$).",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Compare $x\\mapsto mx$ with $u\\mapsto u^m$",
+    "body": "**Answer: exactly the $n$ for which $n+1$ is prime.**\n\n**Reformulation.** Work with residues: $\\{1,\\dots,n\\}$ is a set of representatives of $\\mathbb Z/n\\mathbb Z$, and also of $U=(\\mathbb Z/(n+1)\\mathbb Z)\\setminus\\{0\\}$. For each $x$ there is exactly one $y\\in\\{1,\\dots,n\\}$ with $y\\equiv mx\\pmod n$. So the condition says that the bijection $f\\colon\\mathbb Z/n\\to U$ satisfies\n$$f(mx)=f(x)^m\\quad\\text{in }\\mathbb Z/(n+1)\\qquad\\text{for all }x\\in\\mathbb Z/n .$$\nThus $f$ conjugates $\\mu\\colon x\\mapsto mx$ on $\\mathbb Z/n$ to $\\pi\\colon u\\mapsto u^m$, and $\\pi$ must map $U$ into $U$. In particular, every element of the image of $\\pi$ has the same number of $\\pi$-preimages as the corresponding element for $\\mu$. For $\\mu$, every element of the image has exactly $\\gcd(m,n)$ preimages.\n\n**Sufficiency.** If $n+1=p$ is prime, let $g$ be a primitive root mod $p$ and let $f(x)$ be the residue of $g^x$ in $\\{1,\\dots,n\\}$. This is a bijection because $g^1,\\dots,g^{p-1}$ are the nonzero residues. If $n\\mid mx-y$ then, since $g^n\\equiv1$, we get $f(x)^m\\equiv g^{mx}\\equiv g^y\\equiv f(y)\\pmod{n+1}$.\n\n**Necessity.** Let $n+1$ be composite. Note that $m\\ge2$.\n\n*$n+1$ is squarefree.* If $n+1=p^ar$ with $a\\ge2$ and $p\\nmid r$, then $u=p^{a-1}r\\in U$, and $u^m$ is divisible by $p^{m(a-1)}r^m$ with $m(a-1)\\ge a$. So $u^m\\equiv0$, contradicting $\\pi(U)\\subseteq U$.\n\nSo $n+1=p_1\\cdots p_k$ with distinct primes and $k\\ge2$. By CRT, $u\\equiv(u_1,\\dots,u_k)$ with $u_i\\in\\mathbb Z/p_i$. A target $v$ has, in coordinate $i$, exactly one $m$-th root if $v_i=0$, and exactly $g_i=\\gcd(m,p_i-1)$ roots if $v_i=1$ (the multiplicative group mod $p_i$ is cyclic). Since $m$ is even, $g_i\\ge2$ for every odd $p_i$, and $g_i=1$ if $p_i=2$.\n\n*Two odd primes.* Say $p_1,p_2$ are odd. Let $v$ be $1$ in coordinates $1,2$ and $0$ elsewhere, and $w$ be $1$ in coordinate $1$ and $0$ elsewhere. Both are nonzero $m$-th powers (of themselves), so both lie in the image of $\\pi$ on $U$. But they have $g_1g_2$ and $g_1$ preimages respectively, and $g_1g_2\\ne g_1$. Every $m$-th root of a nonzero residue is nonzero, so all these preimages lie in $U$. This contradicts the equal preimage counts.\n\n*Remaining case $n+1=2p$, $p$ an odd prime.* The element $p$ ($\\equiv1\\bmod2$, $\\equiv0\\bmod p$) has exactly one preimage. The element $p+1$ ($\\equiv0\\bmod 2$, $\\equiv1\\bmod p$) has $\\gcd(m,p-1)\\ge2$ preimages. Contradiction again.\n\nHence a suitable bijection exists if and only if $n+1$ is prime. ∎"
+   }
+  ],
+  "topics": [
+   "number-theory",
+   "abstract-algebra"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ }
+]

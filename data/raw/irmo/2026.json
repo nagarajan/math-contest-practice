@@ -1,0 +1,337 @@
+[
+ {
+  "id": "irmo-2026-01",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 1 (24 January 2026)",
+   "year": 2026,
+   "number": 1,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "The points $A, B, C, D$ are on four different sides of a square of side $r$, and $a = |AB|$, $b = |BC|$, $c = |CD|$, $d = |DA|$. Prove that\n$$\\operatorname{area}(ABCD) \\ge r^2 - \\frac{1}{4}\\left(a^2 + b^2 + c^2 + d^2\\right)$$\nand that $ABCD$ is a rectangle in case of equality.",
+  "image": null,
+  "choices": null,
+  "answer": "$ABCD$ is the square minus four right triangles with hypotenuses $a,b,c,d$; a right triangle with legs $u,v$ has area $\\frac{uv}2\\le\\frac{u^2+v^2}{4}$, with equality iff $u=v$, which makes every angle of $ABCD$ equal to $90^\\circ$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Cut off the corner triangles",
+    "body": "Take the square with vertices $(0,0),(r,0),(r,r),(0,r)$ and, going round the square, $A=(p,0)$, $B=(r,q)$, $C=(s,r)$, $D=(0,t)$ with $p,q,s,t\\in[0,r]$.\n\nThe square is the union of $ABCD$ and four right triangles at its corners: at $(r,0)$ with legs $r-p,\\ q$ and hypotenuse $a$; at $(r,r)$ with legs $r-q,\\ r-s$ and hypotenuse $b$; at $(0,r)$ with legs $s,\\ r-t$ and hypotenuse $c$; at $(0,0)$ with legs $t,\\ p$ and hypotenuse $d$.\n\n**Each corner triangle.** If a right triangle has legs $u,v$ and hypotenuse $h$, then\n$$\\text{area}=\\frac{uv}{2}\\le\\frac{u^2+v^2}{4}=\\frac{h^2}{4},$$\nsince $u^2+v^2-2uv=(u-v)^2\\ge0$, with equality iff $u=v$.\n\n**The inequality.** Adding over the four corners,\n$$r^2-\\operatorname{area}(ABCD)=\\sum\\text{(corner areas)}\\le\\frac{a^2+b^2+c^2+d^2}{4},$$\nwhich is the claim.\n\n**Equality.** Equality forces $u=v$ in every corner triangle. The legs cannot both be $0$ (two of the points would coincide at a corner of the square), so each corner triangle is an isosceles right triangle with acute angles $45^\\circ$. At $B$, the angles of the two corner triangles adjacent to $B$ are $45^\\circ$ and $45^\\circ$, so\n$$\\angle ABC=180^\\circ-45^\\circ-45^\\circ=90^\\circ,$$\nand likewise at $A$, $C$ and $D$. A quadrilateral with four right angles is a rectangle. ∎"
+   }
+  ],
+  "topics": [
+   "geometry",
+   "inequalities"
+  ],
+  "difficulty": 1,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "irmo-2026-02",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 1 (24 January 2026)",
+   "year": 2026,
+   "number": 2,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Find (with proof) all positive integer solutions to the equation\n$$2^a + 2^b + 2^c + 2^d = 60 \\cdot \\min\\{a, b, c, d\\}$$\nwhere $\\min\\{a, b, c, d\\}$ is the minimum of the numbers $a, b, c, d$.",
+  "image": null,
+  "choices": null,
+  "answer": "Exactly the $24$ orderings of $(4,5,6,7)$, i.e. $\\{a,b,c,d\\}=\\{4,5,6,7\\}$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Bound the minimum",
+    "body": "By symmetry assume $a\\le b\\le c\\le d$, so the minimum is $a$.\n\n**Bounding $a$.** $4\\cdot2^a\\le 2^a+2^b+2^c+2^d=60a$, so $2^a\\le15a$, which fails for $a\\ge7$ ($2^7=128>105$, and $2^a$ grows faster than $15a$). So $a\\le6$.\n\n**Divisibility.** Dividing by $2^a$,\n$$1+2^{b-a}+2^{c-a}+2^{d-a}=\\frac{60a}{2^a}.$$\nThe left side is an integer, so $2^a\\mid60a$. This rules out $a=3$ ($180/8$), $a=5$ ($300/32$) and $a=6$ ($360/64$). We use the fact that a sum of $k$ powers of $2$ has at most $k$ ones in binary (adding two binary numbers never increases the total number of ones).\n\n- $a=1$: $2^{x}+2^{y}+2^{z}=29$ with $0\\le x\\le y\\le z$. The sum is odd, so $x=0$ and $2^y+2^z=28=11100_2$, which has three ones: impossible.\n- $a=2$: $2^x+2^y+2^z=59$, so $x=0$ and $2^y+2^z=58=111010_2$: impossible.\n- $a=4$: $2^x+2^y+2^z=14=1110_2$. If $x=0$, then $2^y+2^z=13$ is odd, so $y=0$ and $2^z=12$, impossible. So $x\\ge1$, and as $14$ has three ones in binary, the three powers are $2,4,8$: $(x,y,z)=(1,2,3)$, i.e. $(b,c,d)=(5,6,7)$.\n\nCheck: $2^4+2^5+2^6+2^7=16+32+64+128=240=60\\cdot4$.\n\n**Answer:** the solutions are $(a,b,c,d)$ with $\\{a,b,c,d\\}=\\{4,5,6,7\\}$ (all $24$ orderings of $4,5,6,7$). ∎"
+   }
+  ],
+  "topics": [
+   "number-theory"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": "No official answer or solution in the source; the answer was derived independently and checked."
+ },
+ {
+  "id": "irmo-2026-03",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 1 (24 January 2026)",
+   "year": 2026,
+   "number": 3,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Triangle $ABC$ is such that $|AB| > |AC|$ and $\\angle BAC = 60^\\circ$. The circumcentre of triangle $ABC$ is $O$. The angle bisector of $\\angle BAC$ meets $BC$ at $D$.\n\nProve that $\\angle ADO = 2\\angle DAO$.",
+  "image": null,
+  "choices": null,
+  "answer": "Let $N$ be the midpoint of arc $BC$; since $\\angle A=60^\\circ$, $BC$ is the perpendicular bisector of $ON$, so $DO=DN$, and with $OA=ON$ the base angles at $N$ give $\\angle ADO=2\\angle OAN$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Use the arc midpoint",
+    "body": "Let $\\Gamma$ be the circumcircle, $R$ its radius, $M$ the midpoint of $BC$, and $N$ the midpoint of the arc $BC$ not containing $A$. The bisector of $\\angle BAC$ passes through $N$, so $A,D,N$ are collinear with $D$ between $A$ and $N$ (as $A$ and $N$ are on opposite sides of $BC$). Let $\\theta=\\angle DAO=\\angle NAO$; since $|AB|\\neq|AC|$, $O$ is not on the bisector and $\\theta>0$.\n\n**$BC$ is the perpendicular bisector of $ON$.** The central angle is $\\angle BOC=2\\angle BAC=120^\\circ$, so in the isosceles triangle $BOC$ we get $\\angle OBC=30^\\circ$ and $|OM|=R\\sin30^\\circ=\\frac R2$. Since $\\angle A$ is acute, $O$ is on the same side of $BC$ as $A$, and $N$ lies on line $OM$ on the other side with $|ON|=R$. Hence $|MN|=R-\\frac R2=\\frac R2=|OM|$, and $BC\\perp ON$ at its midpoint $M$.\n\n**Angle chase.** As $D\\in BC$, $|DO|=|DN|$. Also $|OA|=|ON|=R$. So\n$$\\angle DNO=\\angle ANO=\\angle NAO=\\theta\\quad\\text{and}\\quad\\angle DON=\\angle DNO=\\theta .$$\nIn triangle $DON$, $\\angle ODN=180^\\circ-2\\theta$. Since $A,D,N$ are collinear with $D$ between $A$ and $N$,\n$$\\angle ADO=180^\\circ-\\angle ODN=2\\theta=2\\angle DAO. \\ \\text{∎}$$"
+   }
+  ],
+  "topics": [
+   "geometry"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "irmo-2026-04",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 1 (24 January 2026)",
+   "year": 2026,
+   "number": 4,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Starting from a positive integer $n$, we perform any sequence of operations from the following list:\n\n$A$: If the number is even, we can divide it by 2.\n\n$B$: We can place the digit 0 at the end of the number.\n\n$C$: We can place the digit 8 at the end of the number.\n\nFor example, starting with $n = 8$, we can obtain the number 90 by performing the sequence of operations $AAACAB$, as follows: $8 \\xrightarrow{A} 4 \\xrightarrow{A} 2 \\xrightarrow{A} 1 \\xrightarrow{C} 18 \\xrightarrow{A} 9 \\xrightarrow{B} 90$.\n\n(a) Prove that the number 2026 can be obtained starting from 8.\n\n(b) Can any positive integer $n$ be obtained starting from 8?",
+  "image": null,
+  "choices": null,
+  "answer": "(a) $8\\to4\\to48\\to24\\to12\\to128\\to64\\to648\\to324\\to162\\to1620\\to16208\\to8104\\to4052\\to2026$. (b) Yes: by strong induction, every $n$ has a reverse chain (double, then strip a final $0$ or $8$) reaching a smaller number.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Explicit chain and strong induction",
+    "body": "**(a)** Using $ACAACACAABCAAA$:\n$$8\\xrightarrow{A}4\\xrightarrow{C}48\\xrightarrow{A}24\\xrightarrow{A}12\\xrightarrow{C}128\\xrightarrow{A}64\\xrightarrow{C}648\\xrightarrow{A}324\\xrightarrow{A}162\\xrightarrow{B}1620\\xrightarrow{C}16208\\xrightarrow{A}8104\\xrightarrow{A}4052\\xrightarrow{A}2026 .$$\n\n**(b) Yes, every positive integer can be obtained.**\n\n**Predecessors.** Say $w$ is a *predecessor* of $z$ if $z$ can be obtained from $w$. If $2^kz=10w$ or $2^kz=10w+8$ for some $k\\ge0$ and $w\\ge1$, then $w$ is a predecessor of $z$: apply $B$ or $C$ to $w$ to get $2^kz$, then $A$ $k$ times. According to the last digit $e$ of $z$, take the smallest suitable $k$:\n\n| $e$ | $k$ | predecessor $w$ |\n|---|---|---|\n| 0 | 0 | $z/10$ |\n| 8 | 0 | $(z-8)/10$ |\n| 5 | 1 | $z/5$ |\n| 4, 9 | 1 | $(z-4)/5$ |\n| 2, 7 | 2 | $(2z-4)/5$ |\n| 1, 6 | 3 | $(4z-4)/5$ |\n| 3 | 4 | $(8z-4)/5$ |\n\n(For example, if $e\\in\\{1,6\\}$ then $8z$ ends in $8$ and $w=(8z-8)/10$.) In every case except $e=3$ we have $w<0.8z$; for even $z$ not ending in $6$ we even have $w<0.4z$; and if $z$ ends in $6$, say $z=10s+6$, then $w=(40s+20)/5=8s+4$ is again even.\n\n**Small numbers.** $1,2,4,8$ are obtained by $8\\to4\\to2\\to1$; $3$ and $6$ by $8\\to4\\to48\\to24\\to12\\to6\\to3$; $5$ by $1\\to10\\to5$; $7$ by $2\\to28\\to14\\to7$.\n\n**Induction.** Let $n\\ge9$ and assume all smaller positive integers can be obtained. It suffices to find a chain $n=z_0,z_1,\\dots,z_r$, each term a predecessor of the previous one, ending with some positive $z_r<n$.\n\n- If $n$ does not end in $3$: its predecessor from the table is positive (the formulas give $0$ only for $z\\in\\{1,2,4,8\\}$) and less than $0.8n$.\n- If $n$ ends in $3$: its predecessor $z_1=(8n-4)/5<1.6n$ is even (if $n=10s+3$, $z_1=16s+4$). Keep taking predecessors from the table. While the current term $z_i$ ends in $6$, the next one is even and less than $0.8z_i$; as soon as some $z_i$ (with $i\\ge1$) does not end in $6$, the next term is less than $0.4z_i$. Since $z_1<1.6n$, either some $z_i$ with $i\\le3$ does not end in $6$, and then $z_{i+1}<0.4\\cdot1.6n<n$; or $z_1,z_2,z_3$ all end in $6$, and then $z_4<0.8^3\\cdot1.6n<0.82n$. In both cases we reach a positive number less than $n$. (Positivity: a term $0$ could only come from a term in $\\{1,2,4,8\\}$, which is already less than $n$.)\n\nBy the induction hypothesis $z_r$ can be obtained from $8$, hence so can $z_{r-1},\\dots,z_0=n$. So every positive integer can be obtained from $8$. ∎"
+   }
+  ],
+  "topics": [
+   "number-theory",
+   "logic"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": "No official answer or solution in the source; the answer was derived independently and checked."
+ },
+ {
+  "id": "irmo-2026-05",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 1 (24 January 2026)",
+   "year": 2026,
+   "number": 5,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "For each positive integer $n$, consider $3n$ distinct points on a circle, labelled in clockwise order $1, 2, \\ldots, 3n$. An *$n$-triangle configuration* is a way to split these $3n$ points into $n$ sets of 3 points each, and connect the 3 points in each set to form a triangle, such that no two of the $n$ triangles intersect.\n\nLet $S(n)$ be the number of all possible $n$-triangle configurations. For example, $S(1) = 1$ because there are only three points, and $S(2) = 3$ corresponding to the three configurations $\\{123, 456\\}$, $\\{234, 561\\}$ and $\\{345, 612\\}$.\n\nFind all positive integers $n$ for which $S(n)$ is not a multiple of 3.",
+  "image": null,
+  "choices": null,
+  "answer": "Exactly $n=\\frac{3^k-1}{2}$ ($k\\ge1$): $1,4,13,40,\\dots$ The generating function satisfies $F=1+xF^3\\equiv1+xF(x^3)\\pmod 3$, so $S(3m+1)\\equiv S(m)$ and $S(n)\\equiv0$ for $n\\not\\equiv1\\pmod 3$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Generating function modulo 3",
+    "body": "Set $S(0)=1$ (the empty configuration).\n\n**Recurrence.** Two triangles with vertices on the circle intersect exactly when their vertices interleave, so a configuration is a non-crossing split into triples. In a configuration on $3n$ points, let the triangle containing point $1$ be $\\{1,j,k\\}$ with $1<j<k$. Every other triangle must lie entirely within one of the three arcs $\\{2,\\dots,j-1\\}$, $\\{j+1,\\dots,k-1\\}$, $\\{k+1,\\dots,3n\\}$, so each arc contains a multiple of $3$ points, say $3a,3b,3c$ with $a+b+c=n-1$, and the arcs are filled independently ($S(a)S(b)S(c)$ ways). Conversely every such choice gives a configuration. Hence\n$$S(n)=\\sum_{a+b+c=n-1}S(a)S(b)S(c)\\qquad(n\\ge1).$$\nIn terms of the power series $F(x)=\\sum_{n\\ge0}S(n)x^n$ this says $F=1+xF^3$.\n\n**Reduction mod 3.** For power series with integer coefficients, $(P+Q)^3\\equiv P^3+Q^3\\pmod 3$ coefficientwise, and $s^3\\equiv s\\pmod3$ for integers $s$. Hence\n$$F(x)^3\\equiv\\sum_n S(n)^3x^{3n}\\equiv\\sum_n S(n)x^{3n}=F(x^3)\\pmod 3,$$\nand so $F(x)\\equiv1+xF(x^3)\\pmod 3$. Comparing coefficients, for $n\\ge1$:\n$$S(n)\\equiv\\begin{cases}S\\!\\left(\\frac{n-1}{3}\\right)&\\text{if } n\\equiv1\\pmod3,\\\\ 0&\\text{otherwise.}\\end{cases}$$\n\n**Solving.** Let $T=\\{n\\ge0: 3\\nmid S(n)\\}$. Then $0\\in T$, and for $n\\ge1$, $n\\in T$ iff $n\\equiv1\\pmod 3$ and $\\frac{n-1}3\\in T$. By induction on $n$, $T=\\{t_0,t_1,t_2,\\dots\\}$ with $t_0=0$ and $t_{k+1}=3t_k+1$, i.e. $t_k=\\frac{3^k-1}{2}$. (Moreover $S(t_k)\\equiv1\\pmod 3$.)\n\nFor example $S(1)=1$, $S(2)=3$, $S(3)=12$, $S(4)=55$.\n\n**Answer:** $S(n)$ is not a multiple of $3$ exactly when $n=\\frac{3^k-1}{2}$ for some $k\\ge1$, i.e. $n=1,4,13,40,121,\\dots$ ∎"
+   }
+  ],
+  "topics": [
+   "counting",
+   "number-theory"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": "No official answer or solution in the source; the answer was derived independently and checked."
+ },
+ {
+  "id": "irmo-2026-06",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 2 (24 January 2026)",
+   "year": 2026,
+   "number": 6,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Aisling and Brendan play the following game with 2026 stones.\n\n- Aisling divides the 2026 stones into three non-empty piles.\n- Brendan removes one stone from each of two piles, adds one of those stones to the third pile and discards the remaining stone.\n- Aisling and Brendan then continue in turns, starting with Aisling, selecting two piles from which one stone is removed, adding one of those stones to the third pile and discarding the last stone.\n- A pile can reduce to zero stones, and stones can be added back to a zero pile, but no pile can become negative.\n- The first player unable to move loses the game.\n\nDetermine a strategy for Aisling which ensures that she will win the game.",
+  "image": null,
+  "choices": null,
+  "answer": "Split into three even piles (e.g. $2,2,2022$). Every move flips the parity of all three piles, so Brendan always faces three even piles and Aisling three odd (hence non-empty) piles, where she can always move; the game is finite, so Brendan eventually cannot move.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Parity strategy",
+    "body": "**Strategy.** Aisling divides the stones into three even piles, for example $2$, $2$ and $2022$. After that she makes any legal move whenever it is her turn.\n\n**Why it works.** A move changes each pile by exactly $\\pm1$ (two piles lose a stone, the third gains one), so it changes the parity of all three piles.\n\n- At the start, Brendan faces three even piles.\n- After any move by Brendan, all three piles are odd, hence each has at least one stone, so Aisling can always move (for instance, take from any two piles).\n- After her move, all three piles are even again, and it is Brendan's turn.\n\nSo Aisling is never unable to move, and Brendan always faces three even piles. Each move reduces the total number of stones by $1$, so the game ends after finitely many moves. The player who cannot move is therefore Brendan, and Aisling wins. ∎"
+   }
+  ],
+  "topics": [
+   "games"
+  ],
+  "difficulty": 1,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "irmo-2026-07",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 2 (24 January 2026)",
+   "year": 2026,
+   "number": 7,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Prove that if $ABCD$ and $DCBA$ are four-digit numbers, both divisible by 121, then $A + C = B + D$.",
+  "image": null,
+  "choices": null,
+  "answer": "Mod 11 gives $A-B+C-D=11t$ with $t\\in\\{-1,0,1\\}$; writing each number as $11(\\dots)\\mp11t$ and using $121\\mid$, the two resulting congruences mod 11 subtract to $9t\\equiv0$, so $t=0$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Work modulo 11 twice",
+    "body": "Let $s=A-B+C-D$. Since $1000=1001-1$, $100=99+1$, $10=11-1$ and $1001=11\\cdot91$, $99=11\\cdot9$,\n$$\\overline{ABCD}=1001A+99B+11C-s=11(91A+9B+C)-s,$$\n$$\\overline{DCBA}=1001D+99C+11B+s=11(91D+9C+B)+s .$$\n\n**Step 1.** Both numbers are divisible by $11$, so $11\\mid s$. Since $A,B,C,D$ are digits, $-18\\le s\\le 18$, hence $s=11t$ with $t\\in\\{-1,0,1\\}$.\n\n**Step 2.** Now $\\overline{ABCD}=11(91A+9B+C-t)$ and $\\overline{DCBA}=11(91D+9C+B+t)$. Divisibility by $121$ gives\n$$91A+9B+C-t\\equiv0,\\qquad 91D+9C+B+t\\equiv0\\pmod{11}.$$\nAs $91\\equiv3$ and $9\\equiv-2\\pmod{11}$:\n$$3A-2B+C-t\\equiv0,\\qquad 3D-2C+B+t\\equiv0\\pmod{11}.$$\nSubtracting,\n$$3A-3B+3C-3D-2t=3s-2t=33t-2t=31t\\equiv0\\pmod{11},$$\ni.e. $9t\\equiv0$, so $11\\mid t$ and $t=0$.\n\nTherefore $s=0$, i.e. $A+C=B+D$. ∎"
+   }
+  ],
+  "topics": [
+   "number-theory"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "irmo-2026-08",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 2 (24 January 2026)",
+   "year": 2026,
+   "number": 8,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Show that, for every positive integer $n$, it is impossible to partition the set\n$$\\mathcal{S} = \\{1, 3, 5, 7, \\ldots, 2n+1\\}$$\ninto disjoint subsets such that within each subset, one element is equal to the sum of all of the other elements.",
+  "image": null,
+  "choices": null,
+  "answer": "Each part has at least 4 elements and sums to twice its largest element; so $(n+1)^2=2\\sum\\max\\le2m(2n+2-m)$ with $m\\le\\frac{n+1}4$ parts, which is less than $(n+1)^2$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Count parts and compare sums",
+    "body": "Suppose such a partition exists, with $m$ parts. Let $N=n+1$, the number of elements of $\\mathcal S$; their sum is $1+3+\\dots+(2N-1)=N^2$.\n\n**Each part has at least 4 elements.** In a part, the special element $x$ equals the sum of the others, so $x$ is the largest element. A part cannot have $1$ element ($x$ would equal $0$), nor $2$ ($x$ would equal another element, but elements are distinct), nor $3$ ($x$ would be a sum of two odd numbers, hence even). Hence $4m\\le N$.\n\n**Comparing sums.** The elements of a part add up to $2x$. So\n$$N^2=2\\sum_{\\text{parts}}(\\text{largest element}).$$\nThe $m$ largest elements are distinct elements of $\\mathcal S$, so their sum is at most the sum of the $m$ largest elements of $\\mathcal S$:\n$$(2N-1)+(2N-3)+\\dots+(2N-2m+1)=m(2N-m).$$\nThe function $g(m)=m(2N-m)$ increases for $m\\le N$, and $m\\le\\frac N4$, so\n$$N^2\\le 2g(m)\\le 2\\cdot\\frac N4\\Big(2N-\\frac N4\\Big)=\\frac{7N^2}{8}<N^2,$$\na contradiction. Hence no such partition exists. ∎"
+   }
+  ],
+  "topics": [
+   "number-theory",
+   "counting"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "irmo-2026-09",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 2 (24 January 2026)",
+   "year": 2026,
+   "number": 9,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $\\mathbb{Z}$ denote the set of all integers, $\\mathbb{Z}_{>0}$ the positive integers (excluding zero), and $c \\in \\mathbb{Z}$. Find all functions $f : \\mathbb{Z}_{>0} \\to \\mathbb{Z}$ such that for all integers $x > y > 0$:\n$$f(x-y) + f(x+y) = 2f(x) + cf(y).$$",
+  "image": null,
+  "choices": null,
+  "answer": "If $c=0$: $f(n)=\\beta n+\\gamma$ ($\\beta,\\gamma\\in\\mathbb Z$). If $c=2$: $f(n)=\\alpha n^2$ ($\\alpha\\in\\mathbb Z$). Otherwise only $f\\equiv0$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "$f$ is quadratic",
+    "body": "**$f$ is a quadratic polynomial.** Putting $y=1$ gives, for all $x\\ge2$,\n$$f(x+1)-2f(x)+f(x-1)=c\\,f(1),$$\nso the second differences of $f$ are constant. Hence there are rational numbers $\\alpha,\\beta,\\gamma$ with $2\\alpha=c f(1)$ and\n$$f(n)=\\alpha n^2+\\beta n+\\gamma\\quad\\text{for all }n\\ge1$$\n(the quadratic with leading coefficient $\\frac{cf(1)}2$ that agrees with $f$ at $n=1,2$ agrees with it everywhere, by induction).\n\n**Plugging in.** For this $f$ and any $x>y>0$,\n$$f(x-y)+f(x+y)-2f(x)=\\alpha\\big((x-y)^2+(x+y)^2-2x^2\\big)+\\beta\\cdot0+\\gamma\\cdot0=2\\alpha y^2 .$$\nSo the equation holds iff $2\\alpha y^2=c(\\alpha y^2+\\beta y+\\gamma)$ for all $y\\ge1$ (every $y$ has some $x>y$). A polynomial identity at infinitely many $y$ means\n$$(2-c)\\alpha=0,\\qquad c\\beta=0,\\qquad c\\gamma=0 .$$\n\n**Cases.**\n- $c=0$: then $\\alpha=\\frac{cf(1)}2=0$, and $f(n)=\\beta n+\\gamma$ works for any $\\beta,\\gamma$; $f$ is integer-valued iff $\\beta=f(2)-f(1)$ and $\\gamma=2f(1)-f(2)$ are integers.\n- $c\\ne0$: then $\\beta=\\gamma=0$, so $f(n)=\\alpha n^2$, and $(2-c)\\alpha=0$. If $c=2$, every $f(n)=\\alpha n^2$ with $\\alpha=f(1)\\in\\mathbb Z$ works (indeed $(x-y)^2+(x+y)^2=2x^2+2y^2$). If $c\\ne0,2$, then $\\alpha=0$ and $f\\equiv0$.\n\n**Answer:** for $c=0$, $f(n)=\\beta n+\\gamma$ with $\\beta,\\gamma\\in\\mathbb Z$; for $c=2$, $f(n)=\\alpha n^2$ with $\\alpha\\in\\mathbb Z$; for every other $c$, only $f\\equiv0$. ∎"
+   }
+  ],
+  "topics": [
+   "functional-equations"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": "No official answer or solution in the source; the answer was derived independently and checked."
+ },
+ {
+  "id": "irmo-2026-10",
+  "bank": "irmo",
+  "source": {
+   "contest": "Irish Mathematical Olympiad",
+   "paper": "Paper 2 (24 January 2026)",
+   "year": 2026,
+   "number": 10,
+   "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $\\triangle ABC$ be a triangle with circumcentre $O$. Lines $BO$ and $AC$ intersect at $J$. Lines $CO$ and $AB$ intersect at $L$. The circumcircle of $\\triangle BOC$ intersects line $AO$ for the second time at $P$. The circumcircles of $\\triangle PCJ$ and $\\triangle PBL$ intersect for the second time at $Q$.\n\nProve that the line $PQ$ passes through the orthocentre $H$ of $\\triangle ABC$.",
+  "image": null,
+  "choices": null,
+  "answer": "If the altitude $CH$ meets the circumcircle again at $C^*$, then $P,C,J,C^*$ are concyclic (complex cross-ratio check), and similarly $P,B,L,B^*$; so $H$ has power $\\overline{HC}\\cdot\\overline{HC^*}=\\overline{HB}\\cdot\\overline{HB^*}$ (its power w.r.t. the circumcircle) with respect to both circles, hence lies on their radical axis $PQ$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Radical axis and complex numbers",
+    "body": "Let $\\Gamma$ be the circumcircle. Let the altitude $CH$ meet $\\Gamma$ again at $C^*$, and the altitude $BH$ meet $\\Gamma$ again at $B^*$.\n\n**Claim.** $P,C,J,C^*$ are concyclic, and $P,B,L,B^*$ are concyclic.\n\nAssuming the claim: $H$ lies on the line $CC^*$, so its power with respect to the circle $PCJ$ is $\\overline{HC}\\cdot\\overline{HC^*}$, which is the power of $H$ with respect to $\\Gamma$ (as $C,C^*\\in\\Gamma$). Likewise its power with respect to the circle $PBL$ is $\\overline{HB}\\cdot\\overline{HB^*}$, again the power of $H$ with respect to $\\Gamma$. So $H$ has equal powers with respect to the two circles and lies on their radical axis, which is the line $PQ$. ∎\n\n**Proof of the claim.** Use complex numbers with $\\Gamma$ the unit circle, $O=0$, and $A,B,C=a,b,c$.\n\n- $C^*$: chords $CC^*$ and $AB$ of the unit circle are perpendicular iff $c\\,c^*+ab=0$, so $c^*=-\\frac{ab}{c}$.\n- $J$: points of line $BO$ are $z=tb$ ($t$ real), and line $AC$ is $z+ac\\bar z=a+c$. Then $tb+\\frac{act}{b}=a+c$ gives\n$$j=\\frac{b^2(a+c)}{b^2+ac}.$$\n- $P$: inversion in $\\Gamma$ maps the circle $BOC$ to the line $BC$, so $P$ is the inverse of $X=AO\\cap BC$. Solving $z=sa$, $z+bc\\bar z=b+c$ gives $x=\\frac{a^2(b+c)}{a^2+bc}$, $\\bar x=\\frac{b+c}{a^2+bc}$, and\n$$p=\\frac1{\\bar x}=\\frac{a^2+bc}{b+c}.$$\n\nNow, with $N=a^2c+abc+ab^2+bc^2$,\n$$p-c=\\frac{(a-c)(a+c)}{b+c},\\qquad p-c^*=\\frac{a^2+bc}{b+c}+\\frac{ab}{c}=\\frac{N}{c(b+c)},$$\n$$j-c=\\frac{a(b-c)(b+c)}{b^2+ac},\\qquad j-c^*=\\frac{b^2(a+c)}{b^2+ac}+\\frac{ab}{c}=\\frac{bN}{c(b^2+ac)} .$$\nHence the cross-ratio is\n$$w=\\frac{(p-c)(j-c^*)}{(p-c^*)(j-c)}=\\frac{b(a^2-c^2)}{a(b^2-c^2)} .$$\nUsing $\\bar a=\\frac1a$ etc.,\n$$\\bar w=\\frac{\\frac1b\\left(\\frac1{a^2}-\\frac1{c^2}\\right)}{\\frac1a\\left(\\frac1{b^2}-\\frac1{c^2}\\right)}=\\frac{\\frac{c^2-a^2}{a^2bc^2}}{\\frac{c^2-b^2}{ab^2c^2}}=\\frac{b(c^2-a^2)}{a(c^2-b^2)}=w,$$\nso $w$ is real and $P,C,J,C^*$ lie on a circle (they are not collinear: the line $CC^*$ meets the line $AC$ only at $C$, and $J\\ne C$). Swapping the roles of $B$ and $C$ (which swaps $J$ and $L$ and fixes $P$) gives that $P,B,L,B^*$ are concyclic. This proves the claim. ∎"
+   }
+  ],
+  "topics": [
+   "geometry",
+   "complex-numbers"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ }
+]

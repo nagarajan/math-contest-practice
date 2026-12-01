@@ -1,0 +1,204 @@
+[
+ {
+  "id": "bmo-bmo-1982-01",
+  "bank": "bmo",
+  "source": {
+   "contest": "British Mathematical Olympiad",
+   "paper": "British Mathematical Olympiad 1982 (18 March 1982)",
+   "year": 1982,
+   "number": 1,
+   "url": "https://bmos.ukmt.org.uk/home/bmo-1982.pdf"
+  },
+  "grade": "11-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "$PQRS$ is a quadrilateral of area $A$. $O$ is a point inside it. Prove that if\n$$2A = OP^2 + OQ^2 + OR^2 + OS^2,$$\nthen $PQRS$ is a square and $O$ is its centre.",
+  "image": null,
+  "choices": null,
+  "answer": "Each of the four triangles $OPQ,\\dots$ has area at most $\\tfrac12 OP\\cdot OQ\\le\\tfrac14(OP^2+OQ^2)$, so $2A\\le\\sum OP^2$; equality forces right angles at $O$ and equal distances.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Split into four triangles and use AM-GM",
+    "body": "Label the vertices so that $P,Q,R,S$ go anticlockwise. Since $O$ is inside the quadrilateral, the area is the sum of the (signed) areas of the triangles $OPQ, OQR, ORS, OSP$; with $\\theta_1=\\angle POQ$ etc. measured anticlockwise,\n$$A=\\tfrac12\\,OP\\cdot OQ\\sin\\theta_1+\\tfrac12\\,OQ\\cdot OR\\sin\\theta_2+\\tfrac12\\,OR\\cdot OS\\sin\\theta_3+\\tfrac12\\,OS\\cdot OP\\sin\\theta_4 .$$\n(This is the shoelace formula with origin $O$, valid for any simple quadrilateral.)\n\nFor each term, $\\sin\\theta\\le 1$ and $xy\\le\\tfrac12(x^2+y^2)$, so\n$$\\tfrac12\\,OP\\cdot OQ\\sin\\theta_1\\le \\tfrac12\\,OP\\cdot OQ\\le \\tfrac14\\left(OP^2+OQ^2\\right).$$\nAdding the four inequalities, every square appears twice:\n$$A\\le \\tfrac14\\cdot 2\\left(OP^2+OQ^2+OR^2+OS^2\\right),\\qquad\\text{i.e.}\\qquad 2A\\le OP^2+OQ^2+OR^2+OS^2 .$$\n\nIf equality holds, equality holds in every step:\n- $\\sin\\theta_i=1$, so $\\theta_1=\\theta_2=\\theta_3=\\theta_4=90^\\circ$;\n- $OP=OQ$, $OQ=OR$, $OR=OS$, $OS=OP$, so all four distances are equal, say to $d$.\n\nHence $Q,R,S$ are obtained from $P$ by successive rotations through $90^\\circ$ about $O$, all at distance $d$ from $O$. So $P,O,R$ are collinear with $O$ the midpoint of $PR$, likewise for $QS$, and the diagonals $PR$ and $QS$ are equal (both $2d$), perpendicular and bisect each other. A quadrilateral whose diagonals are equal, perpendicular and bisect each other is a square, and $O$, the common midpoint of the diagonals, is its centre. ∎"
+   }
+  ],
+  "topics": [
+   "geometry",
+   "inequalities"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bmo-bmo-1982-02",
+  "bank": "bmo",
+  "source": {
+   "contest": "British Mathematical Olympiad",
+   "paper": "British Mathematical Olympiad 1982 (18 March 1982)",
+   "year": 1982,
+   "number": 2,
+   "url": "https://bmos.ukmt.org.uk/home/bmo-1982.pdf"
+  },
+  "grade": "11-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "A multiple of $17$ when written in the scale of $2$ contains exactly three digits $1$. Prove that it contains at least six digits $0$, and that if it contains exactly seven digits $0$, then it is even.",
+  "image": null,
+  "choices": null,
+  "answer": "Write the number as $2^c(1+2^x+2^y)$ with $0<x<y$; since $2$ has order $8$ mod $17$, $17\\mid 1+2^x+2^y$ forces $(x,y)\\equiv(5,0),(0,5)$ or $(3,3)\\pmod 8$, so $y\\ge 8$; the number of zeros is $y+c-2$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Work with powers of 2 modulo 17",
+    "body": "Let the number be $N=2^a+2^b+2^c$ with $a>b>c\\ge 0$. Its binary expansion has $a+1$ digits, three of them $1$, so it has exactly $a-2$ zeros. Put $x=b-c$, $y=a-c$, so $0<x<y$ and\n$$N=2^c\\left(1+2^x+2^y\\right).$$\nSince $17$ is odd, $17\\mid N$ iff $17\\mid 1+2^x+2^y$.\n\n**Powers of 2 mod 17.** $2^4=16\\equiv -1$, so $2^8\\equiv 1 \\pmod{17}$ and the residues of $2^k$ depend only on $k \\bmod 8$:\n\n| $k \\bmod 8$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n|---|---|---|---|---|---|---|---|---|\n| $2^k \\bmod 17$ | 1 | 2 | 4 | 8 | 16 | 15 | 13 | 9 |\n\nWe need $2^x+2^y\\equiv 16 \\pmod{17}$. Two residues from the table (each between $1$ and $16$) have sum between $2$ and $32$, so their sum must be exactly $16$. The pairs from the table with sum $16$ are $1+15$ and $8+8$. Hence\n$$(x \\bmod 8,\\ y\\bmod 8)\\in\\{(0,5),\\ (5,0),\\ (3,3)\\}.$$\n\n**Smallest possible $y$.** Recall $1\\le x<y$.\n- $(x,y)\\equiv(5,0)$: $x\\ge 5$, $y\\equiv 0$ and $y>x$, so $y\\ge 8$.\n- $(x,y)\\equiv(0,5)$: $x\\ge 8$, so $y\\ge 13$.\n- $(x,y)\\equiv(3,3)$: $x\\ge 3$ and $y\\equiv x \\pmod 8$ with $y>x$, so $y\\ge 11$.\n\nIn every case $y\\ge 8$. The number of zeros is $a-2=y+c-2\\ge 8+0-2=6$. This proves the first claim (and it is attained by $2^8+2^5+1=289=17^2$).\n\n**Exactly seven zeros.** Then $y+c=9$. The possible values of $y$ are $y\\ge 8$ with $y\\equiv 0$, or $y\\ge 13$, or $y\\ge 11$; the only one with $y\\le 9$ is $y=8$. So $c=9-8=1\\ge 1$, and $N=2^c(\\dots)$ is even. ∎"
+   }
+  ],
+  "topics": [
+   "number-theory"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bmo-bmo-1982-03",
+  "bank": "bmo",
+  "source": {
+   "contest": "British Mathematical Olympiad",
+   "paper": "British Mathematical Olympiad 1982 (18 March 1982)",
+   "year": 1982,
+   "number": 3,
+   "url": "https://bmos.ukmt.org.uk/home/bmo-1982.pdf"
+  },
+  "grade": "11-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "If $s_n = 1 + \\dfrac12 + \\dfrac13 + \\dfrac14 + \\dots + \\dfrac1n$ and $n>2$, prove\n$$n(n+1)^a - n < s_n < n - (n-1)n^b$$\nwhere $a$ and $b$ are given in terms of $n$ by $an = 1$, $b(n-1) = -1$.",
+  "image": null,
+  "choices": null,
+  "answer": "Apply strict AM-GM to the $n$ numbers $1+\\frac1k$ (product $n+1$) and to the $n-1$ numbers $1-\\frac1k$, $k=2,\\dots,n$ (product $\\frac1n$).",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "AM-GM twice",
+    "body": "Here $a=\\frac1n$ and $b=-\\frac1{n-1}$.\n\n**Lower bound.** Consider the $n$ positive numbers $1+\\frac1k=\\frac{k+1}{k}$, $k=1,\\dots,n$. Their sum is $n+s_n$ and their product telescopes:\n$$\\prod_{k=1}^{n}\\frac{k+1}{k}=n+1 .$$\nThey are not all equal ($n\\ge 2$), so the AM-GM inequality is strict:\n$$\\frac{n+s_n}{n}>(n+1)^{1/n}\\quad\\Longrightarrow\\quad s_n>n(n+1)^{1/n}-n=n(n+1)^a-n .$$\n\n**Upper bound.** Consider the $n-1$ positive numbers $1-\\frac1k=\\frac{k-1}{k}$, $k=2,\\dots,n$. Their sum is $(n-1)-(s_n-1)=n-s_n$ and their product telescopes:\n$$\\prod_{k=2}^{n}\\frac{k-1}{k}=\\frac1n .$$\nSince $n>2$ there are at least two of them and they are distinct, so again AM-GM is strict:\n$$\\frac{n-s_n}{n-1}>\\left(\\frac1n\\right)^{1/(n-1)}=n^{b}\\quad\\Longrightarrow\\quad s_n<n-(n-1)n^{b}.$$\n\nTogether, $n(n+1)^a-n<s_n<n-(n-1)n^b$. ∎"
+   }
+  ],
+  "topics": [
+   "inequalities",
+   "sequences-series"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bmo-bmo-1982-04",
+  "bank": "bmo",
+  "source": {
+   "contest": "British Mathematical Olympiad",
+   "paper": "British Mathematical Olympiad 1982 (18 March 1982)",
+   "year": 1982,
+   "number": 4,
+   "url": "https://bmos.ukmt.org.uk/home/bmo-1982.pdf"
+  },
+  "grade": "11-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "A sequence of real numbers $u_1, u_2, u_3, \\dots$ is given by $u_1$ and the recurrence relation\n$$u_n^3 = u_{n-1} + \\frac{15}{64}, \\quad n \\ge 2.$$\nBy considering the curve $x^3 = y + \\dfrac{15}{64}$, or otherwise, describe with proof the behaviour of $u_n$ as $n$ tends to infinity.",
+  "image": null,
+  "choices": null,
+  "answer": "With $\\alpha=\\frac{1-\\sqrt{61}}8$, $\\beta=-\\frac14$, $\\gamma=\\frac{1+\\sqrt{61}}8$: if $u_1<-\\frac14$ then $u_n\\to\\alpha$; if $u_1=-\\frac14$ the sequence is constant; if $u_1>-\\frac14$ then $u_n\\to\\gamma$ (monotonically in each case).",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Fixed points and monotonicity",
+    "body": "Write $u_n=f(u_{n-1})$ with $f(x)=\\sqrt[3]{x+\\frac{15}{64}}$ (the real cube root), a continuous, strictly increasing function on $\\mathbb R$.\n\n**Fixed points.** $f(x)=x\\iff x^3-x-\\frac{15}{64}=0$. Since $\\left(-\\frac14\\right)^3+\\frac14-\\frac{15}{64}=0$,\n$$x^3-x-\\tfrac{15}{64}=\\left(x+\\tfrac14\\right)\\left(x^2-\\tfrac14x-\\tfrac{15}{16}\\right),$$\nand the quadratic has roots $\\frac{1\\pm\\sqrt{61}}{8}$. So the fixed points are\n$$\\alpha=\\frac{1-\\sqrt{61}}8\\approx-0.851,\\qquad \\beta=-\\frac14,\\qquad \\gamma=\\frac{1+\\sqrt{61}}8\\approx 1.101 .$$\n\n**Where $f(x)>x$.** Because the cube function is increasing, $f(x)>x\\iff x+\\frac{15}{64}>x^3\\iff g(x)<0$, where $g(x)=x^3-x-\\frac{15}{64}=(x-\\alpha)(x-\\beta)(x-\\gamma)$. Hence\n$$f(x)>x \\text{ for } x<\\alpha \\text{ or } \\beta<x<\\gamma,\\qquad f(x)<x \\text{ for } \\alpha<x<\\beta \\text{ or } x>\\gamma .$$\n(Geometrically: the curve $x^3=y+\\frac{15}{64}$ is the graph $y=x^3-\\frac{15}{64}$, and iterating $u_{n-1}\\mapsto u_n$ means stepping between this curve and the line $y=x$.)\n\n**Invariant intervals.** If $\\alpha<x<\\beta$ then, $f$ being increasing, $\\alpha=f(\\alpha)<f(x)<f(\\beta)=\\beta$; the same holds for each of the intervals $(-\\infty,\\alpha)$, $(\\beta,\\gamma)$, $(\\gamma,\\infty)$. So once $u_1$ is in one of these intervals, all $u_n$ stay there.\n\n**Convergence.** In each interval the sequence is monotonic (by the sign of $f(x)-x$) and bounded by the adjacent fixed point, so it converges to some $L$; by continuity $L=f(L)$, so $L$ is a fixed point lying in the closure of the interval, on the side towards which the sequence moves:\n- $u_1<\\alpha$: increasing, bounded above by $\\alpha$, so $u_n\\to\\alpha$.\n- $\\alpha<u_1<\\beta$: decreasing, bounded below by $\\alpha$; the only fixed point in $[\\alpha,u_1)$ is $\\alpha$, so $u_n\\to\\alpha$.\n- $\\beta<u_1<\\gamma$: increasing, bounded above by $\\gamma$, so $u_n\\to\\gamma$.\n- $u_1>\\gamma$: decreasing, bounded below by $\\gamma$, so $u_n\\to\\gamma$.\n- $u_1\\in\\{\\alpha,\\beta,\\gamma\\}$: the sequence is constant.\n\n**Conclusion.** $u_n\\to\\dfrac{1-\\sqrt{61}}8$ if $u_1<-\\frac14$; $u_n=-\\frac14$ for all $n$ if $u_1=-\\frac14$; $u_n\\to\\dfrac{1+\\sqrt{61}}8$ if $u_1>-\\frac14$. ∎"
+   }
+  ],
+  "topics": [
+   "sequences-series",
+   "analysis"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": "No official answer exists for this paper; the answer is the extractor's own. It was checked by iterating numerically."
+ },
+ {
+  "id": "bmo-bmo-1982-05",
+  "bank": "bmo",
+  "source": {
+   "contest": "British Mathematical Olympiad",
+   "paper": "British Mathematical Olympiad 1982 (18 March 1982)",
+   "year": 1982,
+   "number": 5,
+   "url": "https://bmos.ukmt.org.uk/home/bmo-1982.pdf"
+  },
+  "grade": "11-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "A right circular cone stands on a horizontal base, radius $r$. Its vertex $V$ is at a distance $1$ from every point on the perimeter of the base. A plane section of the cone is an ellipse whose lowest point is $L$ and whose highest point is $H$. On the curved surface of the cone, to one side of the plane $VLH$, two routes from $L$ to $H$ are marked. $R_1$ is along the semi-perimeter of the ellipse and $R_2$ is the route of shortest length.\n\nFind the condition that $R_1$ and $R_2$ intersect between $L$ and $H$.",
+  "image": null,
+  "choices": null,
+  "answer": "They intersect between $L$ and $H$ exactly when $VH<VL\\cos(\\pi r)$ (so necessarily $r<\\frac12$), i.e. when the angle at $H$ of the triangle $VLH$ in the development of the cone is obtuse.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Unroll the cone",
+    "body": "**Development.** The slant height is $1$ and the base circumference is $2\\pi r$, so the curved surface unrolls onto a sector of radius $1$ and angle $2\\pi r$. The half of the surface on one side of the plane $VLH$ becomes a sector of angle $T=\\pi r<\\pi$, bounded by the images of the generators $VL$ and $VH$. Distances from $V$ are preserved, and the generator at azimuth $\\psi$ around the axis goes to the ray at polar angle $\\varphi=r\\psi$.\n\nLet $a=VL$, $b=VH$. As $L$ is the lowest point of the ellipse, $a>b$.\n\n**The ellipse in the development.** Put $V$ at the origin with the axis pointing down; the generator at azimuth $\\psi$ has unit direction $e(\\psi)=(\\sin\\theta\\cos\\psi,\\sin\\theta\\sin\\psi,-\\cos\\theta)$ ($\\theta$ the semi-vertical angle). The ellipse is symmetric in the plane $VLH$, so we may take that plane to be $\\psi\\in\\{0,\\pi\\}$ and the cutting plane to be $n_1x+n_3z=c$. The point $\\rho\\,e(\\psi)$ lies on it iff $\\frac1\\rho=A\\cos\\psi+B$ for constants $A,B$. So in the development $R_1$ is the curve\n$$\\frac1\\rho=g(\\varphi):=A\\cos\\frac{\\varphi}{r}+B,\\qquad 0\\le\\varphi\\le T,$$\nwith $g(0)=\\frac1a$, $g(T)=\\frac1b$, so $A=\\frac12\\left(\\frac1a-\\frac1b\\right)<0$.\n\n**The shortest route.** The sector has angle $T<\\pi$, so it is convex. Hence $R_2$ is the straight segment $LH$ in the development. A line not through the origin has polar equation $\\frac1\\rho=C\\cos(\\varphi-\\varphi_0)$ with $C>0$, where $\\varphi_0$ is the direction of the foot $F$ of the perpendicular from $V$. In triangle $VLH$ the angle at $L$ is opposite the shorter side $VH$, so it is acute. Therefore $F$ lies on the ray from $L$ through $H$ and $0<\\varphi_0<\\frac\\pi2$. Also $\\varphi_0<T$, $=T$ or $>T$ according as the angle $VHL$ is acute, right or obtuse.\n\nLet $h(\\varphi)=g(\\varphi)-C\\cos(\\varphi-\\varphi_0)$. Then $h(0)=h(T)=0$, and $R_1,R_2$ meet strictly between $L$ and $H$ iff $h$ has a zero in $(0,T)$. Since $g'(0)=g'(T)=0$,\n$$h'(0)=-C\\sin\\varphi_0<0,\\qquad h'(T)=C\\sin(T-\\varphi_0).$$\nSince $\\left(C\\cos(\\varphi-\\varphi_0)\\right)''=-C\\cos(\\varphi-\\varphi_0)$,\n$$h''+h=g''+g=k(\\varphi):=B+A\\left(1-\\frac1{r^2}\\right)\\cos\\frac\\varphi r .$$\nHere $A\\left(1-\\frac1{r^2}\\right)>0$ and $\\cos\\frac\\varphi r$ decreases on $[0,T]$, so **$k$ is strictly decreasing**: it is positive and then (possibly) negative.\n\n**Case 1: angle $VHL$ obtuse.** Then $h'(T)<0$, so $h>0$ just before $T$, while $h<0$ just after $0$. By the intermediate value theorem $h$ vanishes in $(0,T)$: the routes intersect.\n\n**Case 2: angle $VHL$ acute or right.** Let $\\sigma(\\varphi)=\\sin\\left(\\varphi+\\frac{\\pi-T}{2}\\right)$, which is positive on $[0,T]$ and satisfies $\\sigma''=-\\sigma$. Write $h=q\\sigma$. A direct computation gives\n$$(q'\\sigma^2)'=(h'\\sigma-h\\sigma')'=h''\\sigma-h\\sigma''=(h''+h)\\sigma=k\\sigma .$$\nSo $m:=q'\\sigma^2$ increases while $k>0$ and then decreases, i.e. $m$ is unimodal. Since $h(0)=h(T)=0$, we have $m(0)=h'(0)\\sigma(0)<0$ and $m(T)=h'(T)\\sigma(T)\\ge 0$.\n- If the angle is acute, $m(T)>0$.\n- If it is right, $m(T)=0$. We show $k(T)<0$, so that $m$ decreases to $0$ near $T$ and is positive just before $T$. Here $b=a\\cos T$, and $2a\\,k(T)=(1+\\sec T)-(\\sec T-1)\\left(\\frac1{r^2}-1\\right)$. This is negative iff $\\frac1{r^2}-1>\\frac{1+\\cos T}{1-\\cos T}=\\cot^2\\frac T2$, i.e. iff $\\sin\\frac{\\pi r}{2}>r$. That is true for $0<r<1$ because $\\sin\\frac{\\pi x}2$ is concave on $[0,1]$ and equals $x$ at $x=0,1$.\n\nIn both sub-cases $m$ starts negative and is positive just before $T$. A unimodal function with these properties changes sign exactly once: it cannot become negative again, or it would stay negative on its decreasing part. So $q$ first decreases and then increases. With $q(0)=q(T)=0$ this gives $q<0$, hence $h<0$, on all of $(0,T)$: the routes do not meet between $L$ and $H$.\n\n**The condition.** In the development, the angle at $V$ is $T=\\pi r$. The angle $VHL$ is obtuse iff $VL^2>VH^2+LH^2=VH^2+VL^2+VH^2-2\\,VL\\cdot VH\\cos\\pi r$, i.e. iff $VL\\cos\\pi r>VH$.\n\n**Answer:** $R_1$ and $R_2$ intersect between $L$ and $H$ if and only if $VH<VL\\cos(\\pi r)$, which is possible only when $r<\\frac12$. ∎"
+   }
+  ],
+  "topics": [
+   "geometry",
+   "analysis"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": "No official solution; the condition and proof are agent-derived (checked numerically). Please verify the intended form of the answer."
+ },
+ {
+  "id": "bmo-bmo-1982-06",
+  "bank": "bmo",
+  "source": {
+   "contest": "British Mathematical Olympiad",
+   "paper": "British Mathematical Olympiad 1982 (18 March 1982)",
+   "year": 1982,
+   "number": 6,
+   "url": "https://bmos.ukmt.org.uk/home/bmo-1982.pdf"
+  },
+  "grade": "11-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Prove that the number of sequences $a_1a_2\\dots a_n$ with each of their $n$ terms $a_i = 0$ or $1$ and containing exactly $m$ occurrences of $01$ is $\\dbinom{n+1}{2m+1}$.",
+  "image": null,
+  "choices": null,
+  "answer": "Add a $1$ in front and a $0$ at the end; the sequences correspond bijectively to choices of the $2m+1$ places (out of $n+1$ gaps) where the value changes.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Pad and count the changes",
+    "body": "Given $a_1\\dots a_n$, form the padded sequence\n$$1\\,a_1a_2\\dots a_n\\,0$$\nof length $n+2$. The added leading $1$ cannot be the $0$ of an occurrence of $01$, and nothing precedes it; the added trailing $0$ cannot be the $1$ of an occurrence, and nothing follows it. So the padded sequence has exactly the same number $m$ of occurrences of $01$.\n\nThe padded sequence has $n+1$ gaps between consecutive terms. Call a gap a *change* if the terms on its two sides differ. A change is either $10$ or $01$, and since the values alternate between runs, changes of the two kinds alternate. The sequence starts with $1$ and ends with $0$, so the changes read $10,01,10,\\dots,01,10$: there is one more $10$ than $01$. With $m$ occurrences of $01$ there are exactly $2m+1$ changes.\n\nConversely, choose any $2m+1$ of the $n+1$ gaps. Start with $1$ and switch value exactly at the chosen gaps. This gives a unique sequence of length $n+2$ starting with $1$; it ends with $0$ because the number of switches is odd, and it has $2m+1$ changes, hence $m$ occurrences of $01$. Removing the first and last terms gives a valid $a_1\\dots a_n$.\n\nThese two maps are inverse to each other, so the number of sequences is the number of ways to choose the $2m+1$ change positions among $n+1$ gaps:\n$$\\binom{n+1}{2m+1}. \\qquad ∎$$"
+   }
+  ],
+  "topics": [
+   "counting"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ }
+]

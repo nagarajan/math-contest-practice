@@ -1,0 +1,205 @@
+[
+ {
+  "id": "india-inmo-2021-01",
+  "bank": "india",
+  "source": {
+   "contest": "INMO",
+   "paper": "INMO 2021",
+   "year": 2021,
+   "number": 1,
+   "url": "https://olympiads.hbcse.tifr.res.in/past-papers-sample-questions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "numeric",
+  "prompt": "Suppose $r \\ge 2$ is an integer, and let $m_1, n_1, m_2, n_2, \\dots, m_r, n_r$ be $2r$ integers such that $$|m_in_j - m_jn_i| = 1$$ for any two integers $i$ and $j$ satisfying $1 \\le i < j \\le r$. Determine the maximum possible value of $r$.",
+  "image": null,
+  "choices": null,
+  "answer": "3",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "A determinant identity and parity",
+    "body": "**$r = 3$ is possible:** $(m_1, n_1) = (1, 0)$, $(m_2, n_2) = (1, 1)$, $(m_3, n_3) = (0, 1)$ give $|1\\cdot1 - 1\\cdot0| = |1\\cdot 1 - 0\\cdot 0| = |1\\cdot 1 - 0 \\cdot 1| = 1$.\n\n**$r \\ge 4$ is impossible.** Write $D_{ij} = m_in_j - m_jn_i = \\pm1$.\n\n*At most one $n_i$ is even:* if $n_i$ and $n_j$ are both even, then $D_{ij} = m_in_j - m_jn_i$ is even, not $\\pm1$.\n\n*Among any three indices some $n$ is even:* for indices $i, j, k$, expanding gives the identity\n$$n_i D_{jk} + n_j D_{ki} + n_k D_{ij} = n_i(m_jn_k - m_kn_j) + n_j(m_kn_i - m_in_k) + n_k(m_in_j - m_jn_i) = 0.$$\nWith each $D = \\pm1$ this reads $\\pm n_i \\pm n_j \\pm n_k = 0$, so $n_i + n_j + n_k$ is even, and $n_i, n_j, n_k$ cannot all be odd.\n\nIf $r \\ge 4$, at most one of $n_1, n_2, n_3, n_4$ is even, so three of them are odd, contradicting the second fact.\n\n**Answer: 3**"
+   }
+  ],
+  "topics": [
+   "number-theory",
+   "algebra"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "india-inmo-2021-02",
+  "bank": "india",
+  "source": {
+   "contest": "INMO",
+   "paper": "INMO 2021",
+   "year": 2021,
+   "number": 2,
+   "url": "https://olympiads.hbcse.tifr.res.in/past-papers-sample-questions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Find all pairs of integers $(a, b)$ so that each of the two cubic polynomials $$x^3 + ax + b \\quad\\text{and}\\quad x^3 + bx + a$$ has all the roots to be integers.",
+  "image": null,
+  "choices": null,
+  "answer": "Only $(a, b) = (0, 0)$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "A size lemma and parity",
+    "body": "$(0, 0)$ works: $x^3$ has the triple root $0$. We show there is no other pair.\n\n**Lemma.** If $\\alpha + \\beta + \\gamma = 0$ and $|\\alpha|, |\\beta|, |\\gamma| \\ge 2$, then $|\\alpha\\beta + \\beta\\gamma + \\gamma\\alpha| < |\\alpha\\beta\\gamma|$.\n\n*Proof.* Two of the three have the same sign, say $\\alpha\\beta > 0$; then $\\gamma = -(\\alpha+\\beta)$ and $|\\alpha + \\beta| = |\\alpha| + |\\beta|$. Now $\\alpha\\beta + \\beta\\gamma + \\gamma\\alpha = \\alpha\\beta - (\\alpha + \\beta)^2 = -(\\alpha^2 + \\alpha\\beta + \\beta^2)$, while\n$$|\\alpha\\beta\\gamma| = |\\alpha|^2|\\beta| + |\\alpha||\\beta|^2 \\ge 2\\alpha^2 + 2\\beta^2 > \\alpha^2 + \\alpha\\beta + \\beta^2,$$\nbecause $\\alpha^2 + \\beta^2 \\ge 2\\alpha\\beta > \\alpha\\beta$. $\\square$\n\n**Setup.** Let $r_1, r_2, r_3$ be the roots of $x^3 + ax + b$ and $s_1, s_2, s_3$ those of $x^3 + bx + a$. By Vieta,\n$$\\sum r_i = 0,\\quad \\sum_{i<j} r_ir_j = a,\\quad r_1r_2r_3 = -b; \\qquad \\sum s_i = 0,\\quad \\sum_{i<j} s_is_j = b,\\quad s_1s_2s_3 = -a.$$\n\n**Some root is small.** If all six roots had absolute value at least $2$, the lemma would give\n$$|b| = \\Bigl|\\sum s_is_j\\Bigr| < |s_1s_2s_3| = |a| = \\Bigl|\\sum r_ir_j\\Bigr| < |r_1r_2r_3| = |b|,$$\na contradiction. The problem is symmetric in $a$ and $b$, so we may assume $r_1 \\in \\{0, 1, -1\\}$.\n\n- **$r_1 = 0$.** Then $b = -r_1r_2r_3 = 0$, and the second polynomial is $x^3 + a$. If $a \\ne 0$ it has only one real root, so $a = 0$: this is the pair $(0, 0)$.\n- **$r_1 = \\pm 1$.** Then $\\pm1 \\pm a + b = 0$, i.e. $1 + a + b = 0$ or $-1 - a + b = 0$. In both cases $a$ and $b$ have different parities.\n  - If $a$ is odd, then $s_1s_2s_3 = -a$ is odd, so all $s_i$ are odd and $s_1 + s_2 + s_3$ is odd, not $0$.\n  - If $b$ is odd, then $r_1r_2r_3 = -b$ is odd, so all $r_i$ are odd and their sum is odd, not $0$.\n\n  Both are contradictions.\n\n**Answer:** $(a, b) = (0, 0)$ only. ∎"
+   }
+  ],
+  "topics": [
+   "polynomials",
+   "number-theory"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "india-inmo-2021-03",
+  "bank": "india",
+  "source": {
+   "contest": "INMO",
+   "paper": "INMO 2021",
+   "year": 2021,
+   "number": 3,
+   "url": "https://olympiads.hbcse.tifr.res.in/past-papers-sample-questions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Betal marks $2021$ points on the plane such that no three are collinear, and draws all possible line segments joining these. He then chooses any $1011$ of these line segments, and marks their midpoints. Finally, he chooses a line segment whose midpoint is not marked yet, and challenges Vikram to construct its midpoint using **only** a straightedge. Can Vikram always complete this challenge?\n\n*Note:* A straightedge is an infinitely long ruler without markings, which can only be used to draw the line joining any two given distinct points.",
+  "image": null,
+  "choices": null,
+  "answer": "Yes. Two chosen segments $AB$, $BC$ share an endpoint; with their midpoints one can draw parallels to $AB$ and $BC$ (Ceva), and then the midpoint of any segment is the centre of a parallelogram.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Parallels from midpoints",
+    "body": "**Answer: yes.**\n\n**Two marked segments share an endpoint.** If the $1011$ chosen segments had pairwise distinct endpoints, they would use $2022 > 2021$ points. So two chosen segments share an endpoint, say $AB$ and $BC$ with midpoints $M$ and $N$ marked. Since no three points are collinear, $AB$ and $BC$ are not parallel.\n\n**Lemma 1.** Given $A$, $B$, the midpoint $M$ of $AB$, and a point $C$, Vikram can draw the line through $C$ parallel to $AB$.\n\n*Proof.* If $C$ is on line $AB$ there is nothing to do. Otherwise pick a point $X$ on line $BC$ beyond $C$, let $P = AC \\cap XM$ and $D = BP \\cap AX$. In triangle $ABX$ the cevians $AC$, $XM$, $BD$ are concurrent at $P$, so by Ceva's theorem\n$$\\frac{AM}{MB}\\cdot\\frac{BC}{CX}\\cdot\\frac{XD}{DA} = 1.$$\nAs $AM = MB$, this gives $\\frac{XC}{CB} = \\frac{XD}{DA}$, so $CD \\parallel AB$ (converse of the intercept theorem). $\\square$\n\n**Lemma 2.** Given non-parallel segments $AB$, $BC$ with known midpoints $M$, $N$, Vikram can construct the midpoint of any segment $XY$.\n\n*Proof.* First suppose $XY$ is parallel to neither $AB$ nor $BC$. By Lemma 1 draw through $X$ the lines $\\ell_1 \\parallel AB$, $\\ell_2 \\parallel BC$, and through $Y$ the lines $m_1 \\parallel AB$, $m_2 \\parallel BC$. Let $P = \\ell_1 \\cap m_2$ and $Q = \\ell_2 \\cap m_1$. Then $XPYQ$ has opposite sides parallel, so it is a parallelogram with diagonal $XY$ (non-degenerate, since $XY$ is parallel to neither direction). Its diagonals bisect each other, so $PQ \\cap XY$ is the midpoint of $XY$.\n\nIf $XY \\parallel AB$, first construct, by the case above, the midpoint of $AC$ (which is parallel to neither $AB$ nor $BC$). Now we know the midpoints of the non-parallel segments $AC$ and $BC$, and $XY$ is parallel to neither, so the first case applies. The case $XY \\parallel BC$ is the same with $AB$ and $AC$. $\\square$\n\nApplying Lemma 2 with the two marked segments $AB$ and $BC$, Vikram can construct the midpoint of the segment chosen by Betal. ∎"
+   }
+  ],
+  "topics": [
+   "geometry",
+   "logic"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "india-inmo-2021-04",
+  "bank": "india",
+  "source": {
+   "contest": "INMO",
+   "paper": "INMO 2021",
+   "year": 2021,
+   "number": 4,
+   "url": "https://olympiads.hbcse.tifr.res.in/past-papers-sample-questions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "A Magician and a Detective play a game. The Magician lays down cards numbered from $1$ to $52$ face-down on a table. On each move, the Detective can point to two cards and inquire if the numbers on them are consecutive. The Magician replies truthfully. After a finite number of moves the Detective points to two cards. She wins if the numbers on these two cards are consecutive, and loses otherwise. Prove that the Detective can guarantee a win if and only if she is allowed to ask at least $50$ questions.",
+  "image": null,
+  "choices": null,
+  "answer": "With $50$ questions, compare one card with $50$ others. With $49$, the $49$ asked pairs plus the final pair are $50 = 52 - 2$ edges of $K_{52}$, and $K_N$ minus $N-2$ edges still has a Hamiltonian path, which gives a labelling where every answer is no and she loses.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Strategy, and Hamiltonian paths",
+    "body": "**$50$ questions suffice.** Fix a card $A$ and ask about $A$ together with $50$ of the other $51$ cards. If some answer is \"yes\", point to that pair. Otherwise point to $A$ and the one remaining card: the number on $A$ has at least one consecutive number in $1, \\dots, 52$, and it is not on any of the $50$ cards asked about, so it is on the remaining card.\n\n**$49$ questions do not suffice.** Fix any strategy for the Detective with at most $49$ questions and suppose the Magician answers \"no\" every time. The strategy then determines the questioned pairs and the final pair: at most $50$ pairs of cards in total. We show there is a labelling of the cards with $1, \\dots, 52$ in which none of these pairs is consecutive. With that labelling every answer really is \"no\", the Detective follows exactly this play, and she loses.\n\nThink of the cards as the vertices of the complete graph $K_N$ ($N = 52$) and delete the at most $50 = N - 2$ edges given by these pairs; call the result $G$. If $G$ has a path $v_1v_2\\cdots v_N$ through all vertices, labelling $v_i$ with $i$ makes the consecutive pairs exactly the edges of this path, none of which was deleted. So it suffices to prove:\n\n**Claim.** If at most $N - 2$ edges are deleted from $K_N$ ($N \\ge 3$), the remaining graph $G$ has a path through all $N$ vertices.\n\n*Degrees.* If $u, v$ are not adjacent in $G$, the deleted edges at $u$ or $v$ number at most $N - 2$, and $uv$ is counted for both, so $\\deg u + \\deg v \\ge 2(N-1) - (N-1) = N - 1$.\n\n*Connected.* Two non-adjacent vertices $u, v$ have all their neighbours among the other $N - 2$ vertices, and $\\deg u + \\deg v \\ge N - 1 > N - 2$, so they have a common neighbour.\n\n*A longest path closes up.* Let $P = u_0u_1\\cdots u_k$ be a longest path and suppose $k + 1 < N$. All neighbours of $u_0$ and of $u_k$ lie on $P$ (else $P$ could be extended). If $u_0u_k$ is an edge, $P$ closes into a cycle. Otherwise let\n$$I = \\{i : u_0 \\sim u_{i+1}\\}, \\qquad J = \\{i : u_k \\sim u_i\\};$$\nboth are subsets of $\\{0, 1, \\dots, k-1\\}$ (as $u_0 \\not\\sim u_k$), and $|I| + |J| = \\deg u_0 + \\deg u_k \\ge N - 1 \\ge k + 1 > k$. So some $i$ lies in both, and\n$$u_0u_1\\cdots u_i\\,u_k u_{k-1}\\cdots u_{i+1}\\,u_0$$\nis a cycle $C$ through all vertices of $P$.\n\n*Contradiction.* Since $k + 1 < N$ and $G$ is connected, some vertex $w \\notin C$ is adjacent to a vertex $y \\in C$. Starting at $w$, stepping to $y$ and going once around $C$ gives a path with $k + 2$ vertices, longer than $P$. Hence $k + 1 = N$, and $P$ passes through all vertices. $\\square$\n\nTherefore the Detective can guarantee a win exactly when she may ask at least $50$ questions. ∎"
+   }
+  ],
+  "topics": [
+   "graph-theory",
+   "games"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "india-inmo-2021-05",
+  "bank": "india",
+  "source": {
+   "contest": "INMO",
+   "paper": "INMO 2021",
+   "year": 2021,
+   "number": 5,
+   "url": "https://olympiads.hbcse.tifr.res.in/past-papers-sample-questions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "In a convex quadrilateral $ABCD$, $\\angle ABD = 30^\\circ$, $\\angle BCA = 75^\\circ$, $\\angle ACD = 25^\\circ$ and $CD = CB$. Extend $CB$ to meet the circumcircle of triangle $DAC$ at $E$. Prove that $CE = BD$.",
+  "image": null,
+  "choices": null,
+  "answer": "The point $F$ on $AB$ with $CF = CB$ makes $CDF$ equilateral and is the circumcentre of $DAC$; then $FCE$ and $CDB$ are congruent isosceles triangles with base angles $40^\\circ$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Find the circumcentre",
+    "body": "**Angles at $B$.** $\\angle DCB = \\angle DCA + \\angle ACB = 25^\\circ + 75^\\circ = 100^\\circ$, and $CD = CB$, so $\\angle CBD = \\angle CDB = 40^\\circ$. Hence $\\angle CBA = \\angle CBD + \\angle DBA = 70^\\circ$.\n\n**The point $F$.** Let $F$ be the point of segment $AB$ with $CF = CB$ (the second intersection of the circle centred at $C$ with radius $CB$ with line $AB$). Triangle $CBF$ is isosceles with base angles $70^\\circ$, so $\\angle BCF = 40^\\circ$ and $\\angle CFB = 70^\\circ$.\n\n- $\\angle FCD = \\angle BCD - \\angle BCF = 100^\\circ - 40^\\circ = 60^\\circ$ and $CF = CB = CD$, so triangle $CDF$ is equilateral: $FD = FC = CD$.\n- $\\angle AFC = 180^\\circ - 70^\\circ = 110^\\circ$ and $\\angle FCA = \\angle BCA - \\angle BCF = 75^\\circ - 40^\\circ = 35^\\circ$, so $\\angle FAC = 35^\\circ = \\angle FCA$ and $FA = FC$.\n\nThus $FA = FC = FD$: $F$ is the circumcentre of triangle $DAC$.\n\n**Conclusion.** $E$ lies on this circle, so $FE = FC$. Since $E$ is on ray $CB$, $\\angle FCE = \\angle FCB = 40^\\circ$, and the isosceles triangle $FCE$ has base angles $40^\\circ$. Triangle $CDB$ is also isosceles with base angles $40^\\circ$, and its legs $CD = CB$ equal the legs $FC = FE$ (as $FC = CD$). Two isosceles triangles with equal legs and equal base angles are congruent, so their bases are equal: $CE = BD$. ∎"
+   }
+  ],
+  "topics": [
+   "geometry"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "india-inmo-2021-06",
+  "bank": "india",
+  "source": {
+   "contest": "INMO",
+   "paper": "INMO 2021",
+   "year": 2021,
+   "number": 6,
+   "url": "https://olympiads.hbcse.tifr.res.in/past-papers-sample-questions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $\\mathbb{R}[x]$ be the set of all polynomials with real coefficients, and let $\\deg P$ denote the degree of a nonzero polynomial $P$. Find all functions $f : \\mathbb{R}[x] \\to \\mathbb{R}[x]$ satisfying the following conditions:\n\n- $f$ maps the zero polynomial to itself,\n- for any non-zero polynomial $P \\in \\mathbb{R}[x]$, $\\deg f(P) \\le 1 + \\deg P$, and\n- for any two polynomials $P, Q \\in \\mathbb{R}[x]$, the polynomials $P - f(Q)$ and $Q - f(P)$ have the same set of real roots.",
+  "image": null,
+  "choices": null,
+  "answer": "$f(P) = P$ for all $P$, and $f(P) = -P$ for all $P$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Involution, degrees, then scaling",
+    "body": "Both $f(P) = P$ and $f(P) = -P$ work: the two polynomials in the third condition are $P - Q$ and $Q - P$, resp. $P + Q$ and $Q + P$. Now let $f$ be any solution. Write $p \\sim q$ if $p$ and $q$ have the same set of real roots (the zero polynomial has root set $\\mathbb R$).\n\n**Step 1: $f(f(p)) = p$.** Take $P = p$, $Q = f(p)$: $p - f(f(p)) \\sim f(p) - f(p) = 0$, so $p - f(f(p))$ vanishes on all of $\\mathbb R$ and is the zero polynomial. In particular $f$ is a bijection and $f(p) \\ne 0$ for $p \\ne 0$. Replacing $Q$ by $f(q)$ in the condition gives\n$$p - q \\sim f(q) - f(p) \\quad\\text{for all } p, q, \\qquad (\\star)$$\nand $q = 0$ gives $p \\sim f(p)$.\n\n**Step 2: $\\deg f(p) = \\deg p$ for $p \\ne 0$.** From $\\deg p = \\deg f(f(p)) \\le \\deg f(p) + 1$ we get $\\deg p - 1 \\le \\deg f(p) \\le \\deg p + 1$.\n- *$p$ a nonzero constant.* $p$ has no real roots, so neither has $f(p)$; as $\\deg f(p) \\le 1$ and linear polynomials have roots, $f(p)$ is a nonzero constant.\n- *$\\deg p$ even, $\\deg p \\ge 2$.* Say the leading coefficient is positive (otherwise use a maximum instead of a minimum below). Then $p$ has a minimum value $m$, and for a constant $k > \\max(-m, 0)$, $p + k$ has no real roots. By $(\\star)$ with $q = -k$, $f(p) - f(-k)$ has no real roots, where $f(-k)$ is a constant. Since $\\deg f(p) \\ge 1$, $f(p) - f(-k)$ has degree $\\deg f(p)$, and a polynomial without real roots has even degree. So $\\deg f(p)$ is even, and of $\\deg p - 1, \\deg p, \\deg p + 1$ only $\\deg p$ is even.\n- *$\\deg p$ odd.* If $\\deg f(p)$ were even, then $q = f(p)$ has even degree, so by the previous cases $\\deg p = \\deg f(q) = \\deg q$ would be even. Hence $\\deg f(p)$ is odd, so $\\deg f(p) = \\deg p$.\n\n**Step 3: split polynomials.** Call $p$ *split* if $\\deg p = n \\ge 1$ and $p$ has $n$ distinct real roots. For split $p$, $f(p)$ has the same degree $n$ and the same $n$ roots, so $f(p) = c_p\\,p$ for a real $c_p \\ne 0$.\n\n**Step 4: every $q$ is a difference of split polynomials.** Let $q \\ne 0$ and let $[a, b]$ ($a < b$) contain all real roots of $q$. Choose $n > \\deg q$, $n \\ge 2$, with $n \\equiv \\deg q \\pmod 2$, points $a = c_1 < c_2 < \\cdots < c_n = b$, and put $p = k(x - c_1)\\cdots(x - c_n)$, with $k$ of the same sign as the leading coefficient of $q$. Outside $[a, b]$, $q$ has no roots, so $p$ and $q$ have the same sign for $x > b$ and (by the parity choice) for $x < a$. Let $x_i \\in (c_i, c_{i+1})$ be where $|(x - c_1)\\cdots(x - c_n)|$ is largest on $[c_i, c_{i+1}]$; taking $|k|$ large, $|p(x_i)| > \\max_{[a,b]}|q|$. Then $p + q$ has the sign of $p$ at $a - 1$, $x_1, \\dots, x_{n-1}$ and $b + 1$, and these $n + 1$ signs alternate. So $p + q$, of degree $n$, has $n$ distinct real roots. With $r = -p$: both $r$ and $q - r = q + p$ are split and $\\deg r > \\deg q$.\n\n**Step 5: $f(q) = c_q\\,q$ for every $q \\ne 0$.** Take $r$ as in Step 4. By $(\\star)$, $q - r \\sim f(q) - f(r) = f(q) - c_r r$. The right side has degree $\\deg r = n$ (as $\\deg f(q) = \\deg q < n$) and vanishes at the $n$ distinct roots of the split polynomial $q - r$ of the same degree; hence $f(q) - c_r r = c\\,(q - r)$ for some real $c \\ne 0$. Then $f(q) - cq = (c_r - c)r$; the left side has degree less than $n = \\deg r$, so $c_r = c$ and $f(q) = cq$.\n\n**Step 6: one constant.** If $p - q$ has a real root $s$ with $p(s) \\ne 0$, then by $(\\star)$, $c_pp(s) - c_qq(s) = 0$ with $p(s) = q(s) \\ne 0$, so $c_p = c_q$. Now let $p, q \\ne 0$, take an odd $N > \\max(\\deg p, \\deg q)$ and $r = x^N + \\lambda$, where the real $\\lambda$ is chosen so that $r$ has no root in common with $p$ or with $q$ (only finitely many $\\lambda$ are excluded). Then $r - p$ has odd degree $N$, hence a real root $s$, and $r(s) = p(s) \\ne 0$; so $c_r = c_p$. Likewise $c_r = c_q$. Hence all $c_p$ equal one constant $c$, and $f(p) = cp$ for all $p$ (also for $p = 0$).\n\nFinally $p = f(f(p)) = c^2p$ gives $c = \\pm 1$.\n\n**Answer:** $f(P) = P$ for all $P$, or $f(P) = -P$ for all $P$. ∎"
+   }
+  ],
+  "topics": [
+   "functional-equations",
+   "polynomials"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ }
+]

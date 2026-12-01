@@ -1,0 +1,313 @@
+[
+  {
+    "id": "usatst-tstst-2024-01",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2024",
+      "year": 2024,
+      "number": 1,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2024.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "For every ordered pair of integers $(i, j)$, not necessarily positive, we wish to select a point $P_{i,j}$ in the Cartesian plane whose coordinates lie inside the unit square defined by\n$$i < x < i + 1, \\qquad j < y < j + 1.$$\nFind all real numbers $c > 0$ for which it's possible to choose these points such that for all integers $i$ and $j$, the (possibly concave or degenerate) quadrilateral $P_{i,j}P_{i+1,j}P_{i+1,j+1}P_{i,j+1}$ has perimeter strictly less than $c$.",
+    "image": null,
+    "choices": null,
+    "answer": "Exactly the $c \\ge 4$ (averaging over a large $n\\times n$ block rules out $c<4$; points $(f(i),f(j))$ with steps $f(n+1)-f(n)<1$ give $c=4$).",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Averaging argument and an explicit construction",
+        "body": "The answer is all $c \\ge 4$. Call $Q_{i,j} = P_{i,j}P_{i+1,j}P_{i+1,j+1}P_{i,j+1}$.\n\n**No $c < 4$ works.** Fix a positive integer $n \\ge 3$ and look at the $(n-1)^2$ quadrilaterals $Q_{i,j}$ with $1 \\le i, j \\le n-1$. For a fixed row $j$, the points $P_{1,j}$ and $P_{n,j}$ have $x$-coordinates less than $2$ and greater than $n$, so by the triangle inequality\n$$\\sum_{i=1}^{n-1} P_{i,j}P_{i+1,j} \\ge P_{1,j}P_{n,j} > n-2.$$\nEvery $Q_{i,j}$ has a bottom side $P_{i,j}P_{i+1,j}$; summing over $1 \\le j \\le n-1$, the bottom sides of our quadrilaterals have total length more than $(n-1)(n-2)$. The same bound holds for the top sides (rows $2, \\dots, n$), and in the same way for the left and right sides (using $y$-coordinates). Hence the total perimeter of these $(n-1)^2$ quadrilaterals exceeds $4(n-1)(n-2)$, so some quadrilateral has perimeter greater than\n$$\\frac{4(n-2)}{n-1} = 4 - \\frac{4}{n-1}.$$\nIf $c < 4$, choose $n$ so large that $4 - \\frac{4}{n-1} \\ge c$; then some perimeter exceeds $c$, a contradiction.\n\n**$c = 4$ (hence every $c \\ge 4$) works.** Put $P_{i,j} = (f(i), f(j))$ where\n$$f(n) = \\begin{cases} n + \\tfrac12 - \\sum_{k=1}^{n} 10^{-k}, & n \\ge 0,\\\\[2pt] n + \\tfrac12 + \\sum_{k=1}^{-n} 10^{-k}, & n < 0.\\end{cases}$$\nEach sum is less than $\\frac19$, so $n < f(n) < n+1$ and the points lie in the required open squares. A direct computation gives\n$$f(n+1) - f(n) = \\begin{cases} 1 - 10^{-(n+1)}, & n \\ge 0,\\\\ 1 - 10^{n}, & n < 0,\\end{cases}$$\nso $0 < f(n+1) - f(n) < 1$ for every $n$. Now $Q_{i,j}$ is an axis-parallel rectangle with side lengths $f(i+1)-f(i) < 1$ and $f(j+1)-f(j) < 1$, so its perimeter is $2\\big[(f(i+1)-f(i)) + (f(j+1)-f(j))\\big] < 4$.\n\n**Answer:** all real $c \\ge 4$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry",
+      "inequalities"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2024-02",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2024",
+      "year": 2024,
+      "number": 2,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2024.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $p$ be an odd prime number. Suppose $P$ and $Q$ are polynomials with integer coefficients such that $P(0) = Q(0) = 1$, there is no nonconstant polynomial dividing both $P$ and $Q$, and\n$$1 + \\cfrac{x}{1 + \\cfrac{2x}{1 + \\cfrac{\\ddots}{1 + (p-1)x}}} = \\frac{P(x)}{Q(x)}.$$\nShow that all coefficients of $P$ except for the constant coefficient are divisible by $p$, and all coefficients of $Q$ are *not* divisible by $p$.",
+    "image": null,
+    "choices": null,
+    "answer": "$P$ and $Q$ are the continuants $P_p, P_{p-1}$ of the recursion $P_{k+1}=P_k+(p-k)xP_{k-1}$; mod $p$ they are involution polynomials $\\sum_k \\frac{n!}{2^k k!(n-2k)!}(-x)^k$ for $n=p, p-1$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Continuants and involutions",
+        "body": "**Step 1: continuants.** Let $a_1, a_2, \\dots$ be nonzero integers and define $P_1 = 1$, $P_2 = 1 + a_1x$, $P_{k+1} = P_k + a_k x P_{k-1}$ ($k \\ge 2$). By induction on $k$:\n- $P_k \\in \\mathbb Z[x]$, $P_k(0) = 1$ and $\\deg P_k \\le \\lfloor k/2 \\rfloor$;\n- $\\gcd(P_{k+1}, P_k) = 1$ in $\\mathbb Q[x]$: indeed $\\gcd(P_{k+1},P_k) = \\gcd(P_k, a_kxP_{k-1}) = \\gcd(P_k, P_{k-1})$, because $x \\nmid P_k$ (as $P_k(0)=1$);\n- $1 + \\cfrac{a_kx}{1+\\cfrac{a_{k-1}x}{\\ddots\\, 1 + a_1x}} = \\dfrac{P_{k+1}}{P_k}$: for $k=1$ this is $1 + a_1x = P_2/P_1$, and if the inner fraction (of depth $k-1$) is $P_k/P_{k-1}$, then the whole is $1 + \\frac{a_kxP_{k-1}}{P_k} = \\frac{P_{k+1}}{P_k}$.\n\nTake $a_k = p - k$ for $1 \\le k \\le p-1$ (the innermost level is $1 + (p-1)x$). Then the given fraction equals $P_p/P_{p-1}$. So $P\\,P_{p-1} = Q\\,P_p$; since $\\gcd(P,Q) = \\gcd(P_p,P_{p-1}) = 1$, we get $P \\mid P_p$ and $P_p \\mid P$, so $P = \\lambda P_p$ for a constant $\\lambda$, and comparing constant terms gives $\\lambda = 1$. Thus $P = P_p$ and $Q = P_{p-1}$ exactly.\n\n**Step 2: reduce mod $p$.** Since $a_k \\equiv -k \\pmod p$, the recursion shows (by induction) that the coefficients of $P_k$ are congruent mod $p$ to those of $R_k$, where $R_1 = 1$, $R_2 = 1 - x$, $R_{k+1} = R_k - kxR_{k-1}$. Clearly $R_k(x) = S_k(-x)$, where $S_1 = 1$, $S_2 = 1 + x$, $S_{k+1} = S_k + kxS_{k-1}$.\n\n**Step 3: compute $S_n$.** Let $S_n(x) = \\sum_{\\pi} x^{t(\\pi)}$, summed over involutions $\\pi$ of $\\{1,\\dots,n\\}$, where $t(\\pi)$ is the number of 2-cycles. Then $S_1 = 1$, $S_2 = 1+x$, and $S_{n+1} = S_n + nxS_{n-1}$ (either $n+1$ is fixed, or it is swapped with one of $n$ elements and the rest is an involution of $n-1$ elements). So this agrees with the recursion. Counting involutions with $k$ two-cycles,\n$$S_n(x) = \\sum_{k=0}^{\\lfloor n/2\\rfloor} \\frac{n!}{2^k\\,k!\\,(n-2k)!}\\,x^k.$$\n\n**Step 4: conclude.** For $1 \\le k \\le \\frac{p-1}2$, the integer $\\frac{p!}{2^kk!(p-2k)!}$ is divisible by $p$, since $p$ divides the numerator but not the denominator (all its factors are less than $p$). Hence every non-constant coefficient of $P = P_p$ is divisible by $p$ (coefficients of degree above $\\deg S_p$ are $\\equiv 0 \\pmod p$ as well).\n\nFor $Q = P_{p-1}$, which has degree at most $\\frac{p-1}2$, the coefficient of $x^k$ ($0 \\le k \\le \\frac{p-1}2$) is $\\equiv \\pm\\frac{(p-1)!}{2^kk!(p-1-2k)!} \\pmod p$, an integer dividing $(p-1)!$, which is not divisible by $p$. So no coefficient of $Q$ is divisible by $p$. ∎"
+      }
+    ],
+    "topics": [
+      "polynomials",
+      "number-theory",
+      "counting"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2024-03",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2024",
+      "year": 2024,
+      "number": 3,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2024.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $A = \\{a_1, \\dots, a_{2024}\\}$ be a set of $2024$ pairwise distinct real numbers. Assume that there exist positive integers $b_1, b_2, \\dots, b_{2024}$ such that\n$$a_1b_1 + a_2b_2 + \\dots + a_{2024}b_{2024} = 0.$$\nProve that one can choose $a_{2025}, a_{2026}, a_{2027}, \\dots$ such that $a_k \\in A$ for all $k \\ge 2025$ and, for every positive integer $d$, there exist infinitely many positive integers $n$ satisfying\n$$\\sum_{k=1}^{n} a_k k^d = 0.$$",
+    "image": null,
+    "choices": null,
+    "answer": "Repeat each $a_i$ $b_i$ times to get $c_0,\\dots,c_{m-1}$ with sum $0$, and set $a_k = c_{\\sigma(k-1)}$ where $\\sigma(t)$ is the base-$m$ digit sum of $t$ mod $m$; then $n = c\\,m^{d+1}$ works.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Base-$m$ digit sums (Prouhet construction)",
+        "body": "Let $m = b_1 + \\dots + b_{2024} \\ge 2024$. Form a list $c_0, c_1, \\dots, c_{m-1}$ in which $c_{i-1} = a_i$ for $1 \\le i \\le 2024$, followed by $b_i - 1$ further copies of each $a_i$. Then every $c_r \\in A$ and\n$$c_0 + c_1 + \\dots + c_{m-1} = \\sum b_ia_i = 0.$$\nFor an integer $t \\ge 0$ let $\\sigma(t)$ be the sum of the base-$m$ digits of $t$, reduced mod $m$, and define\n$$a_k = c_{\\sigma(k-1)} \\qquad (k \\ge 1).$$\nFor $k \\le 2024 \\le m$, $k - 1$ is a single digit, so $\\sigma(k-1) = k-1$ and $a_k = c_{k-1}$ agrees with the given numbers. All $a_k$ lie in $A$.\n\n**Claim.** For every $d \\ge 1$ and every positive integer $q$, $\\displaystyle\\sum_{t=0}^{q m^{d+1}-1} c_{\\sigma(t)}\\,(t+1)^d = 0$.\n\nThis gives infinitely many $n = q m^{d+1}$ with $\\sum_{k=1}^n a_kk^d = 0$, as required.\n\n*Proof.* Split $[0, qm^{d+1})$ into blocks $[\\,um^{d+1}, (u+1)m^{d+1})$, $0 \\le u < q$. In a block, write $t = um^{d+1} + \\sum_{j=0}^{d} e_jm^j$ with $(e_0,\\dots,e_d) \\in \\{0,\\dots,m-1\\}^{d+1}$; then $\\sigma(t) \\equiv s + e_0 + \\dots + e_d \\pmod m$, where $s$ is the digit sum of $u$. So the block sum is\n$$\\sum_{e} c_{(s + e_0 + \\dots + e_d) \\bmod m}\\; F(e), \\qquad F(e) = \\Big(um^{d+1} + 1 + \\sum_{j=0}^d e_jm^j\\Big)^d.$$\nExpanding, $F$ is a linear combination of monomials $\\prod_j e_j^{k_j}$ with $\\sum k_j \\le d$. Each such monomial omits at least one of the $d+1$ variables, say $e_{j_0}$. Summing first over $e_{j_0} \\in \\{0, \\dots, m-1\\}$ with the other coordinates fixed, the index $(s + \\sum e_j) \\bmod m$ runs over all residues exactly once, so that inner sum is $\\big(\\prod_{j \\ne j_0} e_j^{k_j}\\big)\\sum_{r=0}^{m-1} c_r = 0$. Hence every monomial contributes $0$, every block sums to $0$, and the claim follows. ∎"
+      }
+    ],
+    "topics": [
+      "sequences-series",
+      "number-theory",
+      "algebra"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2024-04",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2024",
+      "year": 2024,
+      "number": 4,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2024.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $ABCD$ be a quadrilateral inscribed in a circle with center $O$ and $E$ be the intersection of segments $AC$ and $BD$. Let $\\omega_1$ be the circumcircle of $ADE$ and $\\omega_2$ be the circumcircle of $BCE$. The tangent to $\\omega_1$ at $A$ and the tangent to $\\omega_2$ at $C$ meet at $P$. The tangent to $\\omega_1$ at $D$ and the tangent to $\\omega_2$ at $B$ meet at $Q$. Show that $OP = OQ$.",
+    "image": null,
+    "choices": null,
+    "answer": "Reflecting $P$ in the perpendicular bisector of $AC$ (and $Q$ in that of $BD$) lands on $R = AD \\cap BC$, so $OP = OR = OQ$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Reflect onto $AD \\cap BC$",
+        "body": "We use directed angles $\\measuredangle$ modulo $180^\\circ$.\n\nBy the tangent–chord angle in $\\omega_1$ (tangent at $A$, chord $AE$) and the cyclic quadrilateral $ABCD$,\n$$\\measuredangle PAC = \\measuredangle(AP, AE) = \\measuredangle ADE = \\measuredangle ADB = \\measuredangle ACB.$$\nLikewise, in $\\omega_2$ (tangent at $C$, chord $CE$),\n$$\\measuredangle PCA = \\measuredangle(CP, CE) = \\measuredangle CBE = \\measuredangle CBD = \\measuredangle CAD.$$\n\nLet $P'$ be the reflection of $P$ across the perpendicular bisector $\\ell$ of $AC$. The reflection swaps $A$ and $C$ and reverses directed angles, so\n$$\\measuredangle P'CA = -\\measuredangle PAC = -\\measuredangle ACB = \\measuredangle BCA,$$\nhence $P'$ lies on line $CB$; and\n$$\\measuredangle P'AC = -\\measuredangle PCA = -\\measuredangle CAD = \\measuredangle DAC,$$\nhence $P'$ lies on line $AD$. So lines $AD$ and $BC$ meet, at $R = P'$. Since $O \\in \\ell$, $OP = OP' = OR$.\n\nIn exactly the same way, with $\\omega_1$ (tangent at $D$, chord $DE$) and $\\omega_2$ (tangent at $B$, chord $BE$):\n$$\\measuredangle QDB = \\measuredangle DAE = \\measuredangle DAC = \\measuredangle DBC, \\qquad \\measuredangle QBD = \\measuredangle BCE = \\measuredangle BCA = \\measuredangle BDA.$$\nReflecting $Q$ across the perpendicular bisector of $BD$ (which passes through $O$) gives a point $Q'$ with $\\measuredangle Q'BD = \\measuredangle CBD$ and $\\measuredangle Q'DB = \\measuredangle ADB$, i.e. $Q'$ lies on $BC$ and on $AD$, so $Q' = R$ and $OQ = OR$.\n\nTherefore $OP = OR = OQ$. ∎"
+      },
+      {
+        "title": "Complex numbers",
+        "body": "Take the circumcircle as the unit circle. The tangent condition at $A$ says $\\angle PAC = \\angle ADB$, which is half the arc $AB$; in coordinates this becomes\n$$\\frac{p-a}{c-a} \\Big/ \\overline{\\left(\\frac{p-a}{c-a}\\right)} = \\frac{a}{b},$$\nwhich simplifies (using $\\bar a = 1/a$, etc.) to $b\\,p + a^2c\\,\\bar p = ab + ac$. The condition at $C$ is obtained by swapping $a \\leftrightarrow c$, $b \\leftrightarrow d$: $d\\,p + ac^2\\,\\bar p = cd + ac$. Eliminating $\\bar p$:\n$$p = \\frac{ac\\,(a + d - b - c)}{ad - bc}.$$\nBy the symmetric computation, $q = \\dfrac{bd\\,(a + d - b - c)}{ad - bc}$. Since $|ac| = |bd| = 1$, $|p| = |q|$, i.e. $OP = OQ$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2024-05",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2024",
+      "year": 2024,
+      "number": 5,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2024.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "For a positive integer $k$, let $s(k)$ denote the number of $1$s in the binary representation of $k$. Prove that for any positive integer $n$,\n$$\\sum_{i=1}^{n} (-1)^{s(3i)} > 0.$$",
+    "image": null,
+    "choices": null,
+    "answer": "Prove simultaneously by strong induction that the partial sums of $(-1)^{s(k)}$ over $k \\equiv 0, 1, 2 \\pmod 3$ are $>0$, $<0$, $\\le 0$ respectively, using $s(2k)=s(k)$, $s(2k+1)=s(k)+1$ and complements in $2^{2k+1}-1$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Three simultaneous inductions",
+        "body": "For a finite set $S$ of nonnegative integers let $f(S) = \\sum_{k \\in S}(-1)^{s(k)}$, and for $n \\ge 0$ let\n$$F_0(n) = f(\\{3, 6, \\dots, 3n\\}),\\quad F_1(n) = f(\\{1, 4, \\dots, 3n-2\\}),\\quad F_2(n) = f(\\{2, 5, \\dots, 3n-1\\})$$\n(all $0$ for $n = 0$). We use $s(2k) = s(k)$ and $s(2k+1) = s(k) + 1$.\n\n**Claim.** For all $n \\ge 1$: $F_0(n) > 0$, $F_1(n) < 0$, $F_2(n) \\le 0$.\n\nThe problem is $F_0(n) > 0$. For $n = 1$: $F_0 = (-1)^{s(3)} = 1$, $F_1 = (-1)^{s(1)} = -1$, $F_2 = (-1)^{s(2)} = -1$. Let $n \\ge 2$ and assume the claim for all smaller positive values (note $F_r(0) = 0$, so $F_0 \\ge 0$ and $F_1, F_2 \\le 0$ for all smaller arguments including $0$).\n\n**$F_0$.** The even elements of $\\{3,\\dots,3n\\}$ are $2\\cdot 3j$ for $1 \\le j \\le \\lfloor n/2\\rfloor$; the odd ones are $3(2j-1) = 2(3j-2)+1$ for $1 \\le j \\le \\lceil n/2\\rceil$. Hence\n$$F_0(n) = F_0(\\lfloor n/2\\rfloor) - F_1(\\lceil n/2\\rceil) > 0,$$\nsince $F_0(\\lfloor n/2\\rfloor) \\ge 0$ and $1 \\le \\lceil n/2\\rceil < n$.\n\n**$F_1$.** The even elements of $\\{1,4,\\dots,3n-2\\}$ are $6j-2 = 2(3j-1)$, $1 \\le j \\le \\lfloor n/2\\rfloor$; the odd ones are $6j - 5 = 2\\cdot 3(j-1) + 1$, $1 \\le j \\le \\lceil n/2\\rceil$. The values $3(j-1)$ are $0, 3, \\dots, 3(\\lceil n/2\\rceil - 1)$, and $(-1)^{s(0)} = 1$. Hence\n$$F_1(n) = F_2(\\lfloor n/2\\rfloor) - 1 - F_0(\\lceil n/2\\rceil - 1) \\le 0 - 1 - 0 < 0.$$\n\n**$F_2$.** Let $S = \\{2, 5, \\dots, 3n-1\\}$ and choose $k \\ge 1$ with $2^{2k-1} \\le 3n-1 < 2^{2k+1}$.\n\n*Case 1: $2^{2k-1} \\le 3n-1 < 2^{2k}$.* Split $S$ into $S_{\\text{small}} = S \\cap [0, 2^{2k-1})$ and $S_{\\text{big}} = S \\cap [2^{2k-1}, 2^{2k})$. For $x \\in S_{\\text{big}}$, $s(x) = 1 + s(x - 2^{2k-1})$. As $2^{2k-1} \\equiv 2 \\pmod 3$, the numbers $x - 2^{2k-1}$ are the multiples of $3$ in $[0, 3n-1-2^{2k-1}]$, i.e. $\\{0, 3, \\dots, 3r\\}$ for some $r \\ge 0$. So $f(S_{\\text{big}}) = -(1 + F_0(r)) < 0$, while $f(S_{\\text{small}}) = F_2(n')$ for some $n' < n$, which is $\\le 0$. Thus $F_2(n) < 0$.\n\n*Case 2: $2^{2k} \\le 3n-1 < 2^{2k+1}$.* Let $M = 2^{2k+1} - 1 \\equiv 1 \\pmod 3$. For $0 \\le a \\le M$, the binary digits of $M - a$ (with $2k+1$ digits) are the complements of those of $a$, so $s(a) + s(M-a) = 2k+1$ is odd and $(-1)^{s(a)} + (-1)^{s(M-a)} = 0$. If $a \\equiv 2$ then $M - a \\equiv 2 \\pmod 3$, and $M - a \\ne a$ since $M$ is odd. For $a \\in S$, $M - a \\in S$ exactly when $M - a \\le 3n-1$, i.e. $a \\ge M - 3n + 1$. These elements cancel in pairs, leaving\n$$F_2(n) = f\\big(S \\cap [0, M-3n]\\big) = F_2(n')$$\nfor some $n' \\ge 0$. As $3n - 1 > 2^{2k}$ (equality is impossible mod 3), $M - 3n < 2^{2k} - 1 < 3n-1$, so $n' < n$ and $F_2(n) = F_2(n') \\le 0$.\n\nThis completes the induction, and in particular $\\sum_{i=1}^n (-1)^{s(3i)} = F_0(n) > 0$. ∎"
+      }
+    ],
+    "topics": [
+      "number-theory",
+      "sequences-series"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2024-06",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2024",
+      "year": 2024,
+      "number": 6,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2024.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Determine whether there exists a function $f\\colon \\mathbb Z_{>0} \\to \\mathbb Z_{>0}$ such that for all positive integers $m$ and $n$,\n$$f(m + nf(m)) = f(n)^m + 2024! \\cdot m.$$",
+    "image": null,
+    "choices": null,
+    "answer": "No such function exists: with $r=f(1)$, $f(1+r+\\dots+r^k) = r + k\\cdot 2024!$, and a suitable $P(m,n)$ forces all terms of an arithmetic progression to be perfect $m$-th powers.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Iterate $P(1,n)$, then compare with a perfect power",
+        "body": "The answer is **no**. Suppose $f$ exists; write $K = 2024!$, $r = f(1)$, and let $P(m,n)$ denote the equation.\n\n**Values along a geometric chain.** $P(1, n)$ gives $f(1 + rn) = f(n) + K$. Let $x_k = 1 + r + \\dots + r^k$, so $x_0 = 1$ and $x_{k+1} = 1 + r x_k$. Then $f(x_{k+1}) = f(x_k) + K$, hence\n$$f(x_k) = r + kK \\qquad (k \\ge 0).$$\n\n**$r \\ne 1$.** If $r = 1$ then $x_k = k+1$ and $f(n) = 1 + (n-1)K$ for all $n$. But then $P(2,1)$ reads $f(3 + K) = 1 + 2K$, while $f(3+K) = 1 + (2+K)K$; these differ since $K > 0$. So $r \\ge 2$.\n\n**An arithmetic progression of perfect powers.** Let $N = r^2(r-1)$ and $m = x_N \\ge 3$. Then\n$$f(m) = r + r^2(r-1)K = rL, \\qquad L = 1 + r(r-1)K,$$\nand $L$ is coprime to both $r$ and $r-1$. For $j \\ge 1$,\n$$x_{N+j} - x_N = r^{N+1}\\cdot\\frac{r^j - 1}{r - 1}.$$\nIf $\\varphi(L) \\mid j$, then $L \\mid r^j - 1$ by Euler's theorem, so $L \\mid \\frac{r^j-1}{r-1}$ (as $\\gcd(L, r-1) = 1$); together with $r \\mid r^{N+1}$ this shows that\n$$n = \\frac{x_{N+j} - x_N}{f(m)}$$\nis a positive integer with $m + nf(m) = x_{N+j}$. Then $P(m,n)$ gives\n$$r + (N+j)K = f(n)^m + mK, \\quad\\text{i.e.}\\quad f(n)^m = r + (N - m)K + jK.$$\nTaking $j = t\\,\\varphi(L)$ for $t = 1, 2, 3, \\dots$, every term of the arithmetic progression $u_t = r + (N-m)K + t\\,\\varphi(L)K$ is a positive perfect $m$-th power.\n\nThis is impossible: let $D = \\varphi(L)K$. Two consecutive terms $u_t = a^m < u_{t+1} = b^m$ satisfy $D = b^m - a^m \\ge b^m - (b-1)^m \\ge b^{m-1}$ (for $m \\ge 2$, $b \\ge 1$), but $b^m = u_{t+1} \\to \\infty$, so $b^{m-1}$ eventually exceeds $D$. Contradiction.\n\n**Answer:** no such function exists. ∎"
+      }
+    ],
+    "topics": [
+      "functional-equations",
+      "number-theory"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2024-07",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2024",
+      "year": 2024,
+      "number": 7,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2024.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "An infinite sequence $a_1, a_2, a_3, \\dots$ of real numbers satisfies\n$$a_{2n-1} + a_{2n} > a_{2n+1} + a_{2n+2} \\qquad\\text{and}\\qquad a_{2n} + a_{2n+1} < a_{2n+2} + a_{2n+3}$$\nfor every positive integer $n$. Prove that there exists a real number $C$ such that $a_na_{n+1} < C$ for every positive integer $n$.",
+    "image": null,
+    "choices": null,
+    "answer": "With $d_n = (-1)^{n-1}(a_{n+2}-a_n)$ the hypotheses say $d_n$ is strictly increasing; then either the odd and even subsequences diverge to $\\pm\\infty$ in opposite directions (products eventually negative) or both converge.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Monotone differences",
+        "body": "It suffices to show that $a_na_{n+1}$ is bounded above for all large $n$ (finitely many other terms can be absorbed into $C$).\n\nLet $d_n = (-1)^{n-1}(a_{n+2} - a_n)$. The first condition is $(a_{2n+1} - a_{2n-1}) + (a_{2n+2} - a_{2n}) < 0$, i.e. $d_{2n-1} - d_{2n} < 0$. The second is $(a_{2n+2} - a_{2n}) + (a_{2n+3} - a_{2n+1}) > 0$, i.e. $-d_{2n} + d_{2n+1} > 0$. So $d_1 < d_2 < d_3 < \\cdots$. Also\n$$a_{2n+1} = a_1 + (d_1 + d_3 + \\dots + d_{2n-1}),\\qquad a_{2n} = a_2 - (d_2 + d_4 + \\dots + d_{2n-2}).$$\n\n**Case 1: some $d_k > 0$.** Then $d_i > d_k > 0$ for all $i > k$, so $a_{2n+1} \\to +\\infty$ and $a_{2n} \\to -\\infty$. Since $a_n$ and $a_{n+1}$ have indices of different parity, $a_na_{n+1} < 0$ for all large $n$.\n\n**Case 2: all $d_k \\le 0$.** Then $(a_{2n+1})$ is non-increasing and $(a_{2n})$ is non-decreasing. Moreover\n$$a_{2n} + a_{2n+1} = a_1 + a_2 + (d_1 - d_2) + (d_3 - d_4) + \\dots + (d_{2n-3} - d_{2n-2}) + d_{2n-1} \\le a_1 + a_2,$$\n$$a_{2n} + a_{2n+1} = a_1 + a_2 + d_1 + (d_3 - d_2) + \\dots + (d_{2n-1} - d_{2n-2}) \\ge a_1 + a_2 + d_1,$$\nso $a_{2n} + a_{2n+1}$ is bounded.\n- If $a_{2n+1} \\to -\\infty$, the lower bound forces $a_{2n} \\to +\\infty$; if $a_{2n} \\to +\\infty$, the upper bound forces $a_{2n+1} \\to -\\infty$. In either case consecutive terms eventually have opposite signs, so $a_na_{n+1} < 0$ for large $n$.\n- Otherwise the non-increasing sequence $(a_{2n+1})$ is bounded below and the non-decreasing $(a_{2n})$ is bounded above, so both converge. Then $a_na_{n+1}$ converges and is therefore bounded.\n\nIn all cases $a_na_{n+1}$ is bounded above, so a suitable $C$ exists. ∎"
+      }
+    ],
+    "topics": [
+      "sequences-series",
+      "inequalities",
+      "real-analysis"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2024-08",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2024",
+      "year": 2024,
+      "number": 8,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2024.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $ABC$ be a scalene triangle, and let $D$ be a point on side $BC$ satisfying $\\angle BAD = \\angle DAC$. Suppose that $X$ and $Y$ are points inside $ABC$ such that triangles $ABX$ and $ACY$ are similar and quadrilaterals $ACDX$ and $ABDY$ are cyclic. Let lines $BX$ and $CY$ meet at $S$ and lines $BY$ and $CX$ meet at $T$. Prove that lines $DS$ and $AT$ are parallel.",
+    "image": null,
+    "choices": null,
+    "answer": "$X$ lies on the circle through $B, C$ tangent to $AB$, so $X, Y$ (hence $S, T$) are isogonal conjugates; $BX, CY$ are mirror images in the perpendicular bisector of $AD$, so $SA = SD$, and $\\angle ADS = \\angle SAD = \\angle DAT$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Isogonal conjugates and a symmetric pair of lines",
+        "body": "Let $\\angle BAC = \\alpha$, and let $\\varphi = \\angle BAX = \\angle CAY$, $\\theta = \\angle ABX = \\angle ACY$ (from $\\triangle ABX \\sim \\triangle ACY$).\n\n**Step 1: $X$ lies on the circle $\\gamma_B$ through $B$ and $C$ tangent to $AB$.** Let $\\tau$ be the reflection in line $AD$ followed by the homothety at $A$ with ratio $AB/AC$. Since $AD$ bisects $\\angle A$ and $AX/AY = AB/AC$ (similar triangles), $\\tau(Y) = X$. Also $\\tau(B) = E$, the point of ray $AC$ with $AE \\cdot AC = AB^2$; by power of a point, $E$ is the second intersection of $\\gamma_B$ with line $AC$. And $\\tau(D) = F$ on $AD$ with $AF = AD \\cdot AB/AC$. Triangles $ABE$ and $ACB$ are similar ($AE/AB = AB/AC$, common angle), so $\\angle ABE = \\angle C$; the law of sines in triangles $ABF$ and $ACD$ then shows that line $BE$ meets $AD$ exactly at $F$.\n\nSince $Y$ lies on circle $(ABD)$, $X = \\tau(Y)$ lies on $\\tau(ABD) = (AEF)$; and $X$ lies on $(ACD)$. Consider the four lines $AC$, $AD$, $CD$ (= $BC$) and $EF$ (= $BE$). Their Miquel point lies on the circumcircles of the four triangles they form: $(AEF)$, $(ACD)$, $(CEB)$ and $(DFB)$. The circles $(AEF)$ and $(ACD)$ meet only at $A$ and the Miquel point, and $X \\ne A$, so $X$ is the Miquel point and lies on $(BCE) = \\gamma_B$.\n\n**Step 2: $\\theta + \\varphi = \\alpha/2$, and $X, Y$ are isogonal conjugates.** As $AB$ is tangent to $\\gamma_B$ at $B$, the tangent–chord angle gives $\\angle BCX = \\angle ABX = \\theta = \\angle ACY$, so $CX$ and $CY$ are isogonal in angle $C$; also $AX$, $AY$ are isogonal in angle $A$. Hence $Y$ is the isogonal conjugate of $X$, so $BX$ and $BY$ are isogonal in angle $B$ as well. Then $S = BX \\cap CY$ and $T = BY \\cap CX$ are also isogonal conjugates (the reflections of $BS, CS$ in the bisectors are $BT, CT$); in particular $AS$ and $AT$ are symmetric about $AD$.\n\nSince $X$ is inside the triangle, on arc $AD$ of $(ACDX)$ not containing $C$, we have $\\angle XCD = \\angle XAD = \\alpha/2 - \\varphi$. Combined with $\\angle XCB = \\theta$, this gives $\\theta + \\varphi = \\alpha/2$, so\n$$\\angle AXB = \\angle AYC = 180^\\circ - \\tfrac{\\alpha}{2}.$$\n\n**Step 3: $SA = SD$.** Use directed angles mod $180^\\circ$, and let $\\ell$ be the perpendicular bisector of $AD$ (it passes through the centers of $(ACD)$ and $(ABD)$). Let line $BX$ meet $(ACD)$ again at $C'$. Then\n$$\\measuredangle ADC' = \\measuredangle AXC' = \\measuredangle AXB = \\measuredangle CAD,$$\nbecause the interior angle $AXB$ equals $180^\\circ - \\alpha/2$ and triangle $ABX$ has the same orientation as $ABC$. Equal inscribed angles $\\measuredangle ADC' = \\measuredangle CAD$ mean that the directed arcs $AC'$ and $CD$ are equal, i.e. $C'$ is the mirror image of $C$ in $\\ell$. In the same way, if $CY$ meets $(ABD)$ again at $B'$, then $\\measuredangle ADB' = \\measuredangle AYC = \\measuredangle BAD$, so $B'$ is the mirror image of $B$ in $\\ell$.\n\nThus the reflection in $\\ell$ swaps line $BX = BC'$ with line $B'C = CY$, so it fixes their intersection $S$. Hence $S \\in \\ell$ and $SA = SD$.\n\n**Step 4: conclusion.** From $SA = SD$, $\\measuredangle(AS, AD) = \\measuredangle(DA, DS)$. From Step 2, $AS$ and $AT$ are symmetric about $AD$, so $\\measuredangle(AD, AT) = \\measuredangle(AS, AD)$. Therefore $\\measuredangle(AD, AT) = \\measuredangle(AD, DS)$, i.e. $DS \\parallel AT$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2024-09",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2024",
+      "year": 2024,
+      "number": 9,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2024.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $n \\ge 2$ be a fixed integer. The cells of an $n \\times n$ table are filled with the integers from $1$ to $n^2$ with each number appearing exactly once. Let $N$ be the number of unordered quadruples of cells on this board which form an axis-aligned rectangle, with the two smaller integers being on opposite vertices of this rectangle. Find the largest possible value of $N$.",
+    "image": null,
+    "choices": null,
+    "answer": "$N_{\\max} = \\dfrac{n^2(n^2-1)}{12}$ (count “elbows” $a<b>c$; use $f g \\le \\frac{f^2+g^2}{2}$; equality from a Latin square).",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Counting elbows",
+        "body": "The answer is $\\dfrac{n^2(n^2-1)}{12}$. Call a rectangle *good* if its two smallest entries are at opposite corners.\n\n**Elbows.** An *elbow* is a triple of cells $(a, b, c)$ with $a, b$ in the same row, $b, c$ in the same column, $a \\ne b \\ne c$, and the entry of $b$ larger than those of $a$ and $c$. Each elbow lies in exactly one rectangle (the one with corners $a, b, c$), and inside a rectangle an elbow is just a corner larger than both of its neighbouring corners.\n\nIn a good rectangle, both larger corners are adjacent only to the two smaller corners, so it contains exactly $2$ elbows. Otherwise, label the corners cyclically $v_1v_2v_3v_4$ with $v_1, v_2$ the two smallest; then $v_1, v_2$ are not elbows, the larger of $v_3, v_4$ is one, and the smaller of $v_3, v_4$ is not (it is adjacent to the larger). So a non-good rectangle has exactly $1$ elbow. There are $\\binom n2^2$ rectangles, hence the number of elbows is\n$$E = \\binom{n}{2}^2 + N.$$\n\n**Upper bound for $E$.** For a cell $c$, let $f(c)$ (resp. $g(c)$) be the number of cells in its row (resp. column) with smaller entries. The number of elbows centred at $c$ is $f(c)g(c)$, so by AM–GM\n$$E = \\sum_c f(c)g(c) \\le \\sum_c \\frac{f(c)^2 + g(c)^2}{2}.$$\nIn each row $f$ takes the values $0, 1, \\dots, n-1$ once each, and likewise $g$ in each column, so\n$$E \\le \\frac12\\cdot 2n\\,(0^2 + 1^2 + \\dots + (n-1)^2) = \\frac{n^2(n-1)(2n-1)}{6}.$$\nTherefore\n$$N \\le \\frac{n^2(n-1)(2n-1)}{6} - \\frac{n^2(n-1)^2}{4} = \\frac{n^2(n-1)\\big(2(2n-1) - 3(n-1)\\big)}{12} = \\frac{n^2(n^2-1)}{12}.$$\n\n**Construction.** Equality needs $f(c) = g(c)$ for every cell. Take a Latin square with symbols $0, \\dots, n-1$ (e.g. symbol $(i+j) \\bmod n$ in cell $(i,j)$) and replace the $n$ copies of symbol $k$ by the numbers $kn+1, \\dots, kn+n$ in any order. In every row and column the cell with symbol $k$ has exactly $k$ smaller entries, so $f(c) = g(c) = k$, and equality holds throughout.\n\n**Answer:** $N_{\\max} = \\dfrac{n^2(n^2-1)}{12}$. ∎"
+      }
+    ],
+    "topics": [
+      "counting",
+      "inequalities"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  }
+]

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useApp } from '../state'
 import { navigate } from '../router'
-import { DEFAULT_GRADE, GRADES, gradeName, profileGrade, type Grade } from '../types'
+import { DEFAULT_GRADE, GRADES, SUBJECTS, gradeName, profileGrade, subjectName, type Grade, type Subject } from '../types'
+import { subjectGradeCounts } from '../lib/banks'
 
 export const AVATARS = ['🦘', '🦉', '🐼', '🦊', '🐯', '🐙', '🦄', '🐢', '🚀', '⭐', '🧠', '🎯']
 
@@ -35,14 +36,38 @@ export function GradeSelect({
 }
 
 export function GradeChip({ label = 'Practising at' }: { label?: string }) {
-  const { profile, grade, index, data, updateProfile } = useApp()
+  const { profile, grade, subject, index, data, updateProfile } = useApp()
+  const subjects = SUBJECTS.filter((sj) => Object.keys(subjectGradeCounts(index, sj)).length)
+  const busy = !!data.examInProgress
+  const pickSubject = (sj: Subject) => {
+    if (!profile) return
+    const counts = subjectGradeCounts(index, sj)
+    const ok = GRADES.filter((g) => counts[String(g)])
+    const g = counts[String(grade)] || !ok.length ? grade : ok.reduce((a, b) => (Math.abs(b - grade) < Math.abs(a - grade) ? b : a))
+    updateProfile(profile.id, { subject: sj, grade: g })
+  }
   return (
     <label className="grade-chip">
       <span className="muted">{label}</span>
+      {subjects.length > 1 && (
+        <select
+          className="grade-select"
+          value={subject}
+          disabled={busy}
+          title={busy ? 'Finish the exam in progress before changing subject' : 'Subject'}
+          onChange={(e) => pickSubject(e.target.value as Subject)}
+        >
+          {subjects.map((sj) => (
+            <option key={sj} value={sj}>
+              {subjectName(sj)}
+            </option>
+          ))}
+        </select>
+      )}
       <GradeSelect
         value={grade}
-        counts={index.gradeCounts}
-        disabled={!!data.examInProgress}
+        counts={subjectGradeCounts(index, subject)}
+        disabled={busy}
         onChange={(v) => profile && updateProfile(profile.id, { grade: v })}
       />
     </label>
@@ -85,7 +110,7 @@ export function ProfileForm({
         ))}
       </div>
       <label className="inline-field">
-        Grade: <GradeSelect value={grade} onChange={setGrade} counts={index.gradeCounts} />
+        Grade: <GradeSelect value={grade} onChange={setGrade} counts={subjectGradeCounts(index, 'math')} />
       </label>
       <div className="row">
         <button className="btn primary" type="submit" disabled={!name.trim()}>

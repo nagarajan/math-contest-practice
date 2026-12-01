@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { profileGrade, type Grade, type Profile, type ProfileData, type Settings } from './types'
+import { profileGrade, profileSubject, type Grade, type Profile, type ProfileData, type Settings, type Subject } from './types'
 import { loadGrade, type BankIndex, type LoadedBanks } from './lib/banks'
 import {
   deleteData,
@@ -24,6 +24,7 @@ interface AppState {
   profiles: Profile[]
   profile: Profile | null
   grade: Grade
+  subject: Subject
   data: ProfileData
   settings: Settings
   setSettings: (s: Settings) => void
@@ -57,6 +58,7 @@ export function AppProvider({ index, children }: { index: BankIndex; children: R
 
   const profile = profiles.find((p) => p.id === activeId) ?? null
   const grade = profileGrade(profile)
+  const subject = profileSubject(profile)
 
   useEffect(() => {
     saveActiveProfileId(activeId)
@@ -66,13 +68,13 @@ export function AppProvider({ index, children }: { index: BankIndex; children: R
   useEffect(() => {
     let live = true
     setLoadError(null)
-    loadGrade(index, grade)
+    loadGrade(index, grade, subject)
       .then((b) => live && setBanks(b))
       .catch((e) => live && setLoadError(String(e)))
     return () => {
       live = false
     }
-  }, [index, grade])
+  }, [index, grade, subject])
 
   const updateData = useCallback(
     (fn: (d: ProfileData) => ProfileData) => {
@@ -92,13 +94,14 @@ export function AppProvider({ index, children }: { index: BankIndex; children: R
 
   const value = useMemo<AppState | null>(
     () =>
-      banks && banks.grade === grade
+      banks && banks.grade === grade && banks.subject === subject
         ? {
             index,
             banks,
             profiles,
             profile,
             grade,
+            subject,
             data,
             settings,
             setSettings,
@@ -138,7 +141,7 @@ export function AppProvider({ index, children }: { index: BankIndex; children: R
             },
           }
         : null,
-    [index, banks, grade, profiles, profile, data, settings, setSettings, updateData, activeId],
+    [index, banks, grade, subject, profiles, profile, data, settings, setSettings, updateData, activeId],
   )
 
   if (loadError) return <div className="loading">Could not load the questions: {loadError}</div>

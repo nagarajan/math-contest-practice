@@ -1,0 +1,336 @@
+[
+  {
+    "id": "irmo-2019-01",
+    "bank": "irmo",
+    "source": {
+      "contest": "Irish Mathematical Olympiad",
+      "paper": "Paper 1 (11 May 2019)",
+      "year": 2019,
+      "number": 1,
+      "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+    },
+    "grade": "9-12",
+    "points": null,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Define the *quasi-primes* as follows.\n\n- The first quasi-prime is $q_1 = 2$\n- For $n \\ge 2$, the $n^{\\text{th}}$ quasi-prime $q_n$ is the smallest integer greater than $q_{n-1}$ and not of the form $q_iq_j$ for some $1 \\le i \\le j \\le n-1$.\n\nDetermine, with proof, whether or not $1000$ is a quasi-prime.",
+    "image": null,
+    "choices": null,
+    "answer": "$1000$ is **not** a quasi-prime: an integer $m\\ge2$ is a quasi-prime iff it is not a product of two quasi-primes, and $1000=8\\cdot125$ with $8$ and $125$ quasi-primes.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Characterise the quasi-primes",
+        "body": "**Lemma.** An integer $m\\ge 2$ is a quasi-prime if and only if $m$ is not the product of two quasi-primes.\n\n*Proof.* The sequence $q_1<q_2<\\cdots$ is strictly increasing and infinite (at each step only finitely many integers are excluded), and every quasi-prime is at least $2$.\n\n- Suppose $m=q_n$ and $m=q_iq_j$ with $q_i\\le q_j$ quasi-primes. Both factors are at least $2$, so $q_i,q_j<q_n$, hence $i\\le j\\le n-1$. This contradicts the definition of $q_n$.\n- Suppose $m\\ge2$ is not a product of two quasi-primes but is not a quasi-prime. Then $m\\ne 2=q_1$, so $m>2$ and there is an $n\\ge2$ with $q_{n-1}<m<q_n$. But $m$ is an integer greater than $q_{n-1}$ and not of the form $q_iq_j$ with $i\\le j\\le n-1$, and $m<q_n$; this contradicts the minimality of $q_n$. $\\square$\n\n**Small cases.**\n- $2$ and $5$ are quasi-primes: a prime is not a product of two integers that are at least $2$.\n- $4=2\\cdot2$ is not a quasi-prime.\n- $8$: its only factorisation into two factors $\\ge2$ is $2\\cdot4$, and $4$ is not a quasi-prime. So $8$ is a quasi-prime.\n- $25=5\\cdot5$ is not a quasi-prime.\n- $125$: its only factorisation into two factors $\\ge2$ is $5\\cdot25$, and $25$ is not a quasi-prime. So $125$ is a quasi-prime.\n\n**Conclusion.** $1000=8\\cdot125$ is a product of two quasi-primes, so by the lemma $1000$ is **not** a quasi-prime. ∎"
+      }
+    ],
+    "topics": [
+      "number-theory",
+      "sequences-series"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "irmo-2019-02",
+    "bank": "irmo",
+    "source": {
+      "contest": "Irish Mathematical Olympiad",
+      "paper": "Paper 1 (11 May 2019)",
+      "year": 2019,
+      "number": 2,
+      "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+    },
+    "grade": "9-12",
+    "points": null,
+    "timeMinutes": null,
+    "type": "numeric",
+    "prompt": "Jenny is going to attend a sports camp for 7 days. Each day, she will play exactly one of three sports: hockey, tennis or camogie. The only restriction is that in any period of 4 consecutive days, she must play all three sports.\n\nFind, with proof, the number of possible sports schedules for Jenny's week.",
+    "image": null,
+    "choices": null,
+    "answer": "240",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Track the last three days",
+        "body": "Call a schedule of $n\\ge4$ days *valid* if every 4 consecutive days contain all three sports.\n\n**The last three days.** In a valid schedule the last three days cannot all be the same sport (the last 4 days would then contain at most two sports). So the last three days are of one of three kinds, written with distinct sports $x,y,z$:\n- $D$: all distinct, $xyz$;\n- $R$: the first of the three days is repeated among them, $xxy$ or $xyx$;\n- $U$: the first of the three days is unique and the other two agree, $yxx$.\n\n**Adding a day.** A day $w$ may be appended exactly when the new last 4 days contain all three sports.\n- From $xyz$ (kind $D$) any $w$ works: $w=x$ gives $yzx$ (kind $D$), $w=y$ gives $yzy$ (kind $R$), $w=z$ gives $yzz$ (kind $U$).\n- From kind $R$ or $U$, $w$ must be the missing sport $z$: $xxy\\to xyz$ and $xyx\\to yxz$ (kind $D$); $yxx\\to xxz$ (kind $R$).\n\nSo if $d_n,r_n,u_n$ count valid $n$-day schedules of each kind,\n$$d_{n+1}=d_n+r_n,\\qquad r_{n+1}=d_n+u_n,\\qquad u_{n+1}=d_n.$$\n\n**Four days.** Choosing the last three days of kind $D$ ($6$ ways) leaves the first day free ($3$ ways): $d_4=18$. For kind $R$ there are $3\\cdot2\\cdot2=12$ triples and for kind $U$ there are $6$; in both cases the first day must be the missing sport, so $r_4=12$, $u_4=6$. (Check: $18+12+6=36=3^4-3\\cdot2^4+3$.)\n\n**Iterate.**\n\n| $n$ | $d_n$ | $r_n$ | $u_n$ | total |\n|---|---|---|---|---|\n| 4 | 18 | 12 | 6 | 36 |\n| 5 | 30 | 24 | 18 | 72 |\n| 6 | 54 | 48 | 30 | 132 |\n| 7 | 102 | 84 | 54 | 240 |\n\n**Answer: 240** ∎"
+      }
+    ],
+    "topics": [
+      "counting"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "irmo-2019-03",
+    "bank": "irmo",
+    "source": {
+      "contest": "Irish Mathematical Olympiad",
+      "paper": "Paper 1 (11 May 2019)",
+      "year": 2019,
+      "number": 3,
+      "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+    },
+    "grade": "9-12",
+    "points": null,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "A quadrilateral $ABCD$ is such that the sides $AB$ and $DC$ are parallel, and $|BC| = |AB| + |CD|$. Prove that the angle bisectors of the angles $\\angle ABC$ and $\\angle BCD$ intersect at right angles on the side AD.",
+    "image": null,
+    "choices": null,
+    "answer": "Take $E$ on $BC$ with $BE=BA$, so $EC=CD$; the bisectors are the perpendicular bisectors of $AE$ and $ED$, and $\\angle AED=90^\\circ$, so they meet at the circumcentre of right triangle $AED$, the midpoint of $AD$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Split BC",
+        "body": "Let $\\angle ABC=2\\beta$ and $\\angle BCD=2\\gamma$. Since $AB\\parallel DC$ and $B,C$ are consecutive vertices, these are co-interior angles: $2\\beta+2\\gamma=180^\\circ$, so $\\beta+\\gamma=90^\\circ$.\n\n**Right angle.** The two bisectors make angles $\\beta$ and $\\gamma$ with $BC$ on the same side, so with $BC$ they form a triangle whose third angle is $180^\\circ-\\beta-\\gamma=90^\\circ$. Hence they meet, at a point $O$, at right angles.\n\n**The point $E$.** Since $|BC|=|AB|+|CD|>|AB|$, there is a point $E$ strictly between $B$ and $C$ with $|BE|=|AB|$; then $|EC|=|CD|$.\n\n- Triangle $ABE$ is isosceles with apex $B$, so the bisector of $\\angle ABC$ is the perpendicular bisector of $AE$, and $\\angle BEA=90^\\circ-\\beta$.\n- Triangle $DCE$ is isosceles with apex $C$, so the bisector of $\\angle BCD$ is the perpendicular bisector of $DE$, and $\\angle CED=90^\\circ-\\gamma$.\n\nThus $O$, lying on both perpendicular bisectors, is the circumcentre of triangle $AED$.\n\n**Angle at $E$.** As $B,E,C$ are collinear,\n$$\\angle AED=180^\\circ-(90^\\circ-\\beta)-(90^\\circ-\\gamma)=\\beta+\\gamma=90^\\circ.$$\nThe circumcentre of a right triangle is the midpoint of its hypotenuse, so $O$ is the midpoint of $AD$.\n\nHence the two bisectors meet at right angles at the midpoint of side $AD$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "irmo-2019-04",
+    "bank": "irmo",
+    "source": {
+      "contest": "Irish Mathematical Olympiad",
+      "paper": "Paper 1 (11 May 2019)",
+      "year": 2019,
+      "number": 4,
+      "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+    },
+    "grade": "9-12",
+    "points": null,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Find the set of all quadruplets $(x, y, z, w)$ of non-zero real numbers which satisfy\n$$1 + \\frac{1}{x} + \\frac{2(x + 1)}{xy} + \\frac{3(x + 1)(y + 2)}{xyz} + \\frac{4(x + 1)(y + 2)(z + 3)}{xyzw} = 0.$$",
+    "image": null,
+    "choices": null,
+    "answer": "All quadruples of non-zero reals with $x=-1$ or $y=-2$ or $z=-3$ or $w=-4$; the left side equals $\\frac{(x+1)(y+2)(z+3)(w+4)}{xyzw}$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Telescoping factorisation",
+        "body": "Combine the terms from the left:\n$$1+\\frac1x=\\frac{x+1}{x},$$\n$$\\frac{x+1}{x}+\\frac{2(x+1)}{xy}=\\frac{(x+1)(y+2)}{xy},$$\n$$\\frac{(x+1)(y+2)}{xy}+\\frac{3(x+1)(y+2)}{xyz}=\\frac{(x+1)(y+2)(z+3)}{xyz},$$\n$$\\frac{(x+1)(y+2)(z+3)}{xyz}+\\frac{4(x+1)(y+2)(z+3)}{xyzw}=\\frac{(x+1)(y+2)(z+3)(w+4)}{xyzw}.$$\nSo the equation is equivalent (for non-zero $x,y,z,w$) to\n$$(x+1)(y+2)(z+3)(w+4)=0.$$\n\n**Answer:** the set of all $(x,y,z,w)$ of non-zero real numbers with $x=-1$ or $y=-2$ or $z=-3$ or $w=-4$. ∎"
+      }
+    ],
+    "topics": [
+      "algebra"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "irmo-2019-05",
+    "bank": "irmo",
+    "source": {
+      "contest": "Irish Mathematical Olympiad",
+      "paper": "Paper 1 (11 May 2019)",
+      "year": 2019,
+      "number": 5,
+      "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+    },
+    "grade": "9-12",
+    "points": null,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $M$ be a point on the side $BC$ of triangle $ABC$ and let $P$ and $Q$ denote the circumcentres of triangles $ABM$ and $ACM$ respectively. Let $L$ denote the point of intersection of the extended lines $BP$ and $CQ$ and let $K$ denote the reflection of $L$ through the line $PQ$.\n\nProve that $M$, $P$, $Q$ and $K$ all lie on the same circle.\n\n[*We say that $K$ is the reflection of $L$ through the line $PQ$ if $PQ$ is the perpendicular bisector of the segment $KL$*]",
+    "image": null,
+    "choices": null,
+    "answer": "$PQ$ is the perpendicular bisector of $AM$, so reflecting in $PQ$ reduces the claim to $A,P,Q,L$ concyclic; directed angles give $\\measuredangle PLQ=\\measuredangle BAC=\\measuredangle PAQ$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Reflect and chase directed angles",
+        "body": "We use directed angles $\\measuredangle(\\ell,m)$ between lines, taken modulo $180^\\circ$, and write $\\measuredangle XYZ=\\measuredangle(YX,YZ)$.\n\n**Reduction.** $P$ and $Q$ are both equidistant from $A$ and $M$ (the circles $ABM$ and $ACM$ both pass through $A$ and $M$), so $PQ$ is the perpendicular bisector of $AM$. The reflection in $PQ$ therefore fixes $P$ and $Q$, swaps $A$ and $M$, and swaps $L$ and $K$. Since a reflection maps circles to circles, it suffices to prove that $A,P,Q,L$ are concyclic, i.e. $\\measuredangle PLQ=\\measuredangle PAQ$.\n\n**Lemma.** If $O$ is the circumcentre of triangle $XYZ$, then $\\measuredangle OXY=90^\\circ+\\measuredangle XZY$.\n\n*Proof.* Let $t$ be the tangent at $X$. By the tangent–chord theorem $\\measuredangle(t,XY)=\\measuredangle XZY$, and $XO\\perp t$, so $\\measuredangle(XO,XY)=\\measuredangle(XO,t)+\\measuredangle(t,XY)=90^\\circ+\\measuredangle XZY$. $\\square$\n\n**The angle at $L$.** Since $B,M,C$ lie on one line, the lemma gives\n$$\\measuredangle PBC=\\measuredangle PBM=90^\\circ+\\measuredangle BAM,\\qquad \\measuredangle QCB=\\measuredangle QCM=90^\\circ+\\measuredangle CAM.$$\nHence\n$$\\measuredangle PLQ=\\measuredangle(BP,CQ)=\\measuredangle PBC-\\measuredangle QCB=\\measuredangle BAM-\\measuredangle CAM=\\measuredangle BAM+\\measuredangle MAC=\\measuredangle BAC.$$\n\n**The angle at $A$.** By the lemma again,\n$$\\measuredangle PAM=90^\\circ+\\measuredangle ABM=90^\\circ+\\measuredangle ABC,\\qquad \\measuredangle QAM=90^\\circ+\\measuredangle ACM=90^\\circ+\\measuredangle ACB.$$\nHence\n$$\\measuredangle PAQ=\\measuredangle PAM-\\measuredangle QAM=\\measuredangle ABC-\\measuredangle ACB=\\measuredangle(BA,BC)+\\measuredangle(CB,CA)=\\measuredangle(BA,CA)=\\measuredangle BAC.$$\n\n**Conclusion.** $\\measuredangle PLQ=\\measuredangle BAC=\\measuredangle PAQ$, so $A,P,Q,L$ lie on a circle. Reflecting in $PQ$, the points $M,P,Q,K$ lie on a circle. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "irmo-2019-06",
+    "bank": "irmo",
+    "source": {
+      "contest": "Irish Mathematical Olympiad",
+      "paper": "Paper 2 (11 May 2019)",
+      "year": 2019,
+      "number": 6,
+      "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+    },
+    "grade": "9-12",
+    "points": null,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "The number 2019 has the following nice properties:\n\n(a) It is the sum of the fourth powers of five distinct positive integers.\n\n(b) It is the sum of six consecutive positive integers.\n\nIn fact,\n$$2019 = 1^4 + 2^4 + 3^4 + 5^4 + 6^4. \\qquad (1)$$\n$$2019 = 334 + 335 + 336 + 337 + 338 + 339. \\qquad (2)$$\nProve that 2019 is the smallest number that satisfies **both** (a) and (b).\n\n(You may assume that (1) and (2) are correct!)",
+    "image": null,
+    "choices": null,
+    "answer": "Property (b) forces $N=6n+15\\equiv3\\pmod 6$; any sum of five distinct fourth powers that is at most $2019$ uses five of $1^4,\\dots,6^4$, and the only such sums below $2019$ are $979$ and $1650$, neither $\\equiv3\\pmod6$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "List the small sums of fourth powers",
+        "body": "**Property (b).** Six consecutive positive integers $n,n+1,\\dots,n+5$ sum to $6n+15$. So a number with property (b) is odd and divisible by $3$.\n\n**Property (a) for numbers at most $2019$.** The fourth powers are $1,16,81,256,625,1296,2401,\\dots$ If one of the five integers is at least $7$, the sum is at least\n$$7^4+1^4+2^4+3^4+4^4=2401+354>2019.$$\nSo a number $N\\le2019$ with property (a) is a sum of five of the six numbers $1,16,81,256,625,1296$, whose total is $2275$. Leaving out one of them gives\n$$2275-1296=979,\\quad 2275-625=1650,\\quad 2275-256=2019,\\quad 2275-81=2194,\\quad 2275-16=2259,\\quad 2275-1=2274.$$\nThe only values below $2019$ are $979$ and $1650$.\n\n**Conclusion.** $979$ is not divisible by $3$ (its digit sum is $25$) and $1650$ is even, so neither has property (b). Hence no number smaller than $2019$ has both properties, while $2019$ has both by (1) and (2). ∎"
+      }
+    ],
+    "topics": [
+      "number-theory"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "irmo-2019-07",
+    "bank": "irmo",
+    "source": {
+      "contest": "Irish Mathematical Olympiad",
+      "paper": "Paper 2 (11 May 2019)",
+      "year": 2019,
+      "number": 7,
+      "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+    },
+    "grade": "9-12",
+    "points": null,
+    "timeMinutes": null,
+    "type": "numeric",
+    "prompt": "Three non-zero real numbers $a$, $b$, $c$ satisfy $a + b + c = 0$ and $a^4 + b^4 + c^4 = 128$. Determine all possible values of $ab + bc + ca$.",
+    "image": null,
+    "choices": null,
+    "answer": "-8",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Symmetric functions",
+        "body": "Let $p=ab+bc+ca$.\n\nFrom $a+b+c=0$: $a^2+b^2+c^2=(a+b+c)^2-2p=-2p$.\n\nAlso\n$$a^2b^2+b^2c^2+c^2a^2=(ab+bc+ca)^2-2abc(a+b+c)=p^2.$$\nTherefore\n$$a^4+b^4+c^4=(a^2+b^2+c^2)^2-2(a^2b^2+b^2c^2+c^2a^2)=4p^2-2p^2=2p^2.$$\nSo $2p^2=128$, $p=\\pm8$. Since $a^2+b^2+c^2=-2p>0$, we get $p=-8$.\n\n**The value is attained.** Take $a=b=t$, $c=-2t$ with $t=\\sqrt{8/3}$. These are non-zero, sum to $0$, and\n$$a^4+b^4+c^4=18t^4=18\\cdot\\frac{64}{9}=128,\\qquad ab+bc+ca=t^2-2t^2-2t^2=-3t^2=-8.$$\n\n**Answer: $-8$** ∎"
+      }
+    ],
+    "topics": [
+      "algebra",
+      "polynomials"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "irmo-2019-08",
+    "bank": "irmo",
+    "source": {
+      "contest": "Irish Mathematical Olympiad",
+      "paper": "Paper 2 (11 May 2019)",
+      "year": 2019,
+      "number": 8,
+      "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+    },
+    "grade": "9-12",
+    "points": null,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Consider a point $G$ in the interior of a parallelogram $ABCD$. A circle $\\Gamma$ through $A$ and $G$ intersects the sides $AB$ and $AD$ for the second time at the points $E$ and $F$ respectively. The line $FG$ extended intersects the side $BC$ at $H$ and the line $EG$ extended intersects the side $CD$ at $I$. The circumcircle of triangle $HGI$ intersects the circle $\\Gamma$ for the second time at $M \\ne G$. Prove that $M$ lies on the diagonal $AC$.",
+    "image": null,
+    "choices": null,
+    "answer": "First $C$ lies on circle $HGI$, since $\\measuredangle HGI=\\measuredangle FGE=\\measuredangle FAE=\\measuredangle HCI$; then $\\measuredangle AMC=\\measuredangle AMG+\\measuredangle GMC=\\measuredangle(AB,EI)+\\measuredangle(EI,CD)=0$ because $AB\\parallel CD$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Directed angles",
+        "body": "We use directed angles between lines, modulo $180^\\circ$; $\\measuredangle XYZ=\\measuredangle(YX,YZ)$. Four points $W,X,Y,Z$ are concyclic iff $\\measuredangle WXZ=\\measuredangle WYZ$.\n\n**Step 1: $C$ lies on the circle $HGI$.** The lines $GH$ and $GF$ coincide, as do $GI$ and $GE$. Since $A,E,G,F$ lie on $\\Gamma$,\n$$\\measuredangle HGI=\\measuredangle FGE=\\measuredangle FAE=\\measuredangle(AD,AB).$$\nIn the parallelogram $AD\\parallel BC$ and $AB\\parallel CD$, and $H\\in BC$, $I\\in CD$, so\n$$\\measuredangle(AD,AB)=\\measuredangle(CB,CD)=\\measuredangle HCI.$$\nThus $\\measuredangle HGI=\\measuredangle HCI$ and $H,G,I,C$ are concyclic. So the circumcircle of $HGI$ passes through $C$, and $M$ lies on it.\n\n**Step 2: $M$ lies on $AC$.** Since $A,E,G,M$ lie on $\\Gamma$ and the line $EG$ is the line $EI$,\n$$\\measuredangle AMG=\\measuredangle AEG=\\measuredangle(AB,EI).$$\nSince $G,I,C,M$ lie on one circle,\n$$\\measuredangle GMC=\\measuredangle GIC=\\measuredangle(EI,CD).$$\nAdding,\n$$\\measuredangle AMC=\\measuredangle(AB,EI)+\\measuredangle(EI,CD)=\\measuredangle(AB,CD)=0^\\circ,$$\nbecause $AB\\parallel CD$. So the lines $MA$ and $MC$ coincide, i.e. $A$, $M$, $C$ are collinear, and $M$ lies on the diagonal $AC$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "irmo-2019-09",
+    "bank": "irmo",
+    "source": {
+      "contest": "Irish Mathematical Olympiad",
+      "paper": "Paper 2 (11 May 2019)",
+      "year": 2019,
+      "number": 9,
+      "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+    },
+    "grade": "9-12",
+    "points": null,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Suppose $x$, $y$, $z$ are real numbers such that $x^2 + y^2 + z^2 + 2xyz = 1$. Prove that $8xyz \\le 1$, with equality if and only if $(x, y, z)$ is one of the following:\n$$\\left(\\frac12,\\frac12,\\frac12\\right)\\ \\left(-\\frac12,-\\frac12,\\frac12\\right)\\ \\left(-\\frac12,\\frac12,-\\frac12\\right)\\ \\left(\\frac12,-\\frac12,-\\frac12\\right).$$",
+    "image": null,
+    "choices": null,
+    "answer": "If $xyz\\le0$ it is trivial; otherwise AM–GM gives $1\\ge3t^2+2t^3$ with $t=\\sqrt[3]{xyz}>0$, and $2t^3+3t^2$ is increasing with value $1$ at $t=\\tfrac12$, so $xyz\\le\\tfrac18$; equality needs $x^2=y^2=z^2=\\tfrac14$ with $xyz>0$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "AM–GM on the squares",
+        "body": "**Case $xyz\\le0$.** Then $8xyz\\le0<1$, and equality cannot hold.\n\n**Case $xyz>0$.** Let $t=\\sqrt[3]{xyz}>0$. By AM–GM on $x^2,y^2,z^2$,\n$$x^2+y^2+z^2\\ge3\\sqrt[3]{x^2y^2z^2}=3t^2,$$\nso\n$$1=x^2+y^2+z^2+2xyz\\ge3t^2+2t^3.$$\nThe function $f(t)=2t^3+3t^2$ is strictly increasing for $t>0$ and $f\\!\\left(\\tfrac12\\right)=\\tfrac14+\\tfrac34=1$. Hence $f(t)\\le1$ forces $t\\le\\tfrac12$, i.e. $xyz\\le\\tfrac18$, so $8xyz\\le1$.\n\n**Equality.** $8xyz=1$ requires $xyz>0$, $t=\\tfrac12$ and equality in AM–GM, i.e. $x^2=y^2=z^2=\\tfrac14$. So $|x|=|y|=|z|=\\tfrac12$, and $xyz>0$ means an even number of them are negative: exactly the four listed triples.\n\nConversely each listed triple satisfies $x^2+y^2+z^2+2xyz=\\tfrac34+2\\cdot\\tfrac18=1$ and $8xyz=1$. ∎"
+      }
+    ],
+    "topics": [
+      "inequalities",
+      "algebra"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "irmo-2019-10",
+    "bank": "irmo",
+    "source": {
+      "contest": "Irish Mathematical Olympiad",
+      "paper": "Paper 2 (11 May 2019)",
+      "year": 2019,
+      "number": 10,
+      "url": "https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf"
+    },
+    "grade": "9-12",
+    "points": null,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "*Island Hopping Holidays* offer short holidays to 64 islands, labeled Island $i$, $1 \\le i \\le 64$. A guest chooses any Island $a$ for the first night of the holiday, moves to Island $b$ for the second night, and finally moves to Island $c$ for the third night. Due to the limited number of boats, we must have $b \\in T_a$ and $c \\in T_b$, where the sets $T_i$ are chosen so that\n\n(a) each $T_i$ is non-empty, and $i \\notin T_i$,\n\n(b) $\\sum_{i=1}^{64} |T_i| = 128$, where $|T_i|$ is the number of elements of $T_i$.\n\nExhibit a choice of sets $T_i$ giving at least $63 \\cdot 64 + 6 = 4038$ possible holidays.\n\nNote that $c = a$ is allowed, and holiday choices $(a, b, c)$ and $(a', b', c')$ are considered distinct if $a \\ne a'$ or $b \\ne b'$ or $c \\ne c'$.",
+    "image": null,
+    "choices": null,
+    "answer": "$T_1=\\{2,\\dots,64\\}$, $T_2=\\{1,3\\}$, $T_3=\\{1,2\\}$, $T_i=\\{1\\}$ for $4\\le i\\le64$; the number of holidays is $\\sum_b(\\#\\{a:b\\in T_a\\})\\cdot|T_b|=63\\cdot63+2\\cdot2+2\\cdot2+61=4038$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "A hub island",
+        "body": "**Counting holidays.** For a fixed middle island $b$, the first island $a$ can be any island with $b\\in T_a$, and $c$ any element of $T_b$. Writing $d_b=\\#\\{a: b\\in T_a\\}$, the number of holidays is\n$$\\sum_{b=1}^{64} d_b\\,|T_b|.$$\n\n**The choice.**\n$$T_1=\\{2,3,\\dots,64\\},\\qquad T_2=\\{1,3\\},\\qquad T_3=\\{1,2\\},\\qquad T_i=\\{1\\}\\ (4\\le i\\le 64).$$\nEach set is non-empty and $i\\notin T_i$. The sizes add up to $63+2+2+61\\cdot1=128$.\n\n**The count.**\n- $b=1$: every island $a\\ge2$ has $1\\in T_a$, so $d_1=63$, and $|T_1|=63$: $63\\cdot63=3969$ holidays.\n- $b=2$: $2\\in T_1$ and $2\\in T_3$, so $d_2=2$, $|T_2|=2$: $4$ holidays.\n- $b=3$: $3\\in T_1$ and $3\\in T_2$, so $d_3=2$, $|T_3|=2$: $4$ holidays.\n- $4\\le b\\le64$: only $T_1$ contains $b$, so $d_b=1$ and $|T_b|=1$: $61$ holidays in total.\n\nAltogether $3969+4+4+61=4038=63\\cdot64+6$ holidays. ∎"
+      }
+    ],
+    "topics": [
+      "counting",
+      "graph-theory"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  }
+]

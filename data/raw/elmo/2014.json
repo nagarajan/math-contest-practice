@@ -1,0 +1,206 @@
+[
+  {
+    "id": "elmo-2014-01",
+    "bank": "elmo",
+    "source": {
+      "contest": "ELMO",
+      "paper": "Day 1",
+      "year": 2014,
+      "number": 1,
+      "url": null
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Find all triples $(f,g,h)$ of injective functions from the set of real numbers to itself satisfying\n$$\\begin{aligned}f(x+f(y))&=g(x)+h(y)\\\\ g(x+g(y))&=h(x)+f(y)\\\\ h(x+h(y))&=f(x)+g(y)\\end{aligned}$$\nfor all real numbers $x$ and $y$. (We say a function $F$ is *injective* if $F(a)\\ne F(b)$ for any distinct real numbers $a$ and $b$.)",
+    "image": null,
+    "choices": null,
+    "answer": "$f(x)=g(x)=h(x)=x+C$ for an arbitrary real constant $C$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Make the first equation symmetric",
+        "body": "Let $a=f(0)$, $b=g(0)$, $c=h(0)$. Putting $y=0$ in the second equation gives $g(u+b)=h(u)+a$ for all $u$. Now put $x=u+b$, $y=v$ in the first equation:\n$$f(u+b+f(v))=g(u+b)+h(v)=h(u)+h(v)+a.$$\nThe right side is symmetric in $u,v$, so $f(u+b+f(v))=f(v+b+f(u))$, and by injectivity $u+f(v)=v+f(u)$. Hence $f(u)-u$ is constant: $f(x)=x+a$.\n\nThe system is unchanged by the cyclic substitution $f\\to g\\to h\\to f$, so in the same way $g(x)=x+b$ and $h(x)=x+c$. Substituting into the three equations gives $2a=b+c$, $2b=c+a$, $2c=a+b$. Subtracting the first two, $2a-2b=b-a$, so $a=b$, and then $c=a$.\n\nConversely, $f=g=h=x+C$ are injective and satisfy each equation, as both sides equal $x+y+2C$.\n\n**Answer: $f(x)=g(x)=h(x)=x+C$, $C\\in\\mathbb R$.** ∎"
+      }
+    ],
+    "topics": [
+      "functional-equations"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "elmo-2014-02",
+    "bank": "elmo",
+    "source": {
+      "contest": "ELMO",
+      "paper": "Day 1",
+      "year": 2014,
+      "number": 2,
+      "url": null
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Define a *beautiful number* to be an integer of the form $a^n$, where $a\\in\\{3,4,5,6\\}$ and $n$ is a positive integer. Prove that each integer greater than $2$ can be expressed as the sum of pairwise distinct beautiful numbers.",
+    "image": null,
+    "choices": null,
+    "answer": "Proof by strong induction: subtract the largest powers of $3,4,5,6$ below $N-3$, largest first, until the remainder $N'$ satisfies $3\\le N'<x_k+3$; then a representation of $N'$ cannot reuse any removed power.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Greedy subtraction with a safety margin",
+        "body": "We prove by strong induction the statement: *every $N\\ge3$ is a sum of distinct beautiful numbers, and every $N\\ge7$ is such a sum with at least two terms.*\n\n**Small cases.** $3,4,5,6$ are beautiful. For $7\\le N\\le39$:\n$7=3+4$, $8=3+5$, $9=3+6$, $10=4+6$, $11=5+6$, $12=3+9$, $13=4+9$, $14=5+9$, $15=6+9$, $16=3+4+9$, $17=3+5+9$, $18=3+6+9$, $19=3+16$, $20=4+16$, $21=5+16$, $22=6+16$, $23=3+4+16$, $24=3+5+16$, $25=9+16$, $26=4+6+16$, $27=5+6+16$, $28=3+25$, $29=4+25$, $30=3+27$, $31=4+27$, $32=5+27$, $33=6+27$, $34=9+25$, $35=3+5+27$, $36=9+27$, $37=3+9+25$, $38=4+9+25$, $39=3+36$.\n\n**Lemma.** If $a_0>0$ and $a_1>a_2>\\dots>a_k>0$ satisfy $a_0>a_1$ and $a_0-a_k<a_1+\\dots+a_k$, then $0\\le a_0-(a_1+\\dots+a_i)<a_i$ for some $1\\le i\\le k$.\n\n*Proof.* Suppose not. Then $a_0-a_1\\ge a_1$ (since $a_0-a_1\\ge0$). If $a_0-(a_1+\\dots+a_{i-1})\\ge a_{i-1}>a_i$, then $a_0-(a_1+\\dots+a_i)\\ge0$, so by assumption it is $\\ge a_i$. By induction $a_0-(a_1+\\dots+a_k)\\ge a_k$, contradicting the hypothesis. $\\square$\n\n**Induction step, $N\\ge40$.** For each $a\\in\\{3,4,5,6\\}$ let $x^{(a)}$ be the largest power $a^n$ ($n\\ge1$) with $a^n<N-3$. Since $N-3\\ge37>36$, each $x^{(a)}\\ge a^2>6$. Also $a\\,x^{(a)}\\ge N-3$, so $x^{(a)}\\ge\\frac{N-3}a$. These four numbers are distinct; order them as $x_1>x_2>x_3>x_4$. Then\n$$x_1+x_2+x_3+2x_4\\ge(N-3)\\Big(\\tfrac13+\\tfrac14+\\tfrac15+\\tfrac16+\\tfrac16\\Big)=\\tfrac{67}{60}(N-3)>N-3.$$\nSo the lemma applies with $a_0=N-3$ and $a_i=x_i$: for some $k$, $N'=N-(x_1+\\dots+x_k)$ satisfies $3\\le N'<x_k+3$, and $N'<N$.\n\nBy the induction hypothesis write $N'$ as a sum of distinct beautiful numbers, with at least two terms if $N'\\ge7$. No term equals any $x_j$ ($j\\le k$):\n- if $N'\\le6$, the representation is $N'$ itself, and $N'\\le6<x_j$;\n- if $N'\\ge7$, a term $x_j\\ge x_k$ would leave the other terms (at least one) with sum $N'-x_j<3$, while every beautiful number is at least $3$.\n\nHence $N=x_1+\\dots+x_k+(\\text{representation of }N')$ is a sum of distinct beautiful numbers with at least two terms. ∎"
+      }
+    ],
+    "topics": [
+      "number-theory"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "elmo-2014-03",
+    "bank": "elmo",
+    "source": {
+      "contest": "ELMO",
+      "paper": "Day 1",
+      "year": 2014,
+      "number": 3,
+      "url": null
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "We say a finite set $S$ of points in the plane is *very* if for every point $X$ in $S$, there exists an inversion with center $X$ mapping every point in $S$ other than $X$ to another point in $S$ (possibly the same point).\n\n(a) Fix an integer $n$. Prove that if $n\\ge2$, then any line segment $\\overline{AB}$ contains a unique very set $S$ of size $n$ such that $A,B\\in S$.\n\n(b) Find the largest possible size of a very set not contained in any line.\n\n(Here, an inversion with center $O$ and radius $r$ sends every point $P$ other than $O$ to the point $P'$ along ray $OP$ such that $OP\\cdot OP'=r^2$.)",
+    "image": null,
+    "choices": null,
+    "answer": "(a) The very set is similar to $\\{\\cot\\frac{j\\pi}{n+1}:1\\le j\\le n\\}$, and the gaps are forced once the first gap is fixed. (b) The maximum is $5$ (a square with its center).",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Cotangent model, then the convex hull",
+        "body": "**Basic fact.** If $X\\in S$ and $\\iota$ is a suitable inversion at $X$ with radius $r_X$, then $\\iota$ maps $S\\setminus\\{X\\}$ injectively, hence bijectively, onto itself. It preserves each ray from $X$ and reverses the order of distances on it. So on each ray from $X$ containing points of $S$, if the nearest and farthest such points are at distances $d,D$, then $r_X^2=dD$; in particular $r_X$ is determined by $S$. If $\\ell$ is a line through two points of $S$, then $S\\cap\\ell$ is again very, with the same radii.\n\n**(a) Existence.** Let $N=n+1$ and $T=\\{t_j=\\cot\\frac{j\\pi}N:1\\le j\\le n\\}\\subset\\mathbb R$. For $j\\ne k$,\n$$|t_j-t_k|=\\frac{|\\sin\\frac{(k-j)\\pi}N|}{\\sin\\frac{j\\pi}N\\,\\sin\\frac{k\\pi}N}.$$\nFix $j$. On one side of $t_j$ lie $t_k$ with $k<j$; pairing $k\\leftrightarrow j-k$, the product of the two distances is $\\frac1{\\sin^2(j\\pi/N)}$. On the other side lie $t_k$ with $k>j$; pairing $k\\leftrightarrow N+j-k$ (using $\\sin\\frac{(N-k)\\pi}N=\\sin\\frac{k\\pi}N$), the product is again $\\frac1{\\sin^2(j\\pi/N)}$. So the inversion at $t_j$ with radius $r_j=1/\\sin\\frac{j\\pi}N$ maps $T\\setminus\\{t_j\\}$ onto itself, and $T$ is very. A similarity (which preserves the property) maps $T$ onto a set with extreme points $A,B$.\n\nNote for later: the endpoints have the same radius $1/\\sin\\frac\\pi N$, every other point has a strictly smaller radius, and the length of $T$ is $2\\cot\\frac\\pi N=2\\cos\\frac\\pi N\\cdot r_{\\text{end}}$.\n\n**(a) Uniqueness.** Let $S=\\{p_1<\\dots<p_n\\}\\subset[0,L]$ with $p_1=0$, $p_n=L$, very, and let $g_i=p_{i+1}-p_i$. For $2\\le k\\le n-1$ the basic fact at $p_k$, applied to both sides, gives $g_{k-1}\\,p_k=r_{p_k}^2=g_k\\,(L-p_k)$, so\n$$g_k=g_{k-1}\\frac{p_k}{L-p_k}.$$\nIf two such sets had $g_1<g_1'$, induction gives $g_k<g_k'$ and $p_{k+1}<p'_{k+1}$ for all $k$ (since $0<p_k<p_k'<L$ for $k\\le n-1$), so $p_n<p_n'$, contradicting $p_n=p_n'=L$. So $g_1$, hence $S$, is unique. Consequently **every collinear very set of $k$ points is similar to the cotangent set**: its two endpoints have a common radius $R$, all other points have radius $<R$, and its length is $2R\\cos\\frac\\pi{k+1}$.\n\n**(b) Answer: $5$.** *Example:* a square $V_1V_2V_3V_4$ with side $s$ and centre $O$. At $O$ the inversion of radius $s/\\sqrt2$ fixes the vertices. At $V_1$, radius $s$ fixes $V_2,V_4$ and swaps $V_3$ (distance $\\sqrt2s$) with $O$ (distance $s/\\sqrt2$). The other vertices are similar.\n\n*Upper bound.* Let $S$ be very, not collinear, with convex hull $H$ having vertices $V_1,\\dots,V_m$ ($m\\ge3$). For any two vertices, $S\\cap V_iV_j$ is a collinear very set with endpoints $V_i,V_j$. In particular adjacent vertices have equal radii, so all vertices have a common radius $R$.\n\n*Step 1: edges contain no other points, and all sides equal $R$.* Suppose $X\\in S$ is an interior point of edge $V_1V_2$. Then $r_X<R$. Take a third vertex $V_3$. The line $V_3X$ meets $H$ in the segment $V_3X$, so $V_3$ and $X$ are the endpoints of the very set $S\\cap V_3X$, forcing $r_X=R$, a contradiction. So each edge carries $2$ points and has length $2R\\cos60^\\circ=R$.\n\n*Step 2: angles.* Let $k_i$ be the number of points of $S$ on the diagonal $V_{i-1}V_{i+1}$ and $\\theta_i$ the angle at $V_i$. Then $2R\\sin\\frac{\\theta_i}2=V_{i-1}V_{i+1}=2R\\cos\\frac\\pi{k_i+1}$, so $\\theta_i=\\pi-\\frac{2\\pi}{k_i+1}$, the angle of a regular $(k_i+1)$-gon. Let $Q_i$ be the regular $(k_i+1)$-gon with consecutive vertices $V_{i-1},V_i,V_{i+1}$, and put $Q_i$ on the unit circle with $V_i=1$, vertices $e^{2\\pi ij/(k_i+1)}$. The inversion at $V_i$ with radius $R=V_iV_{i\\pm1}$ maps $e^{i\\varphi}$ to a point of the line $V_{i-1}V_{i+1}$ at signed position proportional to $\\cot\\frac\\varphi2$. So it maps the other $k_i$ vertices of $Q_i$ onto a cotangent very set on segment $V_{i-1}V_{i+1}$ with $k_i$ points. By uniqueness this is $S\\cap V_{i-1}V_{i+1}$. Applying $\\iota_{V_i}$ back, **all vertices of $Q_i$ lie in $S$**.\n\nIf $\\theta_i>\\theta_{i+1}$, then $\\theta_i>60^\\circ$, so $Q_i$ has a vertex $W\\ne V_{i-1}$ after $V_{i+1}$, with $\\angle V_iV_{i+1}W=\\theta_i$ on the side of $H$. But $H$ lies inside the angle $V_iV_{i+1}V_{i+2}$ of size $\\theta_{i+1}<\\theta_i$, so $W\\notin H$, which is impossible. Hence all $\\theta_i$ are equal, and $H$ is a regular $m$-gon with $m=k_i+1$.\n\n*Step 3: the corner triangles.* Let $\\Gamma$ be the circumcircle of $H$. If $P\\in S$ lies in triangle $V_{i-1}V_iV_{i+1}$, $P\\ne V_i$, and not on line $V_{i-1}V_{i+1}$, then $V_iP<R$. Also $\\iota_{V_i}$ maps the half-plane of $V_i$ bounded by line $V_{i-1}V_{i+1}$ to the outside of the circle through $V_i,V_{i-1},V_{i+1}$, which is $\\Gamma$. So $\\iota_{V_i}(P)$ is outside $\\Gamma\\supseteq H$, impossible. Thus $S\\cap\\triangle V_{i-1}V_iV_{i+1}=\\{V_i\\}\\cup(S\\cap V_{i-1}V_{i+1})$.\n\n*Step 4: $m\\le4$.* Suppose $m\\ge5$. The diagonal $V_1V_3$ carries $m-1\\ge4$ points, so it has at least two interior points. They are symmetric about line $V_2O$, so some interior point $X$ is not on line $V_2O$, and $r_X<R$. At most one vertex lies on line $V_2X$, and there are $m-3\\ge2$ vertices other than $V_1,V_2,V_3$, so pick such a vertex $V$ not on line $V_2X$. All vertices except $V_2$ lie on the far side of $V_1V_3$. So the ray $VX$ crosses $V_1V_3$ at $X$ and leaves $H$ through edge $V_1V_2$ or $V_2V_3$, missing $V_2$. The very set $S\\cap VX$ has endpoint $V$ (radius $R$), so its other endpoint $Y$ has radius $R\\ne r_X$. Hence $Y$ lies beyond $X$, in triangle $V_1V_2V_3$, off line $V_1V_3$ and different from $V_2$, contradicting Step 3.\n\n*Step 5: conclusion.* If $m=3$, $H$ is an equilateral triangle and by Step 3 (the diagonal is an edge) $S$ consists of its $3$ vertices. If $m=4$, $H$ is a square, each diagonal carries $3$ points (the cotangent set for $k=3$ is $\\{1,0,-1\\}$, so the third point is the centre $O$), and $H$ is the union of triangles $V_4V_1V_2$ and $V_2V_3V_4$. So by Step 3, $S\\subseteq\\{V_1,V_2,V_3,V_4,O\\}$. Hence $|S|\\le5$, with equality for the square with its centre. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "elmo-2014-04",
+    "bank": "elmo",
+    "source": {
+      "contest": "ELMO",
+      "paper": "Day 2",
+      "year": 2014,
+      "number": 4,
+      "url": null
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $n$ be a positive integer and let $a_1,a_2,\\dots,a_n$ be real numbers strictly between $0$ and $1$. For any subset $S$ of $\\{1,2,\\dots,n\\}$, define\n$$f(S)=\\prod_{i\\in S}a_i\\cdot\\prod_{j\\notin S}(1-a_j).$$\nSuppose that $\\sum_{|S|\\text{ odd}}f(S)=\\frac12$. Prove that $a_k=\\frac12$ for some $k$. (Here the sum ranges over all subsets of $\\{1,2,\\dots,n\\}$ with an odd number of elements.)",
+    "image": null,
+    "choices": null,
+    "answer": "Proof: $\\sum_S(-1)^{|S|}f(S)=\\prod(1-2a_i)$ and $\\sum_Sf(S)=1$, so $\\sum_{|S|\\text{ odd}}f(S)=\\frac{1-\\prod(1-2a_i)}2$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Expand two products",
+        "body": "Expanding the products,\n$$\\sum_{S}f(S)=\\prod_{i=1}^n\\big(a_i+(1-a_i)\\big)=1,\\qquad \\sum_S(-1)^{|S|}f(S)=\\prod_{i=1}^n\\big((1-a_i)-a_i\\big)=\\prod_{i=1}^n(1-2a_i),$$\nsince choosing $a_i$ from the $i$-th factor exactly for $i\\in S$ produces $f(S)$, with sign $(-1)^{|S|}$ in the second product. Subtracting,\n$$2\\sum_{|S|\\text{ odd}}f(S)=1-\\prod_{i=1}^n(1-2a_i).$$\nIf the left side equals $1$, then $\\prod(1-2a_i)=0$, so $a_k=\\frac12$ for some $k$. ∎"
+      },
+      {
+        "title": "Probability with coins",
+        "body": "Toss independent coins, the $i$-th showing heads with probability $a_i$. Then $f(S)$ is the probability that exactly the coins in $S$ show heads, so the given sum is the probability $p$ of an odd number of heads. Let $\\varepsilon_i=-1$ for heads and $+1$ for tails. Then $\\mathbb E[\\prod\\varepsilon_i]=(1-p)-p=1-2p$. By independence it also equals $\\prod\\mathbb E[\\varepsilon_i]=\\prod(1-2a_i)$. So $p=\\frac12$ forces $\\prod(1-2a_i)=0$, i.e. some $a_k=\\frac12$. ∎"
+      }
+    ],
+    "topics": [
+      "probability",
+      "algebra"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "elmo-2014-05",
+    "bank": "elmo",
+    "source": {
+      "contest": "ELMO",
+      "paper": "Day 2",
+      "year": 2014,
+      "number": 5,
+      "url": null
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $ABC$ be a triangle with circumcenter $O$ and orthocenter $H$. Let $\\omega_1$ and $\\omega_2$ denote the circumcircles of triangles $BOC$ and $BHC$, respectively. Suppose the circle with diameter $\\overline{AO}$ intersects $\\omega_1$ again at $M$, and line $AM$ intersects $\\omega_1$ again at $X$. Similarly, suppose the circle with diameter $\\overline{AH}$ intersects $\\omega_2$ again at $N$, and line $AN$ intersects $\\omega_2$ again at $Y$. Prove that lines $MN$ and $XY$ are parallel.",
+    "image": null,
+    "choices": null,
+    "answer": "Proof: $X$ is the intersection of the tangents at $B,C$ and $Y$ the reflection of $A$ in the midpoint of $BC$; $M,N$ are the feet from $O,H$ onto $AX,AY$, and a vector computation gives $\\frac{AM}{AX}=\\frac{AN}{AY}$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Identify X and Y, then compute ratios",
+        "body": "Work with vectors, origin $O$ and circumradius $1$, so $|A|=|B|=|C|=1$ and $H=A+B+C$ (we assume a non-degenerate configuration, so all points named are distinct and $B\\cdot C\\ne-1$). Put $s=B\\cdot C$ and $p=A\\cdot(B+C)$.\n\n**Step 1: $M$ and $N$ are feet of perpendiculars.** $M$ lies on the circle with diameter $AO$, so $OM\\perp AM$: $M$ is the foot of the perpendicular from $O$ to line $AX$. Likewise $N$ is the foot of the perpendicular from $H$ to line $AY$.\n\n**Step 2: $X=T:=\\dfrac{B+C}{1+s}$, the intersection of the tangents at $B$ and $C$.** Since $X\\in\\omega_1$ and $\\angle OMX=90^\\circ$ with $M\\in\\omega_1$, $OX$ is a diameter of $\\omega_1$. Now $B\\cdot T=\\frac{1+s}{1+s}=1=|B|^2$, so $(O-B)\\cdot(T-B)=0$, and likewise at $C$. So $B,C$ lie on the circle with diameter $OT$, which is therefore $\\omega_1$, and $T$ is the antipode of $O$ on it. Hence $X=T$.\n\n**Step 3: $Y=B+C-A$, the reflection of $A$ in the midpoint of $BC$.** Similarly, $HY$ is a diameter of $\\omega_2$. For $Y_0=B+C-A$, $(H-B)\\cdot(Y_0-B)=(A+C)\\cdot(C-A)=0$ and $(H-C)\\cdot(Y_0-C)=(A+B)\\cdot(B-A)=0$. So $\\omega_2$ is the circle with diameter $HY_0$, and $Y=Y_0$.\n\n**Step 4: equal ratios.** By Step 1, $M-A=\\lambda(X-A)$ and $N-A=\\mu(Y-A)$ with\n$$\\lambda=\\frac{(O-A)\\cdot(X-A)}{|X-A|^2},\\qquad \\mu=\\frac{(H-A)\\cdot(Y-A)}{|Y-A|^2}.$$\nUsing $A\\cdot X=\\frac p{1+s}$ and $|X|^2=\\frac{2+2s}{(1+s)^2}=\\frac2{1+s}$:\n$$\\lambda=\\frac{1-\\frac p{1+s}}{\\frac2{1+s}-\\frac{2p}{1+s}+1}=\\frac{1+s-p}{3+s-2p}.$$\nUsing $H-A=B+C$, $Y-A=B+C-2A$ and $|B+C|^2=2+2s$:\n$$\\mu=\\frac{(2+2s)-2p}{(2+2s)-4p+4}=\\frac{1+s-p}{3+s-2p}.$$\nSo $\\lambda=\\mu$, and $N-M=(N-A)-(M-A)=\\lambda\\big((Y-A)-(X-A)\\big)=\\lambda(Y-X)$. Therefore $MN\\parallel XY$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "elmo-2014-06",
+    "bank": "elmo",
+    "source": {
+      "contest": "ELMO",
+      "paper": "Day 2",
+      "year": 2014,
+      "number": 6,
+      "url": null
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "A $2^{2014}+1$ by $2^{2014}+1$ grid has some black squares filled. The filled black squares form one or more snakes on the plane, each of whose heads splits at some points but never comes back together. In other words, for every positive integer $n$ greater than 2, there do not exist pairwise distinct black squares $s_1,s_2,\\dots,s_n$ such that $s_i$ and $s_{i+1}$ share an edge for $i=1,2,\\dots,n$ (here $s_{n+1}=s_1$).\n\nWhat is the maximum possible number of filled black squares?",
+    "image": null,
+    "choices": null,
+    "answer": "$\\frac23N(N+1)-1$ where $N=2^{2014}+1$, i.e. $\\frac{2(2^{2014}+1)(2^{2014}+2)}{3}-1$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Count unit edges; build recursively",
+        "body": "Let $N=2^{2014}+1$ and let $v$ be the number of black squares. The black squares, with adjacency, form a graph $G$ with no cycles (a forest), so it has $e\\le v-1$ edges.\n\n**Upper bound.** The grid has $2N(N+1)$ unit segments. Each black square has $4$ sides, and a segment is a side of two black squares exactly when it corresponds to an edge of $G$. So the number of segments bordering at least one black square is $4v-e$, and\n$$3v+1\\le4v-e\\le2N(N+1).$$\nSince $2^{2014}\\equiv1\\pmod3$, $N\\equiv2$ and $3\\mid N+1$, so $3\\mid2N(N+1)$ and $v\\le\\frac{2N(N+1)-1}3$ forces $v\\le\\frac23N(N+1)-1$.\n\n**Construction.** Write $N_m=2^m+1$ and $F(n)=\\frac23n(n+1)-1$. We build acyclic sets $G_m$ in the $N_m\\times N_m$ grid (coordinates $0,\\dots,2^m$) with $F(N_m)$ black squares.\n\n- $G_1$ ($3\\times3$): all squares except $(1,0)$ and $(1,2)$. This is an \"H\": the two outer columns joined through the centre, a tree with $7=F(3)$ squares.\n- $G_{m+1}$ from $G_m$: in the grid with coordinates $0,\\dots,2^{m+1}$, colour $(2x,2y)$ black iff $(x,y)$ is black in $G_m$ (*old* squares); colour every square with exactly one odd coordinate black (*bridges*); colour squares with both coordinates odd white.\n\n*Count.* With $n=N_m$, the new grid has side $2n-1$, with $n$ even and $n-1$ odd coordinate values, so there are $2n(n-1)$ bridges. Then $F(n)+2n(n-1)=\\frac{8n^2-4n}3-1=F(2n-1)$, as required.\n\n*No cycles.* Adjacent squares differ by $1$ in one coordinate. So a bridge, say $(2x+1,2y)$, is adjacent only to $(2x,2y)$ and $(2x+2,2y)$ among black squares, since its other neighbours have both coordinates odd. Also two bridges are never adjacent. A cycle in $G_{m+1}$ therefore alternates old squares and bridges, $o_1,b_1,o_2,b_2,\\dots,o_k,b_k$, where $b_i$ is the unique bridge between $o_i$ and $o_{i+1}$. Then $o_i=(2x_i,2y_i)$ and $o_{i+1}$ correspond to adjacent black squares of $G_m$. The old squares are distinct, and $k\\ge3$, because for $k=2$ the bridges $b_1\\ne b_2$ would both join $o_1$ and $o_2$. So $(x_1,y_1),\\dots,(x_k,y_k)$ is a cycle in $G_m$, contradicting the induction hypothesis.\n\nSo $G_{2014}$ attains the bound.\n\n**Answer: $\\frac23N(N+1)-1$ with $N=2^{2014}+1$.** ∎"
+      }
+    ],
+    "topics": [
+      "counting",
+      "graph-theory"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  }
+]

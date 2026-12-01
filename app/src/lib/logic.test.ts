@@ -50,6 +50,13 @@ describe('isCorrect', () => {
     expect(isCorrect(n, '2/4')).toBe(true)
     expect(isCorrect(n, '0.6')).toBe(false)
   })
+  it('numeric answers accept any value inside a key range', () => {
+    const n = q({ answer: '1.05', answerRanges: [[1.0, 1.1], [2, 2.5]] })
+    expect(isCorrect(n, '1.03')).toBe(true)
+    expect(isCorrect(n, '1.10')).toBe(true)
+    expect(isCorrect(n, '2.2')).toBe(true)
+    expect(isCorrect(n, '1.11')).toBe(false)
+  })
   it('text answers use accepted forms, case-insensitively', () => {
     const t = q({ type: 'text', answer: 'Wednesday', acceptedAnswers: ['Wed'] })
     expect(isCorrect(t, ' wednesday ')).toBe(true)

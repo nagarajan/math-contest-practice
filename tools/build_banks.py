@@ -38,9 +38,9 @@ OUT = os.path.join(ROOT, "app", "public", "banks")
 GRADES = range(1, 15)
 KEEP = [
     "id", "bank", "source", "grade", "grades", "points", "blankPoints", "wrongPoints", "timeMinutes", "type", "prompt", "image", "choices",
-    "answer", "answerDisplay", "acceptedAnswers", "answerUnit", "solutions", "topics", "difficulty", "reviewNote",
+    "answer", "answerDisplay", "acceptedAnswers", "answerRanges", "answerUnit", "solutions", "topics", "difficulty", "reviewNote",
 ]
-CONTENT = ["prompt", "image", "choices", "answer", "answerDisplay", "acceptedAnswers", "answerUnit", "reviewNote"]
+CONTENT = ["prompt", "image", "choices", "answer", "answerDisplay", "acceptedAnswers", "answerRanges", "answerUnit", "reviewNote"]
 CHUNK_DROP = {"bank", "source", "sol", "file", "grade", "grades", "solutions", *CONTENT}
 
 
@@ -238,11 +238,16 @@ def main():
         open(os.path.join(q_dir, name), "w", encoding="utf-8").write(body)
         chunk_index.append({"file": f"q/{name}", "bank": bank, "grades": list(grades), "count": len(qs)})
     grade_counts = {str(g): sum(1 for q in questions if g in q["grades"]) for g in GRADES}
+    subj_of = {b["id"]: b.get("subject", "math") for b in index_banks}
+    subject_counts = {
+        sj: {str(g): n for g in GRADES if (n := sum(1 for q in questions if g in q["grades"] and subj_of[q["bank"]] == sj))}
+        for sj in sorted(set(subj_of.values()))
+    }
     for old in glob.glob(os.path.join(OUT, "*.json")):
         if not old.endswith("index.json"):
             os.remove(old)
     json.dump(
-        {"banks": index_banks, "gradeCounts": grade_counts, "chunks": chunk_index},
+        {"banks": index_banks, "gradeCounts": grade_counts, "subjectGradeCounts": subject_counts, "chunks": chunk_index},
         open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"),
         ensure_ascii=False,
         indent=1,

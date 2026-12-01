@@ -156,11 +156,15 @@ export function HistoryPage() {
                     <Markdown text={q.prompt} />
                     {q.image && <QuestionImage src={q.image} />}
                     <p>
-                      Your answer: <strong>{a.selfGraded ? (a.correct ? 'solved (self-checked)' : 'not yet (self-checked)') : a.answer}</strong> ·
-                      Correct answer:{' '}
-                      <strong>
-                        <Markdown text={formatAnswer(q)} inline />
-                      </strong>
+                      Your answer: <strong>{a.selfGraded ? (a.correct ? 'solved (self-checked)' : 'not yet (self-checked)') : a.answer}</strong>
+                      {q.answer.trim() ? (
+                        <>
+                          {' '}· Correct answer:{' '}
+                          <strong>
+                            <Markdown text={formatAnswer(q)} inline />
+                          </strong>
+                        </>
+                      ) : null}
                     </p>
                     <Solutions q={q} />
                   </div>

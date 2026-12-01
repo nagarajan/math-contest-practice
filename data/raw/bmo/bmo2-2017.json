@@ -1,0 +1,139 @@
+[
+ {
+  "id": "bmo-bmo2-2017-01",
+  "bank": "bmo",
+  "source": {
+   "contest": "British Mathematical Olympiad Round 2",
+   "paper": "Round 2 (26 January 2017)",
+   "year": 2017,
+   "number": 1,
+   "url": "https://bmos.ukmt.org.uk/home/bmo2-2017.pdf"
+  },
+  "grade": "11-12",
+  "points": 10,
+  "timeMinutes": null,
+  "type": "numeric",
+  "prompt": "This problem concerns triangles which have vertices with integer coordinates in the usual $x,y$-coordinate plane. For how many positive integers $n<2017$ is it possible to draw a right-angled isosceles triangle such that exactly $n$ points on its perimeter, including all three of its vertices, have integer coordinates?",
+  "image": null,
+  "choices": null,
+  "answer": "1008",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Count lattice points with gcds",
+    "body": "**Lattice points on a segment.** A segment between lattice points whose difference vector is $(p,q)$ contains exactly $\\gcd(p,q)+1$ lattice points including both ends, i.e. $\\gcd(p,q)$ points if we count one endpoint.\n\n**Shape of the triangle.** Let the right angle be at the lattice point $O$, and let the legs be the vectors $v=(p,q)$ and $w$. Since $w\\perp v$ and $|w|=|v|$, we have $w=\\pm(-q,p)$; by reflecting we may take $w=(-q,p)$. The hypotenuse vector is $v-w=(p+q,\\,q-p)$.\n\nLet $g=\\gcd(p,q)$ and $p=gp'$, $q=gq'$ with $\\gcd(p',q')=1$. Then\n$$\\gcd(p+q,\\,q-p)=g\\cdot\\gcd(p'+q',\\,q'-p').$$\nAny common divisor of $p'+q'$ and $q'-p'$ divides $2p'$ and $2q'$, hence divides $2$. So this gcd is $2g$ if $p',q'$ are both odd and $g$ otherwise.\n\nCounting each side with one endpoint, the number of lattice points on the perimeter is\n$$n=g+g+\\gcd(p+q,q-p)=\\begin{cases}4g,& p',q'\\text{ both odd},\\\\ 3g,&\\text{otherwise.}\\end{cases}$$\n\n**Every multiple of $3$ or $4$ occurs.** Taking $(p,q)=(g,0)$ gives $n=3g$, and $(p,q)=(g,g)$ gives $n=4g$, for every positive integer $g$.\n\nSo the possible $n$ are exactly the positive multiples of $3$ or of $4$. For $n\\le 2016$ there are\n$$\\left\\lfloor\\tfrac{2016}{3}\\right\\rfloor+\\left\\lfloor\\tfrac{2016}{4}\\right\\rfloor-\\left\\lfloor\\tfrac{2016}{12}\\right\\rfloor=672+504-168=1008 .$$\n\n**Answer: $1008$.**"
+   }
+  ],
+  "topics": [
+   "geometry",
+   "number-theory",
+   "counting"
+  ],
+  "difficulty": 1,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bmo-bmo2-2017-02",
+  "bank": "bmo",
+  "source": {
+   "contest": "British Mathematical Olympiad Round 2",
+   "paper": "Round 2 (26 January 2017)",
+   "year": 2017,
+   "number": 2,
+   "url": "https://bmos.ukmt.org.uk/home/bmo2-2017.pdf"
+  },
+  "grade": "11-12",
+  "points": 10,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $\\lfloor x\\rfloor$ denote the greatest integer less than or equal to the real number $x$. Consider the sequence $a_1,a_2,\\dots$ defined by $$a_n=\\frac1n\\left(\\left\\lfloor\\frac n1\\right\\rfloor+\\left\\lfloor\\frac n2\\right\\rfloor+\\dots+\\left\\lfloor\\frac nn\\right\\rfloor\\right)$$ for integers $n\\ge1$. Prove that $a_{n+1}>a_n$ for infinitely many $n$, and determine whether $a_{n+1}<a_n$ for infinitely many $n$.\n\n[Here are some examples of the use of $\\lfloor x\\rfloor$: $\\lfloor\\pi\\rfloor=3$, $\\lfloor1729\\rfloor=1729$ and $\\lfloor\\frac{2017}{1000}\\rfloor=2$.]",
+  "image": null,
+  "choices": null,
+  "answer": "Yes, both happen infinitely often: $a_{n+1}>a_n\\iff d(n+1)>a_n$, and $H_n-1<a_n\\le H_n\\le 1+\\ln n$; take $n+1=2^m$ for increases and $n+1$ prime for decreases.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Divisor counts",
+    "body": "Let $d(m)$ be the number of positive divisors of $m$ and $D(n)=\\sum_{k=1}^n\\lfloor n/k\\rfloor$. The term $\\lfloor n/k\\rfloor$ counts the multiples of $k$ in $\\{1,\\dots,n\\}$, so $D(n)$ counts pairs $(k,m)$ with $k\\mid m\\le n$, i.e.\n$$D(n)=\\sum_{m=1}^n d(m),\\qquad a_n=\\frac{D(n)}n .$$\n\n**Key identity.** Since $D(n+1)=D(n)+d(n+1)$,\n$$a_{n+1}-a_n=\\frac{D(n)+d(n+1)}{n+1}-\\frac{D(n)}{n}=\\frac{n\\,d(n+1)-D(n)}{n(n+1)}=\\frac{d(n+1)-a_n}{n+1}.$$\nSo $a_{n+1}>a_n$ iff $d(n+1)>a_n$, and $a_{n+1}<a_n$ iff $d(n+1)<a_n$.\n\n**Bounds on $a_n$.** With $H_n=1+\\frac12+\\dots+\\frac1n$, we have $\\frac nk-1<\\lfloor\\frac nk\\rfloor\\le\\frac nk$, so $H_n-1<a_n\\le H_n$. Also $\\frac1k\\le\\int_{k-1}^k\\frac{dx}x$ for $k\\ge2$, so $H_n\\le 1+\\ln n$.\n\n**Increases infinitely often.** Let $n=2^m-1$ with $m\\ge2$. Then $d(n+1)=d(2^m)=m+1$, while\n$$a_n\\le 1+\\ln(2^m-1)<1+m\\ln 2<1+m .$$\nSo $a_{n+1}>a_n$ for every such $n$.\n\n**Decreases infinitely often.** $H_n\\to\\infty$, so $a_n>H_n-1>2$ for all large $n$ (e.g. $H_{11}>3$ and $H_n$ is increasing). For each prime $p$ with $n=p-1$ large enough, $d(n+1)=2<a_n$, so $a_{n+1}<a_n$. There are infinitely many primes.\n\n**Answer:** $a_{n+1}>a_n$ for infinitely many $n$, and **yes**, $a_{n+1}<a_n$ also holds for infinitely many $n$. ∎"
+   }
+  ],
+  "topics": [
+   "number-theory",
+   "sequences-series",
+   "inequalities"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bmo-bmo2-2017-03",
+  "bank": "bmo",
+  "source": {
+   "contest": "British Mathematical Olympiad Round 2",
+   "paper": "Round 2 (26 January 2017)",
+   "year": 2017,
+   "number": 3,
+   "url": "https://bmos.ukmt.org.uk/home/bmo2-2017.pdf"
+  },
+  "grade": "11-12",
+  "points": 10,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Consider a cyclic quadrilateral $ABCD$. The diagonals $AC$ and $BD$ meet at $P$, and the rays $AD$ and $BC$ meet at $Q$. The internal angle bisector of angle $\\angle BQA$ meets $AC$ at $R$ and the internal angle bisector of angle $\\angle APD$ meets $AD$ at $S$. Prove that $RS$ is parallel to $CD$.",
+  "image": null,
+  "choices": null,
+  "answer": "By the angle bisector theorem $\\frac{AR}{RC}=\\frac{QA}{QC}$ and $\\frac{AS}{SD}=\\frac{PA}{PD}$; the sine rule and $\\angle ACB=\\angle ADB$ show these ratios are equal, so $RS\\parallel CD$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Angle bisector theorem and the sine rule",
+    "body": "Since $ABCD$ is convex, the rays $AD$ and $BC$ meet beyond $D$ and $C$; so $D$ lies between $A$ and $Q$, and $C$ lies between $B$ and $Q$. In particular $\\angle BQA=\\angle CQA$.\n\n**Two ratios.** In triangle $QAC$, $QR$ bisects $\\angle AQC$, so by the angle bisector theorem $R$ lies on segment $AC$ with\n$$\\frac{AR}{RC}=\\frac{QA}{QC}.$$\nIn triangle $PAD$, $PS$ bisects $\\angle APD$, so $S$ lies on segment $AD$ with\n$$\\frac{AS}{SD}=\\frac{PA}{PD}.$$\nBy the converse of the intercept theorem in triangle $ACD$, $RS\\parallel CD$ if and only if $\\frac{AR}{RC}=\\frac{AS}{SD}$. So we must show $\\frac{QA}{QC}=\\frac{PA}{PD}$.\n\n**Sine rule.** In triangle $QAC$, using $\\angle QAC=\\angle DAC$ and $\\angle QCA=180^\\circ-\\angle ACB$:\n$$\\frac{QA}{QC}=\\frac{\\sin\\angle QCA}{\\sin\\angle QAC}=\\frac{\\sin\\angle ACB}{\\sin\\angle DAC}.$$\nIn triangle $PAD$, using $\\angle PDA=\\angle BDA$ and $\\angle PAD=\\angle CAD$:\n$$\\frac{PA}{PD}=\\frac{\\sin\\angle PDA}{\\sin\\angle PAD}=\\frac{\\sin\\angle BDA}{\\sin\\angle CAD}.$$\nSince $ABCD$ is cyclic, $\\angle ACB=\\angle ADB$ (angles subtending the chord $AB$ from the same side). Hence the two ratios are equal, and $RS\\parallel CD$. ∎"
+   }
+  ],
+  "topics": [
+   "geometry"
+  ],
+  "difficulty": 1,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bmo-bmo2-2017-04",
+  "bank": "bmo",
+  "source": {
+   "contest": "British Mathematical Olympiad Round 2",
+   "paper": "Round 2 (26 January 2017)",
+   "year": 2017,
+   "number": 4,
+   "url": "https://bmos.ukmt.org.uk/home/bmo2-2017.pdf"
+  },
+  "grade": "11-12",
+  "points": 10,
+  "timeMinutes": null,
+  "type": "numeric",
+  "prompt": "Bobby's booby-trapped safe requires a $3$-digit code to unlock it. Alex has a probe which can test combinations without typing them on the safe. The probe responds *Fail* if no individual digit is correct. Otherwise it responds *Close*, including when all digits are correct. For example, if the correct code is $014$, then the responses to $099$ and $014$ are both *Close*, but the response to $140$ is *Fail*. If Alex is following an optimal strategy, what is the smallest number of attempts needed to guarantee that he knows the correct code, whatever it is?",
+  "image": null,
+  "choices": null,
+  "answer": "13",
+  "acceptedAnswers": null,
+  "answerUnit": "attempts",
+  "solutions": [
+   {
+    "title": "A 13-attempt strategy and an adversary",
+    "body": "Write a code as $c_1c_2c_3$. A test $xyz$ gives *Close* exactly when $c_1=x$ or $c_2=y$ or $c_3=z$.\n\n## 12 attempts are not enough\n\nSuppose Alex has a strategy using at most $12$ attempts. Answer *Fail* to his first $6$ attempts (this is consistent with many codes, as we now see). Let $X_i$ be the set of digits he used in position $i$ in those attempts; $|X_i|\\le 6$. The codes consistent with these answers are exactly those with $c_i\\notin X_i$ for each $i$, a \"box\" $A_1\\times A_2\\times A_3$ with $|A_i|\\ge 4$. Choose $B_i\\subseteq A_i$ with $|B_i|=4$; we keep answering consistently with some code in $B=B_1\\times B_2\\times B_3$, which has $64$ codes.\n\nWith $6$ attempts left, Alex can tell apart at most $2^6=64$ codes, so every remaining attempt must split the current set of possible codes in $B$ exactly in half. But for the next attempt $xyz$, the codes of $B$ giving *Fail* are those with $c_i\\ne x,y,z$ respectively, and their number is $(4-\\varepsilon_1)(4-\\varepsilon_2)(4-\\varepsilon_3)\\in\\{64,48,36,27\\}$, where $\\varepsilon_i=1$ if the digit is in $B_i$ and $0$ otherwise. This is never $32$. Answer so that more than $32$ codes remain; then $5$ attempts cannot distinguish them. So at least $13$ attempts are needed.\n\n## 13 attempts suffice\n\n**Phase 1 (9 attempts).** Test $000,111,\\dots,888$. The test $ddd$ is *Close* exactly when the digit $d$ occurs in the code. So Alex learns the set $D$ of digits from $0$–$8$ that occur; all other digits of the code are $9$. Since $|D|\\le3$, there is a digit $w\\le 8$ not in $D$; $w$ is wrong in every position, so in later tests a $w$ in some position contributes nothing.\n\n**Phase 2 (at most 4 attempts).**\n- $D=\\varnothing$: the code is $999$.\n- $D=\\{a\\}$: each position is $a$ or $9$. Test $aww$, $waw$, $wwa$ (3 attempts).\n- $D=\\{a,b,c\\}$: the code is a permutation of $a,b,c$. Test $aww$. If *Close*, $c_1=a$ and $wbw$ decides the rest. If *Fail*, $c_1\\in\\{b,c\\}$; test $bww$, and then one more test of the second position finishes (3 attempts).\n- $D=\\{a,b\\}$: each position is $a$, $b$ or $9$, and both $a$ and $b$ occur: $12$ codes. Test $aww$.\n  - *Close*: $c_1=a$ and $b\\in\\{c_2,c_3\\}$. Test $wbw$. If *Close*, $c_2=b$ and $c_3\\in\\{a,b,9\\}$ is found with $wwa$, $wwb$. If *Fail*, $c_3=b$, $c_2\\in\\{a,9\\}$, found with $waw$.\n  - *Fail*: the code is one of $baa,bab,ba9,bba,b9a,9ab,9ba$. Test $waw$. If *Close*: $\\{baa,bab,ba9,9ab\\}$; test $9wa$ (*Close*: $baa$ or $9ab$, *Fail*: $bab$ or $ba9$) and one more test ($9ww$, respectively $wwb$) decides. If *Fail*: $\\{bba,b9a,9ba\\}$; test $wbw$ (*Fail* gives $b9a$; *Close* leaves $bba,9ba$, decided by $bww$).\n\n  In every case at most $4$ attempts are used.\n\nSo $9+4=13$ attempts always suffice.\n\n**Answer: $13$.**"
+   }
+  ],
+  "topics": [
+   "logic",
+   "counting"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ }
+]

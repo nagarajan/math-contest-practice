@@ -4,6 +4,12 @@ export type BankId = string
 /** US school grade 1-12; 13 = undergraduate, 14 = graduate. */
 export type Grade = number
 
+export type Subject = 'math' | 'physics'
+
+export const SUBJECTS: Subject[] = ['math', 'physics']
+
+export const subjectName = (s: Subject) => (s === 'physics' ? 'Physics' : 'Math')
+
 export const GRADES: Grade[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 
 export function gradeName(g: Grade, short = false): string {
@@ -16,6 +22,8 @@ export function gradeName(g: Grade, short = false): string {
 export interface BankMeta {
   id: BankId
   name: string
+  /** Defaults to math. */
+  subject?: Subject
   description: string
   /** Pill colour in the UI. */
   color: string
@@ -81,6 +89,8 @@ export interface Question {
   /** Optional Markdown/KaTeX rendering of the answer for display (e.g. "$\\frac{3\\sqrt2}{4}$"). */
   answerDisplay?: string | null
   acceptedAnswers: string[] | null
+  /** For "numeric": inclusive [low, high] ranges that also count as correct (answer keys that give a range). */
+  answerRanges?: [number, number][] | null
   answerUnit: string | null
   /** Inline solutions (tests, older bank files); normally loaded from `sol` on demand. */
   solutions?: Solution[]
@@ -99,11 +109,16 @@ export interface Profile {
   avatar: string
   createdAt: number
   grade?: Grade
+  subject?: Subject
 }
 
 export const DEFAULT_GRADE: Grade = 5
 
 export const profileGrade = (p: Profile | null | undefined): Grade => p?.grade ?? DEFAULT_GRADE
+
+export const profileSubject = (p: Profile | null | undefined): Subject => p?.subject ?? 'math'
+
+export const bankSubject = (b: BankMeta): Subject => b.subject ?? 'math'
 
 /** One answered question, from practice or an exam. */
 export interface Attempt {

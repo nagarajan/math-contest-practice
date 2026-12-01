@@ -31,7 +31,8 @@ export function PracticePage() {
     () => banks.all.filter((x) => settings.practiceSelfGraded || x.type !== 'self'),
     [banks, settings.practiceSelfGraded],
   )
-  const focus = settings.practiceFocus ?? NO_FOCUS
+  const savedFocus = settings.practiceFocus ?? NO_FOCUS
+  const focus = savedFocus.bank && !banks.banks.some((b) => b.id === savedFocus.bank) ? { ...savedFocus, bank: null } : savedFocus
   const focused = !!(focus.bank || focus.topic || focus.difficulty)
   const setFocus = (patch: Partial<PracticeFocus>) => setSettings({ ...settings, practiceFocus: { ...focus, ...patch } })
   const pool = useMemo(
@@ -170,9 +171,11 @@ export function PracticePage() {
               <>
                 {q.type === 'self' ? (
                   <div className="feedback">
-                    <div>
-                      <strong>Answer:</strong> <Markdown text={formatAnswer(q)} inline />
-                    </div>
+                    {q.answer.trim() ? (
+                      <div>
+                        <strong>Answer:</strong> <Markdown text={formatAnswer(q)} inline />
+                      </div>
+                    ) : null}
                     {result === 'shown' ? (
                       <div className="self-grade">
                         <span className="muted">Compare with the solution below. Did you solve it?</span>

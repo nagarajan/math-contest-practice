@@ -1,0 +1,338 @@
+[
+ {
+  "id": "bamo-bamo8-2014-a",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-8 2014",
+   "year": 2014,
+   "number": "A",
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "6-8",
+  "points": null,
+  "timeMinutes": null,
+  "type": "numeric",
+  "prompt": "The four bottom corners of a cube are colored red, green, blue, and purple. How many ways are there to color the top four corners of the cube so that every face has four different colored corners? Prove that your answer is correct.",
+  "image": null,
+  "choices": null,
+  "answer": "1",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Each top corner is forced",
+    "body": "We color the top corners with the same four colors. Name the bottom corners in order around the bottom square $R$ (red), $G$ (green), $B$ (blue), $P$ (purple), and let $R',G',B',P'$ be the top corners directly above them.\n\nEach side face has two bottom corners and two top corners. The face with bottom edge $RG$ has top corners $R',G'$, and they must use the two colors not on the bottom of that face: $\\{R',G'\\}=\\{\\text{blue},\\text{purple}\\}$. In the same way:\n$$\\{G',B'\\}=\\{\\text{purple},\\text{red}\\},\\quad \\{B',P'\\}=\\{\\text{red},\\text{green}\\},\\quad \\{P',R'\\}=\\{\\text{green},\\text{blue}\\}.$$\nThe corner $R'$ lies on the faces above $RG$ and above $PR$, so its color is in $\\{\\text{blue},\\text{purple}\\}\\cap\\{\\text{green},\\text{blue}\\}$: $R'$ is blue. Likewise $G'$ is purple, $B'$ is red and $P'$ is green. So there is at most one coloring: each top corner gets the color of the bottom corner diagonally opposite to the one beneath it.\n\nThis coloring works: each side face gets all four colors (checked by the four equations above), and the top face has blue, purple, red, green.\n\n**Answer: exactly $1$ way**"
+   }
+  ],
+  "topics": [
+   "spatial",
+   "logic"
+  ],
+  "difficulty": 1,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo8-2014-b",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-8 2014",
+   "year": 2014,
+   "number": "B",
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "6-8",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "There are $n$ holes in a circle. The holes are numbered $1,2,3$ and so on to $n$. In the beginning, there is a peg in every hole except for hole $1$. A peg can jump in either direction over one adjacent peg to an empty hole immediately on the other side. After a peg moves, the peg it jumped over is removed. The puzzle will be solved if all pegs disappear except for one. For example, if $n=4$ the puzzle can be solved in two jumps: peg $3$ jumps peg $4$ to hole $1$, then peg $2$ jumps the peg in $1$ to hole $4$. (See illustration below, in which black circles indicate pegs and white circles are holes.)\n\n(a) Can the puzzle be solved when $n=5$?\n\n(b) Can the puzzle be solved when $n=2014$?\n\nIn each part (a) and (b) either describe a sequence of moves to solve the puzzle or explain why it is impossible to solve the puzzle.",
+  "image": "qimages/bamo/bamo8-2014/qb.webp",
+  "choices": null,
+  "answer": "(a) No: after two jumps two non-adjacent pegs remain and no move is possible. (b) Yes: jump every second peg backwards toward hole $1$, then let the last peg capture all the remaining pegs in one sweep.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Check all cases for n = 5; a sweep for even n",
+    "body": "**(a) No.** The holes $1,\\dots,5$ are arranged in a circle. Initially only hole $1$ is empty, so the first jump must land in hole $1$: either peg $3$ jumps over $2$, or peg $4$ jumps over $5$. These are mirror images (reflect the circle so that hole $1$ stays fixed, swapping $2\\leftrightarrow5$ and $3\\leftrightarrow4$), so assume peg $3$ jumps over $2$ into $1$. Now the pegs are in holes $1,4,5$ and holes $2,3$ are empty.\n\nThe only pairs of adjacent pegs are $\\{4,5\\}$ and $\\{5,1\\}$, so the possible jumps are: $5$ over $4$ into $3$, or $5$ over $1$ into $2$ (the jumps $4$ over $5$ and $1$ over $5$ would land on occupied holes). The results are pegs in holes $\\{1,3\\}$ or in holes $\\{2,4\\}$. In both cases the two remaining pegs are not adjacent, so no peg can jump, and the puzzle is stuck with two pegs. Hence it cannot be solved for $n=5$.\n\n**(b) Yes.** It is convenient to renumber the holes $0,1,\\dots,n-1$ (hole $k$ here is hole $k+1$ in the problem), with hole $0$ empty; $n=2014$ is even.\n\n1. Peg $2$ jumps over $1$ into $0$; then peg $4$ jumps over $3$ into $2$; then peg $6$ jumps over $5$ into $4$; and so on, up to peg $n-2$ jumping over $n-3$ into $n-4$. Each jump lands in the hole emptied by the previous one. Afterwards the pegs are in holes $0,2,4,\\dots,n-4$ and $n-1$; the odd holes $1,3,\\dots,n-3$ and hole $n-2$ are empty.\n2. Peg $n-1$ is next to hole $0$ (around the circle). It jumps over $0$ into $1$, then over $2$ into $3$, then over $4$ into $5$, and so on, finally over $n-4$ into $n-3$.\n\nEach jump removes one peg, and the $\\frac{n-2}2+\\frac{n-2}2=n-2$ jumps reduce the $n-1$ pegs to a single peg (in hole $n-3$). So the puzzle can be solved for $n=2014$.\n\n**Answers: (a) No. (b) Yes.**"
+   }
+  ],
+  "topics": [
+   "games",
+   "logic"
+  ],
+  "difficulty": 1,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo8-2014-c",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-8 2014",
+   "year": 2014,
+   "number": "C",
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "6-8",
+  "points": null,
+  "timeMinutes": null,
+  "type": "text",
+  "prompt": "Amy and Bob play a game. They alternate turns, with Amy going first. At the start of the game, there are $20$ cookies on a red plate and $14$ on a blue plate. A legal move consists of eating two cookies taken from one plate, or moving one cookie from the red plate to the blue plate (but never from the blue plate to the red plate). The last player to make a legal move wins; in other words, if it is your turn and you cannot make a legal move, you lose, and the other player has won.\n\nWhich player can guarantee that they win no matter what strategy their opponent chooses? Prove that your answer is correct.",
+  "image": null,
+  "choices": null,
+  "answer": "Amy",
+  "acceptedAnswers": [
+   "Amy wins",
+   "Amy (the first player)",
+   "the first player"
+  ],
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "The number of moves is always odd",
+    "body": "Write a position as $(x,y)$: $x$ cookies on the red plate and $y$ on the blue plate. The moves are $(x,y)\\to(x-2,y)$, $(x,y-2)$ or $(x-1,y+1)$.\n\n**The game ends.** Every move decreases $2(x+y)+x$, a nonnegative integer, so the game cannot go on forever.\n\n**The final position.** If $x\\ge1$ a cookie can be moved, and if $y\\ge2$ two can be eaten from blue. So a player is stuck exactly at $(0,0)$ or $(0,1)$. The total $x+y$ changes only by eating, by $2$ at a time, so it stays even; it starts at $34$, so the game ends at $(0,0)$.\n\n**Counting moves.** All $34$ cookies are eaten, two per eating move, so there are exactly $17$ eating moves. The red plate goes from $20$ to $0$; it loses $2$ in each move eating from red and $1$ in each transfer move, so\n$$20=2\\cdot(\\text{red-eating moves})+(\\text{transfer moves}),$$\nand the number of transfer moves is even. So the total number of moves is $17+\\text{even}$, an odd number, whatever the players do.\n\nAmy makes moves $1,3,5,\\dots$, so she makes the last move and wins, no matter how either player plays.\n\n**Answer: Amy**"
+   }
+  ],
+  "topics": [
+   "games",
+   "number-theory"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo8-2014-d",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-8 2014",
+   "year": 2014,
+   "number": "D",
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "6-8",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $ABC$ be a scalene triangle with the longest side $AC$. (A scalene triangle has sides of different lengths.) Let $P$ and $Q$ be the points on the side $AC$ such that $AP=AB$ and $CQ=CB$. Thus we have a new triangle $BPQ$ inside triangle $ABC$. Let $k_1$ be the circle circumscribed around the triangle $BPQ$ (that is, the circle passing through the vertices $B$, $P$, and $Q$ of the triangle $BPQ$); and let $k_2$ be the circle inscribed in triangle $ABC$ (that is, the circle inside triangle $ABC$ that is tangent to the three sides $AB$, $BC$, and $CA$). Prove that the two circles $k_1$ and $k_2$ are concentric, that is, they have the same center.",
+  "image": null,
+  "choices": null,
+  "answer": "In isosceles triangles $ABP$ and $CBQ$ the angle bisectors at $A$ and $C$ are the perpendicular bisectors of $BP$ and $BQ$; so the incenter is equidistant from $B,P,Q$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Angle bisectors are perpendicular bisectors",
+    "body": "Since $AC$ is the longest side, $AP=AB<AC$ and $CQ=CB<CA$, so $P$ and $Q$ really lie on side $AC$. Also $P\\neq Q$, because $AP+CQ=AB+BC>AC$ by the triangle inequality. Since $B$ is not on line $AC$, the points $B,P,Q$ form a triangle.\n\nTriangle $ABP$ is isosceles with $AB=AP$, so the bisector of its apex angle $A$ is the perpendicular bisector of its base $BP$. That bisector is the bisector of angle $BAC$ of triangle $ABC$. Similarly, triangle $CBQ$ is isosceles with $CB=CQ$, so the bisector of angle $BCA$ is the perpendicular bisector of $BQ$.\n\nLet $I$ be the incenter of triangle $ABC$, the center of $k_2$. It lies on the bisectors of angles $A$ and $C$, hence on the perpendicular bisectors of $BP$ and $BQ$, so\n$$IP=IB=IQ.$$\nThus $I$ is the circumcenter of triangle $BPQ$, the center of $k_1$. The two circles have the same center. ∎"
+   }
+  ],
+  "topics": [
+   "geometry"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo8-2014-e",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-8 2014",
+   "year": 2014,
+   "number": "E",
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "6-8",
+  "points": null,
+  "timeMinutes": null,
+  "type": "numeric",
+  "prompt": "Suppose that for two real numbers $x$ and $y$ the following equality is true:\n$$\\left(x+\\sqrt{1+x^2}\\right)\\left(y+\\sqrt{1+y^2}\\right)=1.$$\nFind (with proof) the value of $x+y$.",
+  "image": null,
+  "choices": null,
+  "answer": "0",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Use f(t)·f(−t) = 1",
+    "body": "Let $f(t)=t+\\sqrt{1+t^2}$. Since $\\sqrt{1+t^2}>\\sqrt{t^2}=|t|$, we have $f(t)>0$ for every real $t$. Also\n$$f(t)\\,f(-t)=\\left(\\sqrt{1+t^2}+t\\right)\\left(\\sqrt{1+t^2}-t\\right)=(1+t^2)-t^2=1,$$\nso $\\dfrac1{f(t)}=f(-t)$ and therefore\n$$f(t)-\\frac1{f(t)}=f(t)-f(-t)=2t.$$\nThe given equation says $f(x)f(y)=1$, i.e. $f(y)=\\dfrac1{f(x)}=f(-x)$. Applying $u\\mapsto u-\\frac1u$ to both sides:\n$$2y=f(y)-\\frac1{f(y)}=f(-x)-\\frac1{f(-x)}=2(-x).$$\nSo $y=-x$, and $x+y=0$. (Conversely, $y=-x$ satisfies the equation, so the condition can hold.)\n\n**Answer: $x+y=0$**"
+   },
+   {
+    "title": "Rationalize twice",
+    "body": "Multiply the equation by $\\sqrt{1+y^2}-y>0$ and use $\\left(y+\\sqrt{1+y^2}\\right)\\left(\\sqrt{1+y^2}-y\\right)=1$:\n$$x+\\sqrt{1+x^2}=\\sqrt{1+y^2}-y,\\qquad\\text{so}\\qquad x+y=\\sqrt{1+y^2}-\\sqrt{1+x^2}.$$\nMultiplying the original equation instead by $\\sqrt{1+x^2}-x$ gives, symmetrically,\n$$x+y=\\sqrt{1+x^2}-\\sqrt{1+y^2}.$$\nAdding the two equations, $2(x+y)=0$, so $x+y=0$.\n\n**Answer: $x+y=0$**"
+   }
+  ],
+  "topics": [
+   "algebra"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo12-2014-1",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-12 2014",
+   "year": 2014,
+   "number": 1,
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "text",
+  "prompt": "Amy and Bob play a game. They alternate turns, with Amy going first. At the start of the game, there are $20$ cookies on a red plate and $14$ on a blue plate. A legal move consists of eating two cookies taken from one plate, or moving one cookie from the red plate to the blue plate (but never from the blue plate to the red plate). The last player to make a legal move wins; in other words, if it is your turn and you cannot make a legal move, you lose, and the other player has won.\n\nWhich player can guarantee that they win no matter what strategy their opponent chooses? Prove that your answer is correct.",
+  "image": null,
+  "choices": null,
+  "answer": "Amy",
+  "acceptedAnswers": [
+   "Amy wins",
+   "Amy (the first player)",
+   "the first player"
+  ],
+  "answerUnit": null,
+  "solutions": [],
+  "topics": [
+   "games",
+   "number-theory"
+  ],
+  "difficulty": 2,
+  "duplicateOf": "bamo-bamo8-2014-c",
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo12-2014-2",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-12 2014",
+   "year": 2014,
+   "number": 2,
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $ABC$ be a scalene triangle with the longest side $AC$. (A scalene triangle has sides of different lengths.) Let $P$ and $Q$ be the points on the side $AC$ such that $AP=AB$ and $CQ=CB$. Thus we have a new triangle $BPQ$ inside triangle $ABC$. Let $k_1$ be the circle circumscribed around the triangle $BPQ$ (that is, the circle passing through the vertices $B$, $P$, and $Q$ of the triangle $BPQ$); and let $k_2$ be the circle inscribed in triangle $ABC$ (that is, the circle inside triangle $ABC$ that is tangent to the three sides $AB$, $BC$, and $CA$). Prove that the two circles $k_1$ and $k_2$ are concentric, that is, they have the same center.",
+  "image": null,
+  "choices": null,
+  "answer": "In isosceles triangles $ABP$ and $CBQ$ the angle bisectors at $A$ and $C$ are the perpendicular bisectors of $BP$ and $BQ$; so the incenter is equidistant from $B,P,Q$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [],
+  "topics": [
+   "geometry"
+  ],
+  "difficulty": 2,
+  "duplicateOf": "bamo-bamo8-2014-d",
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo12-2014-3",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-12 2014",
+   "year": 2014,
+   "number": 3,
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "numeric",
+  "prompt": "Suppose that for two real numbers $x$ and $y$ the following equality is true:\n$$\\left(x+\\sqrt{1+x^2}\\right)\\left(y+\\sqrt{1+y^2}\\right)=1.$$\nFind (with proof) the value of $x+y$.",
+  "image": null,
+  "choices": null,
+  "answer": "0",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [],
+  "topics": [
+   "algebra"
+  ],
+  "difficulty": 2,
+  "duplicateOf": "bamo-bamo8-2014-e",
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo12-2014-4",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-12 2014",
+   "year": 2014,
+   "number": 4,
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "text",
+  "prompt": "Let $F_1,F_2,F_3,\\dots$ be the Fibonacci sequence, the sequence of positive integers satisfying\n$$F_1=F_2=1\\quad\\text{and}\\quad F_{n+2}=F_{n+1}+F_n\\ \\text{ for all } n\\ge1.$$\nDoes there exist an $n\\ge1$ for which $F_n$ is divisible by $2014$?",
+  "image": null,
+  "choices": null,
+  "answer": "Yes",
+  "acceptedAnswers": [
+   "Yes, there is"
+  ],
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "The sequence mod 2014 is purely periodic",
+    "body": "Yes. Extend the sequence backwards by $F_0=0$; the recurrence $F_{n+2}=F_{n+1}+F_n$ then holds for all $n\\ge0$.\n\nWork modulo $m=2014$ and look at the pairs $\\left(F_i \\bmod m,\\ F_{i+1}\\bmod m\\right)$ for $i=0,1,2,\\dots$. There are only $m^2$ possible pairs, so by the pigeonhole principle some pair repeats: there are indices $i<j$ with\n$$F_i\\equiv F_j,\\qquad F_{i+1}\\equiv F_{j+1}\\pmod m.$$\nChoose such a repetition with $i$ as small as possible. If $i>0$, then\n$$F_{i-1}=F_{i+1}-F_i\\equiv F_{j+1}-F_j=F_{j-1}\\pmod m,$$\nso the pair at index $i-1$ equals the pair at index $j-1$, contradicting the minimality of $i$. Hence $i=0$, and\n$$F_j\\equiv F_0=0\\pmod{2014}$$\nwith $j\\ge1$. So $F_j$ is divisible by $2014$. (In fact the first such term is $F_{54}=86267571272=2014\\cdot42833948$.)\n\n**Answer: Yes**"
+   }
+  ],
+  "topics": [
+   "number-theory",
+   "sequences-series"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo12-2014-5",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-12 2014",
+   "year": 2014,
+   "number": 5,
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "A chess tournament took place between $2n+1$ players. Every player played every other player once, with no draws. In addition, each player had a numerical rating before the tournament began, with no two players having equal ratings.\n\nIt turns out there were exactly $k$ games in which the lower-rated player beat the higher-rated player. Prove that there is some player who won no less than $n-\\sqrt{2k}$ and no more than $n+\\sqrt{2k}$ games.",
+  "image": null,
+  "choices": null,
+  "answer": "A player ranked $i$-th takes part in at least $|w_i-i|$ upsets; if all win counts were more than $\\sqrt{2k}$ from $n$, the $2r+1$ middle players ($r=\\lfloor\\sqrt{2k}\\rfloor$) would be in at least $(r+1)^2>2k$ upset participations.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Count participations in upsets",
+    "body": "Call a game an *upset* if the lower-rated player won. Number the players $P_0,P_1,\\dots,P_{2n}$ in increasing order of rating, and let $w_i$ be the number of games $P_i$ won.\n\n**Upsets per player.** If $P_i$ were involved in no upsets, it would have beaten exactly the $i$ lower-rated players, so $w_i=i$. In general,\n$$w_i=i-(\\text{losses to lower-rated players})+(\\text{wins against higher-rated players}),$$\nand both of these counts are upsets involving $P_i$. So if $u_i$ is the number of upsets involving $P_i$, then $u_i\\ge|w_i-i|$. Every upset involves two players, so $\\sum_i u_i=2k$.\n\n**The trivial case.** If $\\sqrt{2k}\\ge n$, then every player works, since $0\\le w_i\\le 2n$.\n\n**The main case.** Let $\\sqrt{2k}<n$ and suppose, for contradiction, that every player has $|w_i-n|>\\sqrt{2k}$. Let $r=\\lfloor\\sqrt{2k}\\rfloor<n$. Since $|w_i-n|$ is an integer greater than $\\sqrt{2k}\\ge r$, we get $|w_i-n|\\ge r+1$ for all $i$. For the $2r+1$ players $P_{n-d}$ with $-r\\le d\\le r$ (valid indices since $r<n$),\n$$u_{n-d}\\ge|w_{n-d}-(n-d)|\\ge|w_{n-d}-n|-|d|\\ge r+1-|d|.$$\nAdding,\n$$2k=\\sum_i u_i\\ge\\sum_{d=-r}^{r}\\left(r+1-|d|\\right)=(r+1)+2\\left(r+(r-1)+\\dots+1\\right)=(r+1)+r(r+1)=(r+1)^2.$$\nSo $\\sqrt{2k}\\ge r+1$, contradicting $r=\\lfloor\\sqrt{2k}\\rfloor$.\n\nHence some player won at least $n-\\sqrt{2k}$ and at most $n+\\sqrt{2k}$ games. ∎"
+   }
+  ],
+  "topics": [
+   "counting",
+   "inequalities",
+   "graph-theory"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ }
+]

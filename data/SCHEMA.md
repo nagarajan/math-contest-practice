@@ -6,7 +6,7 @@ The file is a JSON **array of question objects**. Figures are saved as **WebP** 
 
 `<bank>` is a bank id from `data/banks.json` (one bank per competition family: `kangaroo`, `noetic`,
 `moems`, `amc8`, `putnam`, ...). A new competition needs an entry there first (name, colour,
-scoring rules, real paper length/time). `tools/build_banks.py` writes one question file per grade
+scoring rules, real paper length/time; `"subject": "physics"` for physics banks, default math). The app shows one subject at a time (picker next to the grade). `tools/build_banks.py` writes one question file per grade
 (`app/public/banks/q/`, one file per bank and set of grades), so the `grade` field decides who sees a question.
 
 ## Question object
@@ -92,6 +92,8 @@ scoring rules, real paper length/time). `tools/build_banks.py` writes one questi
     practice-only (never in exams). Do NOT use `self` when a numeric/text answer would work.
 - `choices`: `null` unless `type` is `"mc"`.
 - `answer`: for `mc` the correct key letter. **Must match the official answer key.**
+- `answerRanges`: optional, numeric only: list of inclusive `[low, high]` pairs for keys that
+  accept a range (GATE/JAM "1.00 to 1.10"); any typed value inside a range is correct.
 - `acceptedAnswers`: optional array of additional accepted answer strings (numeric or text).
   E.g. a time answer `"3:00 PM"` with `["3 PM", "3pm", "15:00"]`.
 - `prompt`: the question text, faithfully transcribed and lightly cleaned (fix obvious
@@ -125,12 +127,22 @@ scoring rules, real paper length/time). `tools/build_banks.py` writes one questi
   `complex-numbers`, `statistics`, `graph-theory`, `games`, `calculus`, `analysis`,
   `linear-algebra`, `abstract-algebra`, `real-analysis`, `complex-analysis`, `topology`,
   `differential-equations`.
+  Physics banks use: `units-estimation`, `kinematics`, `dynamics`, `energy-momentum`, `rotation`,
+  `gravitation`, `oscillations-waves`, `fluids`, `thermodynamics`, `electrostatics`, `circuits`,
+  `magnetism`, `electromagnetism`, `optics`, `modern-physics`, `quantum`, `relativity`,
+  `nuclear-particle`, `astrophysics`, `statistical-mechanics`, `condensed-matter`,
+  `mathematical-physics` (plus `calculus`/`linear-algebra`/`differential-equations` where fitting).
 - `difficulty`: 1 (easy), 2 (medium), 3 (hard). Kangaroo: 3→1, 4→2, 5→3 points. Others: your
   judgement (MOEMS: ≤4 min → 1, 5–6 min → 2, ≥7 min → 3).
 - `duplicateOf`: if this exact problem (same question, same numbers) already exists in another
   extracted paper — in any bank — put that question's `id` here (the original then also shows
   up for this paper's grades, e.g. problems shared by AMC 10A and AMC 12A). You still need prompt/answer/choices, but you
   may set `solutions` to `[]` and `image` to `null` for duplicates.
+- `noSolution`: `true` for problems extracted without solving (see "Problems-only units" in
+  `sources/EXTRACT.md`). Then `solutions` is `[]`. If the source has an official answer key,
+  use its answer with the normal type (`mc`/`numeric`/`text`, or `self` with the official
+  result as `answer`); with no official answer use `type: "self"` and `answer: ""`. The app
+  says no solution has been written yet.
 - `reviewNote`: `null` normally. If you could not verify the official answer with your own
   solution, or the scan was unreadable, write a short note here (the question is kept but
   flagged for a human to check).

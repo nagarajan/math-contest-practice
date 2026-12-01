@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { useApp } from './state'
+import { subjectName } from './types'
 import { navigate, useRoute } from './router'
 import { HomePage } from './pages/Home'
 import { ProfilesPage } from './pages/Profiles'
@@ -28,7 +29,7 @@ function useTheme() {
 
 export default function App() {
   useTheme()
-  const { profile, settings, setSettings } = useApp()
+  const { profile, settings, setSettings, subject } = useApp()
   const route = useRoute()
   const [page, a] = route
 
@@ -51,7 +52,7 @@ export default function App() {
     <>
       <header className="topbar">
         <button className="brand" onClick={() => navigate('/')}>
-          🦘 <span>Math Contest Practice</span>
+          {subject === 'physics' ? '⚛️' : '🦘'} <span>{subjectName(subject)} Contest Practice</span>
         </button>
         {profile && !inExam && (
           <nav className="nav">

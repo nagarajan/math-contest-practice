@@ -30,6 +30,33 @@ quality bar. This brief only adds the workflow.
   errors. If a file for your slug already exists (a previous attempt), check it, keep what is
   good, and complete it.
 
+## Problems-only units (all units still pending as of 2026-11-29)
+
+Do NOT solve the problems and do NOT write solutions. For every question set
+`noSolution: true` and `solutions: []`.
+
+- Answers come only from an official answer key or official solutions in the source. If there
+  is one, use the official answer with the normal type and grading. If there is none, use
+  `type: "self"` and `answer: ""`. Never work out an answer yourself.
+- Do not set a `reviewNote` just because there is no answer or solution, or because you did
+  not check the key.
+- Everything else still applies: faithful prompts, figures, grades, topics, `difficulty` (your
+  estimate), duplicates and validation.
+
+## Physics units
+
+Physics banks (`"subject": "physics"` in `data/banks.json`) follow the problems-only rules above, plus the following.
+
+- **Topics:** use the physics topics listed in `data/SCHEMA.md`.
+- **Numeric answers:** the official value goes in `answer`, and the unit goes in `answerUnit` (e.g. `"m/s"`, `"J"`, `"N"`). Write the unit in plain text, as in `"m/s^2"` and `"kg m^2"`.
+  - When the key gives a number to limited precision, add a tolerance with `answerRanges`. Use ±1% for keys that are not given as ranges.
+  - Symbolic answers (formulas) are `type: "self"`, with the official expression in `answer` as Markdown/LaTeX.
+- **Constants and data:** keep any constants table or data sheet that the paper states inside the question prompt. If a paper has one shared data sheet, put it once in each question's prompt as a short "Use: g = 9.8 m/s², ..." line, but only the values that question needs.
+- **Figures:** physics papers rely on diagrams. Crop every figure the question needs, including circuit diagrams, graphs and tables that are printed as images.
+- **Multi-part theory problems:** a long theory problem (IPhO style) becomes one `self` question per numbered part. Each part's prompt repeats the shared setup, or a shortened version of it. Ids are `-q1a`, `-q1b`, and so on.
+- **Mixed-science papers:** for grades 1–8 science contests, extract only the physics questions (mechanics, energy, electricity, magnetism, light, sound, heat, matter and its states, astronomy and Earth-science physics). Keep their original numbers in `source.number`.
+- **Practical and experimental papers:** skip them.
+
 ## Tools
 
 - `tools/pdf.py info|text|render|crop` — see the header of the file. `text` gives text blocks with

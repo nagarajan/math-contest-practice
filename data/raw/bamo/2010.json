@@ -1,0 +1,334 @@
+[
+ {
+  "id": "bamo-bamo8-2010-a",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-8 2010",
+   "year": 2010,
+   "number": "A",
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "6-8",
+  "points": null,
+  "timeMinutes": null,
+  "type": "numeric",
+  "prompt": "We write $\\{a,b,c\\}$ for the set of three different positive integers $a$, $b$, and $c$. By choosing some or all of the numbers $a$, $b$ and $c$, we can form seven nonempty subsets of $\\{a,b,c\\}$. We can then calculate the sum of the elements of each subset. For example, for the set $\\{4,7,42\\}$ we will find sums of $4$, $7$, $42$, $11$, $46$, $49$, and $53$ for its seven subsets. Since $7$, $11$, and $53$ are prime, the set $\\{4,7,42\\}$ has exactly three subsets whose sums are prime. (Recall that prime numbers are numbers with exactly two different factors, $1$ and themselves. In particular, the number $1$ is not prime.)\n\nWhat is the largest possible number of subsets with prime sums that a set of three different positive integers can have? Give an example of a set $\\{a,b,c\\}$ that has that number of subsets with prime sums, and explain why no other three-element set could have more.",
+  "image": null,
+  "choices": null,
+  "answer": "5",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Example and parity argument",
+    "body": "**Five is possible.** The set $\\{2,3,11\\}$ has subset sums $2,3,11,5,13,14,16$, and the first five are prime.\n\n**Six or seven is impossible.** The only even prime is $2$, so every even subset sum other than $2$ is not prime. Look at how many of $a,b,c$ are even.\n\n- **Three odd numbers.** Then $a+b$, $b+c$, $c+a$ are even, and each is at least $1+3=4$, so none is prime. At most $4$ sums are prime.\n- **Exactly one even number, say $a$.** Then $a$, $b+c$ and $a+b+c$ are even. Since $b+c\\ge 1+3=4$ and $a+b+c>b+c$, the sums $b+c$ and $a+b+c$ are not prime. At most $5$ sums are prime.\n- **Exactly two even numbers, say $a<b$.** Then $a$, $b$, $a+b$ are even. Since $b>a\\ge 2$, we have $b\\ge4$ and $a+b\\ge 6$, so $b$ and $a+b$ are not prime. At most $5$ sums are prime.\n- **Three even numbers.** All seven sums are even, and only the smallest element can equal $2$, so at most $1$ sum is prime.\n\nIn every case at most five subset sums are prime.\n\n**Answer: $5$** (for example $\\{2,3,11\\}$)"
+   }
+  ],
+  "topics": [
+   "number-theory",
+   "logic"
+  ],
+  "difficulty": 1,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo8-2010-b",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-8 2010",
+   "year": 2010,
+   "number": "B",
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "6-8",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "A clue \"$k$ digits, sum is $n$\" gives a number $k$ and the sum of $k$ distinct, nonzero digits. An answer for that clue consists of $k$ digits with sum $n$. For example, the clue \"Three digits, sum is $23$\" has only one answer: $6,8,9$. The clue \"Three digits, sum is $8$\" has two answers: $1,3,4$ and $1,2,5$.\n\nIf the clue \"Four digits, sum is $n$\" has the largest number of answers for any four-digit clue, then what is the value of $n$? How many answers does this clue have? Explain why no other four-digit clue can have more answers.",
+  "image": null,
+  "choices": null,
+  "answer": "$n=20$, which has $12$ answers; every other sum has at most $11$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Count the sets for every sum",
+    "body": "An answer is a set of four distinct digits from $1,\\dots,9$. The possible sums run from $1+2+3+4=10$ to $6+7+8+9=30$.\n\n**Symmetry.** Replacing every digit $d$ by $10-d$ turns a set with sum $s$ into a set with sum $40-s$, and this is a one-to-one correspondence. So sum $s$ and sum $40-s$ have the same number of answers, and it is enough to examine $s=10,\\dots,20$.\n\n**Answers for sum $20$**, listed by smallest digit:\n\n- smallest digit $1$: $\\{1,2,8,9\\},\\{1,3,7,9\\},\\{1,4,6,9\\},\\{1,4,7,8\\},\\{1,5,6,8\\}$;\n- smallest digit $2$: $\\{2,3,6,9\\},\\{2,3,7,8\\},\\{2,4,5,9\\},\\{2,4,6,8\\},\\{2,5,6,7\\}$;\n- smallest digit $3$: $\\{3,4,5,8\\},\\{3,4,6,7\\}$;\n- smallest digit $4$ or more: impossible, since $4+5+6+7=22>20$.\n\nThat is $12$ answers.\n\n**The other sums.** Let $A(s,n,k)$ be the number of sets of $n$ distinct digits from $1,\\dots,k$ with sum $s$. A set either contains $k$ or it does not, so\n$$A(s,n,k)=A(s-k,\\,n-1,\\,k-1)+A(s,\\,n,\\,k-1),$$\nwith $A(s,1,k)=1$ if $1\\le s\\le k$ and $0$ otherwise. Filling in the tables for $n=2$, then $n=3$, then $n=4$ (or simply listing all $\\binom94=126$ sets) gives, for four digits up to $9$:\n\n| sum | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| answers | 1 | 1 | 2 | 3 | 5 | 6 | 8 | 9 | 11 | 11 | 12 |\n\nBy symmetry the sums $21,\\dots,30$ have $11,11,9,8,6,5,3,2,1,1$ answers. (Check: the counts add up to $126$.)\n\nSo the clue \"Four digits, sum is $20$\" has the most answers, namely $12$, and every other four-digit clue has at most $11$.\n\n**Answer: $n=20$, with $12$ answers**"
+   }
+  ],
+  "topics": [
+   "counting"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo8-2010-c",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-8 2010",
+   "year": 2010,
+   "number": "C",
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "6-8",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Suppose $a,b,c$ are real numbers such that $a+b\\ge0$, $b+c\\ge0$, and $c+a\\ge0$. Prove that\n$$a+b+c\\ge\\frac{|a|+|b|+|c|}{3}.$$\n(Note: $|x|$ is called the *absolute value* of $x$ and is defined as follows. If $x\\ge0$ then $|x|=x$; and if $x<0$ then $|x|=-x$. For example, $|6|=6$, $|0|=0$ and $|-6|=6$.)",
+  "image": null,
+  "choices": null,
+  "answer": "Show $a+b+c\\ge a$ and $a+b+c\\ge -a$, so $a+b+c\\ge|a|$; likewise for $b,c$; add and divide by $3$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Bound each absolute value",
+    "body": "From $b+c\\ge0$ we get $a+b+c\\ge a$.\n\nAdding $a+b\\ge0$ and $c+a\\ge0$ gives $2a+b+c\\ge0$, that is, $a+b+c\\ge -a$.\n\nSince $|a|$ equals $a$ or $-a$, in either case\n$$a+b+c\\ge|a|.$$\nIn exactly the same way, $a+b+c\\ge|b|$ and $a+b+c\\ge|c|$. Adding the three inequalities,\n$$3(a+b+c)\\ge|a|+|b|+|c|,$$\nand dividing by $3$ gives the result. ∎"
+   },
+   {
+    "title": "Cases on the signs",
+    "body": "At most one of $a,b,c$ is negative: if two of them were negative, their sum would be negative, contrary to the hypotheses.\n\n- If $a,b,c\\ge0$, then $|a|+|b|+|c|=a+b+c\\ge0$, and $a+b+c\\ge\\frac{a+b+c}{3}$.\n- Otherwise, by symmetry let $c<0\\le a,b$. Then\n$$a+b+c-\\frac{|a|+|b|+|c|}{3}=a+b+c-\\frac{a+b-c}{3}=\\frac{2a+2b+4c}{3}=\\frac{2(a+c)+2(b+c)}{3}\\ge0.$$\n\nIn both cases the inequality holds. ∎"
+   }
+  ],
+  "topics": [
+   "inequalities",
+   "algebra"
+  ],
+  "difficulty": 1,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo8-2010-d",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-8 2010",
+   "year": 2010,
+   "number": "D",
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "6-8",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Place eight rooks on a standard $8\\times8$ chessboard so that no two are in the same row or column. With the standard rules of chess, this means that no two rooks are attacking each other. Now paint $27$ of the remaining squares (not currently occupied by rooks) red.\n\nProve that no matter how the rooks are arranged and which set of $27$ squares are painted, it is always possible to move some or all of the rooks so that:\n\n- All the rooks are still on unpainted squares.\n- The rooks are still not attacking each other (no two are in the same row or same column).\n- At least one formerly empty square now has a rook on it; that is, the rooks are not on the same $8$ squares as before.",
+  "image": null,
+  "choices": null,
+  "answer": "Each of the $\\binom82=28$ pairs of rooks determines the two other corners of its rectangle; these $28$ pairs of empty squares are disjoint, so some pair avoids all $27$ red squares — swap those two rooks onto it.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Pigeonhole on pairs of rooks",
+    "body": "Take any two rooks, at $(r_1,c_1)$ and $(r_2,c_2)$ (row, column), with $r_1\\ne r_2$ and $c_1\\ne c_2$. The squares $(r_1,c_2)$ and $(r_2,c_1)$ — the other two corners of the rectangle they span — are empty, because the only rook in row $r_1$ is in column $c_1\\ne c_2$, and similarly for $(r_2,c_1)$. Call these two squares the *partner squares* of the pair.\n\nIf we move the two rooks to their partner squares and leave the other six where they are, each row and each column still contains exactly one rook, so no two rooks attack each other, and two formerly empty squares are now occupied.\n\n**Different pairs have disjoint partner squares.** An empty square $(r,c)$ is a partner square only of the pair consisting of the rook in row $r$ and the rook in column $c$ (these are two different rooks, since $(r,c)$ itself is empty). So each empty square belongs to at most one pair.\n\nThere are $\\binom82=28$ pairs of rooks, and their partner-square pairs are disjoint. Each of the $27$ red squares lies in at most one of these $28$ partner pairs, so by the pigeonhole principle at least one pair of rooks has both partner squares unpainted. Moving these two rooks to their partner squares satisfies all three conditions. ∎"
+   }
+  ],
+  "topics": [
+   "counting",
+   "logic"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo8-2010-e",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-8 2010",
+   "year": 2010,
+   "number": "E",
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "6-8",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "All vertices of a polygon $P$ lie at points with integer coordinates in the plane, and all sides of $P$ have integer lengths. Prove that the perimeter of $P$ must be an even number.",
+  "image": null,
+  "choices": null,
+  "answer": "For each side, $L^2=\\Delta x^2+\\Delta y^2$ gives $L\\equiv\\Delta x+\\Delta y\\pmod 2$; summing around the polygon, $\\sum\\Delta x=\\sum\\Delta y=0$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Parity of each side",
+    "body": "Let the vertices in order be $(x_1,y_1),\\dots,(x_n,y_n)$, and put $(x_{n+1},y_{n+1})=(x_1,y_1)$. For side $i$ let $\\Delta x_i=x_{i+1}-x_i$ and $\\Delta y_i=y_{i+1}-y_i$; these are integers, and the side length $L_i$ is an integer with\n$$L_i^2=\\Delta x_i^2+\\Delta y_i^2.$$\nFor every integer $m$, $m^2=m\\cdot m$ has the same parity as $m$ (i.e. $m^2\\equiv m\\pmod 2$). Therefore\n$$L_i\\equiv L_i^2=\\Delta x_i^2+\\Delta y_i^2\\equiv\\Delta x_i+\\Delta y_i\\pmod 2.$$\nSumming over all sides,\n$$L_1+\\dots+L_n\\equiv\\sum_{i=1}^n\\Delta x_i+\\sum_{i=1}^n\\Delta y_i\\pmod 2.$$\nGoing once around the polygon returns to the starting vertex, so $\\sum\\Delta x_i=0$ and $\\sum\\Delta y_i=0$. Hence the perimeter $L_1+\\dots+L_n$ is even. ∎"
+   }
+  ],
+  "topics": [
+   "number-theory",
+   "geometry"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo12-2010-1",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-12 2010",
+   "year": 2010,
+   "number": 1,
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Suppose $a,b,c$ are real numbers such that $a+b\\ge0$, $b+c\\ge0$, and $c+a\\ge0$. Prove that\n$$a+b+c\\ge\\frac{|a|+|b|+|c|}{3}.$$\n(Note: $|x|$ is called the *absolute value* of $x$ and is defined as follows. If $x\\ge0$ then $|x|=x$; and if $x<0$ then $|x|=-x$. For example, $|6|=6$, $|0|=0$ and $|-6|=6$.)",
+  "image": null,
+  "choices": null,
+  "answer": "Show $a+b+c\\ge a$ and $a+b+c\\ge -a$, so $a+b+c\\ge|a|$; likewise for $b,c$; add and divide by $3$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [],
+  "topics": [
+   "inequalities",
+   "algebra"
+  ],
+  "difficulty": 1,
+  "duplicateOf": "bamo-bamo8-2010-c",
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo12-2010-2",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-12 2010",
+   "year": 2010,
+   "number": 2,
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Place eight rooks on a standard $8\\times8$ chessboard so that no two are in the same row or column. With the standard rules of chess, this means that no two rooks are attacking each other. Now paint $27$ of the remaining squares (not currently occupied by rooks) red.\n\nProve that no matter how the rooks are arranged and which set of $27$ squares are painted, it is always possible to move some or all of the rooks so that:\n\n- All the rooks are still on unpainted squares.\n- The rooks are still not attacking each other (no two are in the same row or same column).\n- At least one formerly empty square now has a rook on it; that is, the rooks are not on the same $8$ squares as before.",
+  "image": null,
+  "choices": null,
+  "answer": "Each of the $\\binom82=28$ pairs of rooks determines the two other corners of its rectangle; these $28$ pairs of empty squares are disjoint, so some pair avoids all $27$ red squares — swap those two rooks onto it.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [],
+  "topics": [
+   "counting",
+   "logic"
+  ],
+  "difficulty": 2,
+  "duplicateOf": "bamo-bamo8-2010-d",
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo12-2010-3",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-12 2010",
+   "year": 2010,
+   "number": 3,
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "All vertices of a polygon $P$ lie at points with integer coordinates in the plane, and all sides of $P$ have integer lengths. Prove that the perimeter of $P$ must be an even number.",
+  "image": null,
+  "choices": null,
+  "answer": "For each side, $L^2=\\Delta x^2+\\Delta y^2$ gives $L\\equiv\\Delta x+\\Delta y\\pmod 2$; summing around the polygon, $\\sum\\Delta x=\\sum\\Delta y=0$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [],
+  "topics": [
+   "number-theory",
+   "geometry"
+  ],
+  "difficulty": 2,
+  "duplicateOf": "bamo-bamo8-2010-e",
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo12-2010-4",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-12 2010",
+   "year": 2010,
+   "number": 4,
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Acute triangle $ABC$ has $\\angle BAC<45^\\circ$. Point $D$ lies in the interior of triangle $ABC$ so that $BD=CD$ and $\\angle BDC=4\\angle BAC$. Point $E$ is the reflection of $C$ across line $AB$, and point $F$ is the reflection of $B$ across line $AC$. Prove that lines $AD$ and $EF$ are perpendicular.",
+  "image": null,
+  "choices": null,
+  "answer": "With $A=0$, $B=p$, $C=q\\omega$ ($\\omega=e^{i\\alpha}$): $E=q\\bar\\omega$, $F=p\\omega^2$, $D=\\frac{\\omega(p\\omega^3-q)}{\\omega^4-1}$, and $\\frac{F-E}{D}=\\omega^2-\\omega^{-2}=2i\\sin2\\alpha$ is purely imaginary.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Complex numbers",
+    "body": "Let $\\alpha=\\angle BAC$ and $\\omega=e^{i\\alpha}$. Place $A$ at the origin with $B$ on the positive real axis and $C$ above it:\n$$B=p,\\qquad C=q\\omega\\qquad(p,q>0).$$\n\n**$E$ and $F$.** Reflection across line $AB$ (the real axis) is complex conjugation, so $E=\\overline{q\\omega}=q\\omega^{-1}$. Reflection across line $AC$ (the line through $0$ at angle $\\alpha$) is $z\\mapsto\\omega^2\\bar z$, so $F=\\omega^2p=p\\omega^2$. Hence\n$$F-E=p\\omega^2-q\\omega^{-1}=\\omega^{-1}\\left(p\\omega^3-q\\right).$$\n\n**$D$.** The vertices $A,B,C$ are in counterclockwise order, and $D$ lies inside the triangle, on the same side of $BC$ as $A$; so $D,B,C$ are also in counterclockwise order. Since $DB=DC$ and $\\angle BDC=4\\alpha<180^\\circ$, rotating the vector $B-D$ counterclockwise by $4\\alpha$ gives $C-D$:\n$$C-D=\\omega^4(B-D)\\quad\\Longrightarrow\\quad D(\\omega^4-1)=p\\omega^4-q\\omega\\quad\\Longrightarrow\\quad D=\\frac{\\omega\\left(p\\omega^3-q\\right)}{\\omega^4-1}.$$\n(Here $\\omega^4\\ne1$ because $0<4\\alpha<180^\\circ$.)\n\n**The ratio.** Since $0<3\\alpha<135^\\circ$, $\\omega^3$ is not real, so $p\\omega^3-q\\neq0$ and we may cancel:\n$$\\frac{F-E}{D}=\\frac{\\omega^{-1}(p\\omega^3-q)(\\omega^4-1)}{\\omega(p\\omega^3-q)}=\\frac{\\omega^4-1}{\\omega^2}=\\omega^2-\\omega^{-2}=2i\\sin2\\alpha.$$\nThis is a nonzero purely imaginary number (as $0<2\\alpha<90^\\circ$). So the vector $\\overrightarrow{EF}$ is the vector $\\overrightarrow{AD}$ rotated by $90^\\circ$ and scaled by $2\\sin2\\alpha$; hence $AD\\perp EF$. ∎"
+   }
+  ],
+  "topics": [
+   "geometry",
+   "complex-numbers"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo12-2010-5",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO-12 2010",
+   "year": 2010,
+   "number": 5,
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $a$, $b$, $c$, and $d$ be positive real numbers satisfying $abcd=1$. Prove that\n$$\\frac{1}{\\sqrt{\\frac12+a+ab+abc}}+\\frac{1}{\\sqrt{\\frac12+b+bc+bcd}}+\\frac{1}{\\sqrt{\\frac12+c+cd+cda}}+\\frac{1}{\\sqrt{\\frac12+d+da+dab}}\\ge\\sqrt2.$$",
+  "image": null,
+  "choices": null,
+  "answer": "By AM-GM, $\\frac{1}{\\sqrt{\\frac12+S}}\\ge\\frac{\\sqrt2}{1+S}$; and with $abcd=1$ the four values $\\frac{1}{1+a+ab+abc},\\dots$ add up to exactly $1$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "AM-GM, then a telescoping identity",
+    "body": "Let\n$$S_a=a+ab+abc,\\quad S_b=b+bc+bcd,\\quad S_c=c+cd+cda,\\quad S_d=d+da+dab.$$\n\n**Step 1.** By AM-GM,\n$$1+S_a=\\tfrac12+\\left(\\tfrac12+S_a\\right)\\ge2\\sqrt{\\tfrac12\\left(\\tfrac12+S_a\\right)}=\\sqrt2\\,\\sqrt{\\tfrac12+S_a},$$\nso $\\dfrac{1}{\\sqrt{\\frac12+S_a}}\\ge\\dfrac{\\sqrt2}{1+S_a}$, and similarly for $b,c,d$. Hence the left-hand side is at least\n$$\\sqrt2\\left(\\frac1{1+S_a}+\\frac1{1+S_b}+\\frac1{1+S_c}+\\frac1{1+S_d}\\right).$$\n\n**Step 2.** Using $abcd=1$,\n$$c(1+S_d)=c+cd+cda+cdab=c+cd+cda+1=1+S_c,$$\nand in the same way $1+S_b=b(1+S_c)$ and $1+S_a=a(1+S_b)$. Writing $T=1+S_d$, we get $1+S_c=cT$, $1+S_b=bcT$, $1+S_a=abcT$. Therefore\n$$\\frac1{1+S_a}+\\frac1{1+S_b}+\\frac1{1+S_c}+\\frac1{1+S_d}=\\frac1T\\left(\\frac1{abc}+\\frac1{bc}+\\frac1c+1\\right)=\\frac{d+da+dab+1}{T}=1,$$\nbecause $\\frac1{abc}=d$, $\\frac1{bc}=ad$, $\\frac1c=abd$.\n\nCombining the two steps, the left-hand side is at least $\\sqrt2$. ∎"
+   },
+   {
+    "title": "Substitution",
+    "body": "Choose positive $w,x,y,z$ with $a=\\frac xw$, $b=\\frac yx$, $c=\\frac zy$, $d=\\frac wz$ (for example $w=1$, $x=a$, $y=ab$, $z=abc$; then $d=\\frac1{abc}=\\frac wz$). Scaling all four by the same factor changes nothing, so we may assume $w+x+y+z=\\frac12$. Then\n$$\\tfrac12+a+ab+abc=\\tfrac12+\\frac{x+y+z}{w}=\\tfrac12+\\frac{\\frac12-w}{w}=\\frac{1-w}{2w},$$\nso the first term equals $\\sqrt{\\frac{2w}{1-w}}$, and similarly the others are $\\sqrt{\\frac{2x}{1-x}},\\sqrt{\\frac{2y}{1-y}},\\sqrt{\\frac{2z}{1-z}}$.\n\n**Lemma.** If $0<t<\\frac12$, then $\\sqrt{\\frac{t}{1-t}}>2t$. Indeed, this is equivalent (both sides positive) to $t>4t^2(1-t)$, i.e. $1>4t-4t^2$, i.e. $(2t-1)^2>0$, which holds since $t\\ne\\frac12$.\n\nEach of $w,x,y,z$ lies in $(0,\\frac12)$, so the sum is greater than\n$$\\sqrt2\\,(2w+2x+2y+2z)=\\sqrt2\\cdot1=\\sqrt2.$$\n∎"
+   }
+  ],
+  "topics": [
+   "inequalities",
+   "algebra"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ }
+]

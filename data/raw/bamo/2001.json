@@ -1,0 +1,181 @@
+[
+ {
+  "id": "bamo-bamo12-2001-1",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO 2001",
+   "year": 2001,
+   "number": 1,
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Each vertex of a regular $17$-gon is colored red, blue, or green in such a way that no two adjacent vertices have the same color. Call a triangle \"multicolored\" if its vertices are colored red, blue, and green, in some order. Prove that the $17$-gon can be cut along nonintersecting diagonals to form at least two multicolored triangles.\n\n(A *diagonal* of a polygon is a line segment connecting two nonadjacent vertices. Diagonals are called *nonintersecting* if each pair of them either intersect in a vertex or do not intersect at all.)",
+  "image": null,
+  "choices": null,
+  "answer": "Since $17$ is odd, some three consecutive vertices $P,Q,R$ have three different colors; then two diagonals with a common endpoint among $T,P,Q,R,S$ (the two outer neighbours added) always cut off two multicolored triangles.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Three consecutive vertices of different colors",
+    "body": "Call the colors $1,2,3$.\n\n**Step 1: some three consecutive vertices have three different colors.** Suppose not. For three consecutive vertices $u,v,w$ we have $u\\ne v$ and $v\\ne w$, so if they are not all different then $u=w$ (same color). Then every vertex has the same color as the vertex two steps further along. Going around the $17$-gon in steps of two, since $17$ is odd we visit every vertex, so all vertices would have the same color, contradicting that adjacent vertices differ.\n\nSo there are consecutive vertices $P,Q,R$; rename the colors so that $P,Q,R$ have colors $1,2,3$. Let $T$ be the vertex before $P$ and $S$ the vertex after $R$ (they are distinct, as the polygon has $17$ vertices). Then $T\\ne 1$ (adjacent to $P$) and $S\\ne 3$ (adjacent to $R$).\n\n**Step 2: two diagonals.** In each case the two diagonals share an endpoint, so they do not cross, and each cuts off a triangle from the polygon.\n- If $T$ has color $2$: cut along $PR$ and $TR$. The triangles $PQR$ (colors $1,2,3$) and $TPR$ (colors $2,1,3$) are multicolored.\n- If $S$ has color $2$: cut along $PR$ and $PS$. The triangles $PQR$ $(1,2,3)$ and $PRS$ $(1,3,2)$ are multicolored.\n- Otherwise $T$ has color $3$ and $S$ has color $1$: cut along $QT$ and $QS$. The triangles $TPQ$ $(3,1,2)$ and $QRS$ $(2,3,1)$ are multicolored.\n\nIn every case we obtain at least two multicolored triangles. ∎"
+   }
+  ],
+  "topics": [
+   "geometry",
+   "logic",
+   "counting"
+  ],
+  "difficulty": 1,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo12-2001-2",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO 2001",
+   "year": 2001,
+   "number": 2,
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $JHIZ$ be a rectangle, and let $A$ and $C$ be points on sides $ZI$ and $ZJ$, respectively. The perpendicular from $A$ to $CH$ intersects line $HI$ in $X$, and the perpendicular from $C$ to $AH$ intersects line $HJ$ in $Y$. Prove that $X$, $Y$ and $Z$ are collinear (lie on the same line).",
+  "image": null,
+  "choices": null,
+  "answer": "With $J=(0,0)$, $H=(w,0)$, $I=(w,h)$, $Z=(0,h)$, $A=(a,h)$, $C=(0,c)$ one gets $X=\\big(w,\\,h+\\tfrac{w(w-a)}{c}\\big)$, $Y=\\big(-\\tfrac{hc}{w-a},\\,0\\big)$, and the vectors $ZX$, $ZY$ are parallel.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Coordinates",
+    "body": "Place $J=(0,0)$, $H=(w,0)$, $I=(w,h)$, $Z=(0,h)$, and let $A=(a,h)$, $C=(0,c)$ with $0\\le a<w$ and $0<c\\le h$ (if $A=I$ or $C=J$, one of the points $X,Y$ does not exist).\n\n**The point $X$.** $\\vec{HC}=(-w,c)$. The line through $A$ perpendicular to $CH$ is $\\{P:(P-A)\\cdot(w,-c)=0\\}$. On line $HI$ ($x=w$) this reads $w(w-a)-c(y-h)=0$, so\n$$X=\\Big(w,\\ h+\\frac{w(w-a)}{c}\\Big).$$\n\n**The point $Y$.** $\\vec{HA}=(a-w,h)$. The line through $C$ perpendicular to $AH$ is $\\{P:(P-C)\\cdot(w-a,-h)=0\\}$. On line $HJ$ ($y=0$) this reads $x(w-a)+hc=0$, so\n$$Y=\\Big(-\\frac{hc}{w-a},\\ 0\\Big).$$\n\n**Collinearity.** $\\vec{ZX}=\\Big(w,\\ \\dfrac{w(w-a)}{c}\\Big)$ and $\\vec{ZY}=\\Big(-\\dfrac{hc}{w-a},\\ -h\\Big)$. Their cross product is\n$$w\\cdot(-h)-\\frac{w(w-a)}{c}\\cdot\\Big(-\\frac{hc}{w-a}\\Big)=-wh+wh=0,$$\nso the vectors are parallel and $X$, $Y$, $Z$ are collinear. ∎"
+   },
+   {
+    "title": "Similar right triangles",
+    "body": "Triangles $XIA$ and $HJC$ are right-angled at $I$ and $J$. Their angles at $A$ and $C$ are equal, because the sides $AX\\perp CH$ and $AI\\perp CJ$ are pairwise perpendicular. Hence $\\triangle XIA\\sim\\triangle HJC$ and $\\dfrac{XI}{AI}=\\dfrac{HJ}{CJ}$. In the same way ($CY\\perp AH$, $CJ\\perp AI$) $\\triangle YJC\\sim\\triangle HIA$, so $\\dfrac{YJ}{CJ}=\\dfrac{HI}{AI}$. Multiplying, $XI\\cdot YJ=HJ\\cdot HI$.\n\nSince $ZI=HJ$ and $ZJ=HI$, this says $\\dfrac{XI}{ZI}=\\dfrac{ZJ}{YJ}$, so the right triangles $XIZ$ and $ZJY$ (right angles at $I$ and $J$) are similar, giving $\\angle XZI=\\angle ZYJ=90^\\circ-\\angle YZJ$. $X$ lies beyond $I$ on ray $HI$ and $Y$ beyond $J$ on ray $HJ$, so going around $Z$:\n$$\\angle XZI+\\angle IZJ+\\angle JZY=\\angle XZI+90^\\circ+\\big(90^\\circ-\\angle XZI\\big)=180^\\circ,$$\nand $X,Z,Y$ are collinear. ∎"
+   }
+  ],
+  "topics": [
+   "geometry"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo12-2001-3",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO 2001",
+   "year": 2001,
+   "number": 3,
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "numeric",
+  "prompt": "Let $f(n)$ be a function satisfying the following three conditions for all positive integers $n$:\n\n(a) $f(n)$ is a positive integer,\n\n(b) $f(n+1)>f(n)$,\n\n(c) $f(f(n))=3n$.\n\nFind $f(2001)$.",
+  "image": null,
+  "choices": null,
+  "answer": "3816",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Pin down f on powers of 3, then fill in",
+    "body": "**Small values.** If $f(1)=1$ then $f(f(1))=1\\ne 3$, so $f(1)\\ge 2>1$. As $f$ is strictly increasing, $f(f(1))>f(1)$, i.e. $3>f(1)$. So $f(1)=2$ and $f(2)=f(f(1))=3$.\n\n**Lemma.** For all $k\\ge 0$: $f(3^k)=2\\cdot3^k$ and $f(2\\cdot 3^k)=3^{k+1}$.\n\nTrue for $k=0$. If it holds for $k$, then $f(3^{k+1})=f\\big(f(2\\cdot3^k)\\big)=3\\cdot 2\\cdot 3^k=2\\cdot3^{k+1}$ and $f(2\\cdot3^{k+1})=f\\big(f(3^{k+1})\\big)=3^{k+2}$.\n\n**Filling the gaps.** The $3^k+1$ consecutive integers $3^k,3^k+1,\\dots,2\\cdot3^k$ are mapped, strictly increasingly, into the integers from $f(3^k)=2\\cdot3^k$ to $f(2\\cdot3^k)=3^{k+1}$, and there are exactly $3^k+1$ of those. So no value can be skipped:\n$$f(3^k+m)=2\\cdot 3^k+m\\qquad(0\\le m\\le 3^k).$$\nApplying $f$ once more, $f(2\\cdot3^k+m)=f\\big(f(3^k+m)\\big)=3(3^k+m)$ for $0\\le m\\le 3^k$.\n\n**Compute.** $2001=2\\cdot 3^6+543$ with $3^6=729$ and $0\\le 543\\le 729$. Therefore\n$$f(2001)=3(729+543)=3\\cdot1272=3816.$$\n(The formulas above do define a function with all three properties, so the value is attained.)\n\n**Answer: $3816$**"
+   },
+   {
+    "title": "Base 3",
+    "body": "The formulas from the first solution say, in base $3$: if $n$ starts with digit $1$, $f(n)$ is $n$ with that leading $1$ replaced by $2$; if $n$ starts with digit $2$, $f(n)$ is $n$ with the leading $2$ replaced by $1$ and a $0$ appended (multiplied by $3$). One checks directly that this function is increasing and that applying it twice appends a $0$, i.e. multiplies by $3$.\n\nIn base $3$, $2001=2202010_3$. Replacing the leading $2$ by $1$ and appending $0$ gives\n$$f(2001)=12020100_3=3^7+2\\cdot3^6+2\\cdot 3^4+3^2=2187+1458+162+9=3816.$$\n\n**Answer: $3816$**"
+   }
+  ],
+  "topics": [
+   "functional-equations",
+   "number-theory"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo12-2001-4",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO 2001",
+   "year": 2001,
+   "number": 4,
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "A kingdom consists of $12$ cities located on a one-way circular road. A magician comes on the $13$th of every month to cast spells. He starts at the city which was the $5$th down the road from the one that he started at during the last month (for example, if the cities are numbered $1$–$12$ clockwise, and the direction of travel is clockwise, and he started at city #9 last month, he will start at city #2 this month). At each city that he visits, the magician casts a spell if the city is not already under the spell, and then moves on to the next city. If he arrives at a city which is already under the spell, then he removes the spell from this city, and leaves the kingdom until the next month. Last Thanksgiving the capital city was free of the spell. Prove that it will be free of the spell this Thanksgiving as well.",
+  "image": null,
+  "choices": null,
+  "answer": "Encode the state as $X=\\sum_{\\text{free } k}2^k$; a visit starting at city $k$ adds $2^k$ modulo $2^{12}-1$. In a year he starts once at every city, adding $2^{12}-1\\equiv 0$, so the whole state (in particular the capital) repeats.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Binary addition with end-around carry",
+    "body": "Number the cities $0,1,\\dots,11$ in the direction of travel. Encode a state by\n$$X=\\sum_{k\\text{ free}}2^k,\\qquad 0\\le X\\le m:=2^{12}-1,$$\nso the binary digit $k$ of $X$ is $1$ exactly when city $k$ is free.\n\n**A visit is an addition.** Suppose the magician starts at city $k$. He spells the free cities $k,k+1,\\dots,j-1$ and frees the first spelled city $j$ he reaches (indices mod $12$). In binary: the digits $k,\\dots,j-1$ are $1$ and become $0$, and digit $j$ is $0$ and becomes $1$. This is exactly the effect of adding $2^k$ with carries, where a carry out of digit $11$ (worth $2^{12}\\equiv1\\pmod m$) is fed into digit $0$. Hence the new code $X'$ satisfies\n$$X'\\equiv X+2^k\\pmod m.$$\n(This also covers the extreme states: if all cities are free he spells all $12$, returns to $k$ and frees it, giving $2^k\\equiv m+2^k$; if none is free he just frees city $k$.)\n\n**Codes determine states after a visit.** After a visit at least one city is free, so $X'\\ne 0$; hence $X'$ is the unique number in $\\{1,\\dots,m\\}$ in its residue class mod $m$.\n\n**A whole year.** Between two Thanksgivings there are exactly $12$ visits (one on the $13$th of each month). The starting cities are $s,s+5,s+10,\\dots,s+55\\pmod{12}$; since $\\gcd(5,12)=1$ these are all $12$ cities, each once. So after the year\n$$X_{\\text{new}}\\equiv X_{\\text{old}}+\\sum_{k=0}^{11}2^k=X_{\\text{old}}+m\\equiv X_{\\text{old}}\\pmod m.$$\nLast Thanksgiving the capital was free, so $X_{\\text{old}}\\ge1$, i.e. $X_{\\text{old}}\\in\\{1,\\dots,m\\}$; and $X_{\\text{new}}\\in\\{1,\\dots,m\\}$ as it is the code after a visit. Two numbers in $\\{1,\\dots,m\\}$ that are congruent mod $m$ are equal, so $X_{\\text{new}}=X_{\\text{old}}$: every city is in the same state as a year ago. In particular the capital is free this Thanksgiving. ∎"
+   }
+  ],
+  "topics": [
+   "number-theory",
+   "logic"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bamo-bamo12-2001-5",
+  "bank": "bamo",
+  "source": {
+   "contest": "BAMO",
+   "paper": "BAMO 2001",
+   "year": 2001,
+   "number": 5,
+   "url": "https://www.bamo.org/archives/problems_and_solutions/"
+  },
+  "grade": "9-12",
+  "points": null,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "For each positive integer $n$, let $a_n$ be the number of permutations $\\tau$ of $\\{1,2,\\ldots,n\\}$ such that $\\tau(\\tau(\\tau(x)))=x$ for $x=1,2,\\ldots,n$. The first few values are\n$$a_1=1,\\quad a_2=1,\\quad a_3=3,\\quad a_4=9.$$\nProve that $3^{334}$ divides $a_{2001}$.\n\n(A permutation of $\\{1,2,\\ldots,n\\}$ is a rearrangement of the numbers $\\{1,2,\\ldots,n\\}$, or equivalently, a one-to-one and onto function from $\\{1,2,\\ldots,n\\}$ to $\\{1,2,\\ldots,n\\}$. For example, one permutation of $\\{1,2,3\\}$ is the rearrangement $\\{2,1,3\\}$, which is equivalent to the function $\\sigma:\\{1,2,3\\}\\to\\{1,2,3\\}$ defined by $\\sigma(1)=2$, $\\sigma(2)=1$, $\\sigma(3)=3$.)",
+  "image": null,
+  "choices": null,
+  "answer": "Use $a_n=a_{n-1}+(n-1)(n-2)a_{n-3}$; for $n\\not\\equiv0\\pmod 3$ the coefficient is divisible by $3$, and for $n\\equiv 0$ combining three steps gives $a_n=(1+(n-1)(n-2))a_{n-3}+(n-2)(n-3)a_{n-4}+(n-3)(n-4)a_{n-5}$ with all coefficients divisible by $3$; induction gives $3^{\\lfloor (n+3)/6\\rfloor}\\mid a_n$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "A recurrence and 3-adic bookkeeping",
+    "body": "**Recurrence.** $\\tau^3=\\mathrm{id}$ means every cycle of $\\tau$ has length dividing $3$, i.e. every element is a fixed point or lies in a $3$-cycle. Set $a_0=1$. For $n\\ge3$, either $n$ is fixed (then the rest is counted by $a_{n-1}$) or $n$ lies in a $3$-cycle $n\\to i\\to j\\to n$, with $(i,j)$ chosen in $(n-1)(n-2)$ ways and the rest counted by $a_{n-3}$. So\n$$a_n=a_{n-1}+(n-1)(n-2)\\,a_{n-3}\\qquad(n\\ge 3).$$\nThis gives $a_0,\\dots,a_5=1,1,1,3,9,21$.\n\nWrite $v(N)$ for the exponent of $3$ in a positive integer $N$; recall $v(x+y)\\ge\\min(v(x),v(y))$. Let $g(n)=\\left\\lfloor\\frac{n+3}{6}\\right\\rfloor$, so $g=0$ for $n=0,1,2$, $g=1$ for $3\\le n\\le 8$, and $g$ increases by $1$ exactly at $n\\equiv 3\\pmod 6$.\n\n**Claim.** $v(a_n)\\ge g(n)$ for all $n\\ge0$.\n\n*Base:* $n\\le 2$: $g=0$. $n=3,4,5$: $a_n=3,9,21$ are divisible by $3$ and $g=1$.\n\n*Step, $n\\ge 6$, $n\\not\\equiv 0\\pmod 3$:* then $3\\mid(n-1)(n-2)$, so $v(a_n)\\ge\\min\\big(v(a_{n-1}),\\,1+v(a_{n-3})\\big)\\ge\\min\\big(g(n-1),1+g(n-3)\\big)$. As $g$ only jumps at multiples of $3$, $g(n-1)=g(n)$, and $g(n-3)\\ge g(n)-1$. So $v(a_n)\\ge g(n)$.\n\n*Step, $n\\ge 6$, $n\\equiv0\\pmod3$:* write the recurrence for $n$, $n-1$, $n-2$ and add:\n$$a_n=\\big(1+(n-1)(n-2)\\big)a_{n-3}+(n-2)(n-3)\\,a_{n-4}+(n-3)(n-4)\\,a_{n-5}.$$\nHere $(n-1)(n-2)\\equiv(-1)(-2)=2\\pmod 3$, so $3\\mid 1+(n-1)(n-2)$, and $3\\mid n-3$. Hence\n$$v(a_n)\\ge 1+\\min\\big(g(n-3),g(n-4),g(n-5)\\big)=1+g(n-5)\\ge g(n),$$\nbecause $g$ increases by at most $1$ over any $5$ consecutive steps (its jumps are $6$ apart).\n\n**Conclusion.** $v(a_{2001})\\ge g(2001)=\\left\\lfloor\\frac{2004}{6}\\right\\rfloor=334$, so $3^{334}\\mid a_{2001}$. ∎"
+   }
+  ],
+  "topics": [
+   "counting",
+   "number-theory",
+   "sequences-series"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ }
+]

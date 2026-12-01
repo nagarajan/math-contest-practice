@@ -68,6 +68,7 @@ export function isCorrect(q: Question, given: string): boolean {
   if (q.type === 'numeric') {
     const gv = answerValue(g, q.answerUnit)
     if (gv !== null) {
+      if (q.answerRanges?.some(([lo, hi]) => gv >= lo - 1e-12 && gv <= hi + 1e-12)) return true
       for (const a of accepted) {
         const av = answerValue(a)
         // Beyond 2^53 doubles cannot tell neighbouring integers apart; require a textual match instead.

@@ -1,0 +1,208 @@
+[
+  {
+    "id": "usatst-tst-2023-01",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2023",
+      "year": 2023,
+      "number": 1,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2023.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "numeric",
+    "prompt": "There are $2022$ equally spaced points on a circular track $\\gamma$ of circumference $2022$. The points are labeled $A_1, A_2, \\ldots, A_{2022}$ in some order, each label used once. Initially, Bunbun the Bunny begins at $A_1$. She hops along $\\gamma$ from $A_1$ to $A_2$, then from $A_2$ to $A_3$, until she reaches $A_{2022}$, after which she hops back to $A_1$. When hopping from $P$ to $Q$, she always hops along the shorter of the two arcs $\\widehat{PQ}$ of $\\gamma$; if $\\overline{PQ}$ is a diameter of $\\gamma$, she moves along either semicircle.\n\nDetermine the maximal possible sum of the lengths of the $2022$ arcs which Bunbun traveled, over all possible labellings of the $2022$ points.",
+    "image": null,
+    "choices": null,
+    "answer": "2042222",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Pair up consecutive hops",
+        "body": "Write $2022 = 2n$ with $n = 1011$, place the points at positions $0, 1, \\ldots, 2n-1$ (mod $2n$), and let $\\operatorname{dist}$ be the shorter arc distance. We show the maximum is $2n^2 - 2n + 2$, which is $2042222$ for $n = 1011$. Indices of the $A_i$ are taken mod $2n$.\n\n**Construction.** Put $A_{2i-1}$ at position $-(i-1)$ and $A_{2i}$ at position $n - i + 1$ for $i = 1, \\ldots, n$. Then:\n- each hop $A_{2i-1} \\to A_{2i}$ has length $n$;\n- for $i \\le n-1$, each hop $A_{2i} \\to A_{2i+1}$ covers a difference of $n + 1$, so it has length $n - 1$;\n- the last hop $A_{2n} \\to A_1$ goes from position $1$ to $0$, length $1$.\n\nThe total is $n^2 + (n-1)^2 + 1 = 2n^2 - 2n + 2$.\n\n**Bound.** Let $d_i = \\operatorname{dist}(A_{2i-1}, A_{2i+1})$ for $i = 1, \\ldots, n$ (with $A_{2n+1} = A_1$). The two arcs between $A_{2i-1}$ and $A_{2i+1}$ have lengths $d_i$ and $2n - d_i$, and $A_{2i}$ lies on one of them. Each hop is at most the distance along that arc, so\n$$\\operatorname{dist}(A_{2i-1}, A_{2i}) + \\operatorname{dist}(A_{2i}, A_{2i+1}) \\le \\max(d_i, 2n - d_i) = 2n - d_i.$$\nSumming, the total is at most $2n^2 - (d_1 + \\cdots + d_n)$.\n\nNow $d_1 + \\cdots + d_n$ is the length of the closed walk $A_1 \\to A_3 \\to \\cdots \\to A_{2n-1} \\to A_1$ through $n$ distinct points.\n\n*Two of these $n$ points are at distance at least $n-1$.* If two are antipodal we are done. Otherwise, since the $2n$ positions form $n$ antipodal pairs, exactly one point of each pair is used. Take a used point $P$. The point $P + n$ is unused, so one of $P+1$ and $P+n+1$ is used. If $P + n + 1$ is used, its distance from $P$ is $n-1$. If $P+1$ is used whenever $P$ is, then by induction $P, P+1, \\ldots, P+n$ are all used, a contradiction.\n\nLet $X, Y$ be two such points, with $\\operatorname{dist}(X, Y) = D \\ge n - 1$. The closed walk splits into a part from $X$ to $Y$ and a part from $Y$ back to $X$. By the triangle inequality each part has length at least $D$, so $\\sum d_i \\ge 2D \\ge 2n - 2$.\n\nHence the total is at most $2n^2 - 2n + 2$.\n\n**Answer: $2042222$.**"
+      }
+    ],
+    "topics": [
+      "counting",
+      "geometry",
+      "inequalities"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tst-2023-02",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2023",
+      "year": 2023,
+      "number": 2,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2023.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $ABC$ be an acute triangle. Let $M$ be the midpoint of side $BC$, and let $E$ and $F$ be the feet of the altitudes from $B$ and $C$, respectively. Suppose that the common external tangents to the circumcircles of triangles $BME$ and $CMF$ intersect at a point $K$, and that $K$ lies on the circumcircle of $ABC$. Prove that line $AK$ is perpendicular to line $BC$.",
+    "image": null,
+    "choices": null,
+    "answer": "Invert at $M$ with radius $MB$: the circles become the altitudes $BE, CF$, $K^*$ becomes the reflection of $M$ in a bisector at $H$ (on the $H$-symmedian of $HBC$), and $K^* \\in (BHC)$ forces $K$ to be the reflection of $H$ in $BC$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Inversion at the midpoint",
+        "body": "Let $H$ be the orthocenter, $\\omega_1 = (BME)$, $\\omega_2 = (CMF)$. Consider the inversion $\\Phi$ centred at $M$ with radius $MB = MC$. Since $\\angle BEC = \\angle BFC = 90^\\circ$, the points $B, C, E, F$ lie on the circle with diameter $BC$, so $\\Phi$ fixes them.\n\n**Images.**\n- $\\omega_1$ passes through the centre $M$, so $\\Phi(\\omega_1)$ is the line $BE$. Likewise $\\Phi(\\omega_2)$ is the line $CF$. These two lines are altitudes, meeting at $H$.\n- $\\omega_1$ and $\\omega_2$ meet at $M$, so they intersect and have exactly two common tangents. Neither passes through $M$, since the circles are not tangent at $M$. Each tangent maps to a circle through $M$ tangent to both lines $BE$ and $CF$.\n- The power of $M$ with respect to $(ABC)$ is $-MB \\cdot MC = -MB^2$. So $\\Phi$ maps $(ABC)$ to its reflection through the point $M$, which is the reflection of $(ABC)$ in $BC$, i.e. the circle $(BHC)$. Hence $K^* := \\Phi(K)$ lies on $(BHC)$.\n\n**Identifying $K^*$.** A circle tangent to both lines $BE$ and $CF$ lies in one of the four angular regions they form at $H$, with centre on that region's bisector $b$. The two image circles pass through $M$, so both lie in the region containing $M$. Each is symmetric in $b$. Therefore both pass through the reflection $M'$ of $M$ in $b$, and $K^*$, the second intersection of the two image circles, is $M'$. So line $HK^*$ is the reflection of the median $HM$ of triangle $HBC$ in a bisector of the angle at $H$, i.e. $HK^*$ is the $H$-symmedian line of $\\triangle HBC$. Also $HK^* = HM \\ne 0$.\n\n**Conclusion.** The $H$-symmedian of $\\triangle HBC$ meets $(BHC)$ again at the point $X$ for which $HBXC$ is a harmonic quadrilateral. Since $K^* \\ne H$ lies on both, $K^* = X$. In a harmonic quadrilateral $HBXC$, the diagonal $BC$ bisects the angle $\\angle HMX$, where $M$ is the midpoint of $BC$; and $H, X$ lie on opposite sides of $BC$. So ray $MK^*$ is the reflection of ray $MH$ in $BC$. $K$ lies on ray $MK^*$, so ray $MK$ is the reflection of ray $MH$ in $BC$.\n\nLet $H'$ be the reflection of $H$ in $BC$. It is well known that $H'$ lies on $(ABC)$, and $H'$ lies on the ray just described. Since $M$ is inside $(ABC)$, this ray meets the circle exactly once, so $K = H'$. As $A$, $H$, $H'$ all lie on the altitude from $A$, line $AK$ is perpendicular to $BC$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tst-2023-03",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2023",
+      "year": 2023,
+      "number": 3,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2023.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "numeric",
+    "prompt": "Consider pairs $(f, g)$ of functions from the set of nonnegative integers to itself such that\n- $f(0) \\ge f(1) \\ge f(2) \\ge \\cdots \\ge f(300) \\ge 0$;\n- $f(0) + f(1) + f(2) + \\cdots + f(300) \\le 300$;\n- for any $20$ nonnegative integers $n_1, n_2, \\ldots, n_{20}$, not necessarily distinct, we have\n$$g(n_1 + n_2 + \\cdots + n_{20}) \\le f(n_1) + f(n_2) + \\cdots + f(n_{20}).$$\n\nDetermine the maximum possible value of $g(0) + g(1) + \\cdots + g(6000)$ over all such pairs of functions.",
+    "image": null,
+    "choices": null,
+    "answer": "115440",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Young diagrams and three bounds",
+        "body": "Let $s = 24$, $k = 20$, $T = \\frac{s(s+1)}{2} = 300$, so $kT = 6000$. The answer is $\\frac{ks(ks+1)}{2} = \\frac{480 \\cdot 481}{2} = 115440$.\n\n**Construction.** Take $f(n) = \\max(s - n, 0)$, with $\\sum_{n \\le 300} f(n) = 1 + \\cdots + 24 = 300$, and $g(n) = \\max(ks - n, 0)$. With $x_i = s - n_i$, the required inequality reads $\\max(x_1 + \\cdots + x_k, 0) \\le \\sum \\max(x_i, 0)$, which is clear. Then $\\sum_{n=0}^{6000} g(n) = 1 + 2 + \\cdots + 480 = 115440$.\n\n**Reduction.** If $f(300) \\ge 1$, all $301$ values would be at least $1$, so $f(300) = 0$. Let $\\tilde f$ equal $f$ on $[0, T]$ and $0$ beyond, a nonincreasing function with finite support and $\\sum \\tilde f \\le T$. Let $G(n) = \\min\\{\\tilde f(n_1) + \\cdots + \\tilde f(n_k) : n_1 + \\cdots + n_k = n\\}$. For $n \\le kT$, an optimal tuple can be modified to have all $n_i \\le T$: move units from an entry above $T$ to an entry below $T$, which does not increase the sum since $\\tilde f$ is nonincreasing and vanishes from $T$ on. Hence $g(n) \\le G(n)$ for $n \\le kT$. Also $G(n) = 0$ for $n \\ge kT$. So it suffices to show $A := \\sum_{n \\ge 0} G(n) \\le \\frac{ks(ks+1)}{2}$.\n\n**Young diagrams.** For a nonincreasing $p\\colon \\mathbb{Z}_{\\ge 0} \\to \\mathbb{Z}_{\\ge 0}$ with finite support (a *partition*), let $D(p) = \\{(x, y) \\in \\mathbb{Z}_{\\ge 0}^2 : y < p(x)\\}$, of size $\\sum p$. The conjugate is $p^*(y) = \\#\\{x : p(x) > y\\}$; then $D(p^*)$ is the reflection of $D(p)$ in the line $x = y$, so $\\sum p^* = \\sum p$.\n\n*Claim 1.* $G^*$ is obtained from $\\tilde f^*$ in the same way: $G^*(n) = \\min \\sum_i \\tilde f^*(n_i)$ over $n_1 + \\cdots + n_k = n$.\n\n*Proof.* Let $\\overline{D}(p)$ denote the complement of $D(p)$ in $\\mathbb{Z}_{\\ge 0}^2$. We claim $\\overline{D}(G) = \\overline{D}(\\tilde f) + \\cdots + \\overline{D}(\\tilde f)$ ($k$-fold sumset). If $(x_i, y_i) \\in \\overline{D}(\\tilde f)$, then $\\sum y_i \\ge \\sum \\tilde f(x_i) \\ge G(\\sum x_i)$. Conversely, if $y \\ge G(x)$, take a tuple with $\\sum x_i = x$ and $\\sum \\tilde f(x_i) = G(x)$, and use the points $(x_i, \\tilde f(x_i))$, raising the first $y$-coordinate by $y - G(x)$. This description is symmetric under reflection in $x = y$, which turns $\\overline{D}(\\tilde f)$ into $\\overline{D}(\\tilde f^*)$ and $\\overline{D}(G)$ into $\\overline{D}(G^*)$. $\\square$\n\n**Bound 1.** By Hermite's identity $n = \\sum_{i=0}^{k-1} \\lfloor \\frac{n+i}{k} \\rfloor$, so $G(n) \\le \\sum_{i=0}^{k-1} \\tilde f(\\lfloor \\frac{n+i}{k} \\rfloor)$. For fixed $i$, as $n$ runs over $\\mathbb{Z}_{\\ge 0}$, the value $\\lfloor \\frac{n+i}{k}\\rfloor$ equals $0$ for $k - i$ values of $n$ and each $m \\ge 1$ for $k$ values. Hence\n$$A \\le \\sum_{i=0}^{k-1}\\Big(k \\sum_m \\tilde f(m) - i \\tilde f(0)\\Big) \\le k^2 T - \\tfrac{k(k-1)}{2} f(0).$$\n\n**Bound 2.** $\\sum G = \\sum G^*$, and by Claim 1 the same argument applies to $\\tilde f^*$, which also has sum at most $T$. So $A \\le k^2 T - \\frac{k(k-1)}{2} f^*(0)$, where $f^*(0) = \\#\\{x : \\tilde f(x) > 0\\}$.\n\n**Bound 3.** Let $a = f(0)$ and $b = \\tilde f^*(0)$, so $\\tilde f(x) = 0$ for $x \\ge b$. For $n = qb + r$ with $0 \\le q < k$, $0 \\le r < b$, use the tuple of $q$ copies of $b$, one $r$, and $k - q - 1$ zeros: $G(n) \\le \\tilde f(r) + (k - q - 1)a$. For $n \\ge kb$, $G(n) = 0$. Therefore\n$$A \\le \\sum_{q=0}^{k-1} \\sum_{r=0}^{b-1}\\big(\\tilde f(r) + (k-q-1)a\\big) \\le kT + \\tfrac{k(k-1)}{2}ab.$$\n\n**Cases.**\n- If $a \\ge s$: Bound 1 gives $A \\le k^2\\frac{s(s+1)}{2} - \\frac{k(k-1)}{2}s = \\frac{ks(ks+1)}{2}$.\n- If $b \\ge s$: Bound 2 gives the same.\n- Otherwise $ab < s^2$, and Bound 3 gives $A \\le \\frac{ks(s+1)}{2} + \\frac{k(k-1)}{2}s^2 = \\frac{ks(ks+1)}{2}$.\n\nSo $A \\le 115440$, and the construction attains it.\n\n**Answer: $115440$.**"
+      }
+    ],
+    "topics": [
+      "inequalities",
+      "counting",
+      "algebra"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tst-2023-04",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2023",
+      "year": 2023,
+      "number": 4,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2023.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $\\lfloor \\bullet \\rfloor$ denote the floor function. For nonnegative integers $a$ and $b$, their *bitwise xor*, denoted $a \\oplus b$, is the unique nonnegative integer such that\n$$\\left\\lfloor \\frac{a}{2^k} \\right\\rfloor + \\left\\lfloor \\frac{b}{2^k} \\right\\rfloor - \\left\\lfloor \\frac{a \\oplus b}{2^k} \\right\\rfloor$$\nis even for every integer $k \\ge 0$. (For example, $9 \\oplus 10 = 1001_2 \\oplus 1010_2 = 0011_2 = 3$.)\n\nFind all positive integers $a$ such that for any integers $x > y \\ge 0$, we have\n$$x \\oplus ax \\ne y \\oplus ay.$$",
+    "image": null,
+    "choices": null,
+    "answer": "Exactly the even $a$ (for $2^k \\parallel a$, $k\\ge1$, recover $x$ from $x\\oplus ax$ $k$ bits at a time; for odd $a$, $x = 2^n-1$ and $y = 2^n+1$ with $2^n > a$ collide).",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Recover bits for even a; collision for odd a",
+        "body": "The answer is: exactly the even $a$. The definition says that $a \\oplus b$ is the ordinary bitwise xor: the $k$-th binary digits of $a$, $b$, $a \\oplus b$ have even sum. In particular $(u \\oplus v) \\bmod 2^j = (u \\bmod 2^j) \\oplus (v \\bmod 2^j)$.\n\n**Even $a$ work.** Let $a = 2^k a'$ with $k \\ge 1$, and suppose $c = x \\oplus ax$ is known. We show by induction on $j$ that $x \\bmod 2^{jk}$ is determined by $c$. For $j = 0$ there is nothing to show. If $x \\bmod 2^{jk}$ is known, then $ax \\bmod 2^{(j+1)k} = 2^k\\,(a'x \\bmod 2^{jk})$ is known. Hence $x \\bmod 2^{(j+1)k} = (c \\oplus ax) \\bmod 2^{(j+1)k}$ is known too. So $c$ determines every residue of $x$ modulo powers of $2$, hence $x$ itself, and $x \\mapsto x \\oplus ax$ is injective.\n\n**Odd $a$ fail.** Choose $n$ with $2^n > a$ and let $x = 2^n - 1$, $y = 2^n + 1$ (so $y > x \\ge 0$). Write numbers as a high part times $2^n$ plus an $n$-bit low part.\n- $ax = (a-1)2^n + (2^n - a)$, and $2^n - a = (2^n - 1) - (a - 1)$ is the $n$-bit complement of $a - 1$. Since $x$ has all $n$ low bits equal to $1$ and no high bits, $x \\oplus ax = (a-1)2^n + (a-1)$.\n- $ay = a \\cdot 2^n + a$ with $a < 2^n$. Now $y$ has exactly the bits $2^n$ and $2^0$, and $a$ is odd. So xoring with $y$ turns the high part $a$ into $a - 1$ and the low part $a$ into $a - 1$, and $y \\oplus ay = (a-1)2^n + (a-1)$.\n\nThus $x \\oplus ax = y \\oplus ay$ with $y > x$, so odd $a$ do not have the property.\n\n**Answer: all even positive integers $a$.**"
+      }
+    ],
+    "topics": [
+      "number-theory",
+      "logic"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tst-2023-05",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2023",
+      "year": 2023,
+      "number": 5,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2023.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $m$ and $n$ be fixed positive integers. Tsvety and Freyja play a game on an infinite grid of unit square cells. Tsvety has secretly written a real number inside of each cell so that the sum of the numbers within every rectangle of size either $m \\times n$ or $n \\times m$ is zero. Freyja wants to learn all of these numbers.\n\nOne by one, Freyja asks Tsvety about some cell in the grid, and Tsvety truthfully reveals what number is written in it. Freyja wins if, at any point, Freyja can simultaneously deduce the number written in every cell of the entire infinite grid. (If this never occurs, Freyja has lost the game and Tsvety wins.)\n\nIn terms of $m$ and $n$, find the smallest number of questions that Freyja must ask to win, or show that no finite number of questions can suffice.",
+    "image": null,
+    "choices": null,
+    "answer": "If $\\gcd(m,n) > 1$, Freyja cannot win; if $\\gcd(m,n) = 1$, the minimum is $(m-1)^2 + (n-1)^2$ (the valid labelings form a space of exactly that dimension: periodic labelings give the lower bound, and a Fourier argument on the $mn$-torus gives the upper bound).",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Dimension count via periodicity and Fourier analysis",
+        "body": "**Answer.** If $\\gcd(m, n) > 1$, Freyja cannot win. If $\\gcd(m, n) = 1$, the minimum is $(m-1)^2 + (n-1)^2$.\n\nValid labelings form a real vector space $W$ (closed under sums and scalar multiples).\n\n**Case $d = \\gcd(m, n) > 1$.** Fix a row and write in it the periodic pattern $1, -1, 0, \\ldots, 0$ with period $d$, with zeros elsewhere in the grid. Every horizontal segment of length $m$ or $n$ (a multiple of $d$) has sum $0$, and every $m \\times n$ or $n \\times m$ rectangle is a union of such row segments, so this labeling is valid. After finitely many questions, some row has not been asked about. If Tsvety's labeling is all zeros, the labeling above on that row is also consistent with every answer. So Freyja can never deduce the grid.\n\nFrom now on, $\\gcd(m, n) = 1$, and $D = (m-1)^2 + (n-1)^2$.\n\n**Lower bound.** Let $V_m$ be the labelings in which every $1 \\times m$ and $m \\times 1$ block sums to $0$. Such a labeling is $m$-periodic in both directions. It is determined by an $m \\times m$ block whose rows and columns sum to $0$, and the top-left $(m-1) \\times (m-1)$ part of that block can be chosen freely. So $\\dim V_m = (m-1)^2$. Every $m \\times n$ or $n \\times m$ rectangle splits into $n$ blocks of length $m$, so $V_m \\subseteq W$. Similarly $V_n \\subseteq W$ with $\\dim V_n = (n-1)^2$. A labeling in $V_m \\cap V_n$ has periods $m$ and $n$, hence period $\\gcd(m, n) = 1$ in both directions. So it is constant, and as its $m$-blocks sum to $0$, it is $0$. Thus $\\dim W \\ge D$.\n\nIf Tsvety writes all zeros and Freyja asks fewer than $D$ questions, the linear map $V_m \\oplus V_n \\to \\mathbb{R}^{(\\text{asked cells})}$ has a nonzero kernel. So some nonzero valid labeling is also consistent with the answers, and Freyja cannot have won. Hence she needs at least $D$ questions.\n\n**Periodicity.** For large $N$, both $N$ and $N + 1$ are nonnegative integer combinations of $m$ and $n$. An $mn \\times (\\alpha m + \\beta n)$ rectangle splits into strips of width $m$ and $n$, and these split into $n \\times m$ and $m \\times n$ rectangles. So all $mn \\times N$ and $mn \\times (N+1)$ rectangles have sum $0$. Hence every $mn \\times 1$ segment has sum $0$, which means each labeling is periodic with period $mn$ vertically. Likewise it is periodic with period $mn$ horizontally.\n\n**Upper bound on $\\dim W$.** So a valid labeling is a function $c$ on the torus $(\\mathbb{Z}/mn)^2$. Let $\\omega = e^{2\\pi i/mn}$ and $\\hat c(a, b) = \\sum_{x, y} c(x, y)\\omega^{ax + by}$. The discrete Fourier transform is invertible. Let $S_\\ell(a) = \\sum_{j=0}^{\\ell - 1} \\omega^{aj}$. The condition that all $m \\times n$ rectangles (width $m$, height $n$) have sum $0$ says that the convolution of $c$ with the rectangle's indicator vanishes, i.e. $\\hat c(a, b)\\, S_m(a) S_n(b) = 0$ for all $(a, b)$. Similarly $\\hat c(a, b)\\, S_n(a) S_m(b) = 0$. Here $S_m(a) = 0$ exactly when $a \\not\\equiv 0$ and $n \\mid a$ (as then $\\omega^{am} = 1 \\ne \\omega^a$). Similarly $S_n(a) = 0$ exactly when $a \\not\\equiv 0$ and $m \\mid a$.\n\nSuppose $\\hat c(a, b) \\ne 0$. From the first condition, $n \\mid a \\ne 0$ or $m \\mid b \\ne 0$. From the second, $m \\mid a \\ne 0$ or $n \\mid b \\ne 0$. Both $n \\mid a$ and $m \\mid a$ would give $mn \\mid a$, which is impossible for $a \\ne 0$, and similarly for $b$. So either $a, b$ are both nonzero multiples of $n$, or both are nonzero multiples of $m$. That leaves $(m-1)^2 + (n-1)^2 = D$ possible pairs. Hence $\\hat c$ is supported on a fixed set of size $D$, and $\\dim W \\le D$.\n\n**Winning in $D$ questions.** So $\\dim W = D$. A labeling in $W$ that vanishes on every cell is zero, so the evaluation functionals at the cells span the dual space $W^*$. Choose $D$ cells whose functionals form a basis of $W^*$ and ask about them. The answers determine a unique labeling in $W$, so Freyja wins. ∎"
+      }
+    ],
+    "topics": [
+      "linear-algebra",
+      "counting",
+      "logic"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tst-2023-06",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TST",
+      "paper": "TST 2023",
+      "year": 2023,
+      "number": 6,
+      "url": "https://web.evanchen.cc/exams/sols-TST-IMO-2023.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $\\mathbb{N}$ denote the set of positive integers. Fix a function $f\\colon \\mathbb{N} \\to \\mathbb{N}$ and for any $m, n \\in \\mathbb{N}$ define\n$$\\Delta(m, n) = \\underbrace{f(f(\\ldots f}_{f(n)\\text{ times}}(m)\\ldots)) - \\underbrace{f(f(\\ldots f}_{f(m)\\text{ times}}(n)\\ldots)).$$\nSuppose $\\Delta(m, n) \\ne 0$ for any distinct $m, n \\in \\mathbb{N}$. Show that $\\Delta$ is unbounded, meaning that for any constant $C$ there exist $m, n \\in \\mathbb{N}$ with $|\\Delta(m, n)| > C$.",
+    "image": null,
+    "choices": null,
+    "answer": "Assuming $|\\Delta| \\le N$: $f$ is injective with no cycles and finitely many chains, hence a single chain $g(k) = f^k(c_0)$; then $g(x) - x$ is injective and unbounded below, and a maximality argument pins $g(B) - B$ to a finite set for infinitely many $B$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Structure of the arrow graph",
+        "body": "So $\\Delta(m, n) = f^{f(n)}(m) - f^{f(m)}(n)$. Suppose for contradiction that $|\\Delta(m, n)| \\le N$ for all $m, n$.\n\n**$f$ is injective.** If $f(m) = f(n) = t$, then $f^t(m) = f^{t-1}(f(m)) = f^{t-1}(f(n)) = f^t(n)$, so $\\Delta(m, n) = 0$ and $m = n$.\n\nConsider the graph with arrows $n \\to f(n)$. By injectivity, its components are cycles, one-way infinite chains, and two-way infinite chains.\n\n**No cycles.** If the orbit $O$ of some $n$ is finite, then for all $m$ we have $f^{f(n)}(m) = \\Delta(m, n) + f^{f(m)}(n) \\in [\\min O - N, \\max O + N]$. So the injective map $f^{f(n)}$ sends $\\mathbb{N}$ into a finite set, which is impossible.\n\n**At most $2N + 1$ components.** Let $m_1, \\ldots, m_k$ lie in distinct components, choose $B > \\max_i f(m_i)$, and let $u_i = f^{B - f(m_i)}(1)$. Then $f^{f(m_i)}(u_i) = f^B(1)$, so\n$$\\big|f^{f(u_i)}(m_i) - f^B(1)\\big| = |\\Delta(m_i, u_i)| \\le N.$$\nThe numbers $f^{f(u_i)}(m_i)$ lie in distinct components, so they are $k$ distinct integers in an interval containing $2N + 1$ integers. Hence $k \\le 2N + 1$.\n\n**A single one-way chain.** Fix $c$. Since there are finitely many components, each a chain, the image of $f^{f(c)}$ misses only finitely many numbers. So there is $M$ such that every integer $v \\ge M$ equals $f^{f(c)}(n_v)$ for a unique $n_v$. For $B > A \\ge M$ and $v \\in [A, B]$,\n$$f^{f(n_v)}(c) = v - \\Delta(n_v, c) \\in [A - N, B + N].$$\nThe numbers $f(n_v)$ are distinct, so these are $B - A + 1$ distinct elements of the forward orbit of $c$ in an interval of $B - A + 2N + 1$ integers. Thus at most $2N$ numbers in $[A - N, B + N]$ lie outside the forward orbit of $c$; letting $B \\to \\infty$, only finitely many numbers do. Every other component is infinite and avoids this orbit, so there is no other component. The part of $c$'s component before $c$ is also finite, so the component is a one-way chain with a first element $c_0$. Every positive integer is $f^k(c_0)$ for exactly one $k \\ge 0$.\n\n**Reformulation.** Define the bijection $g\\colon \\mathbb{Z}_{\\ge 0} \\to \\mathbb{N}$ by $g(k) = f^k(c_0)$, so $f^j(g(k)) = g(k + j)$. With $m = g(a)$ and $n = g(b)$,\n$$\\Delta(m, n) = \\delta(a, b) := g\\big(a + g(b+1)\\big) - g\\big(b + g(a+1)\\big).$$\nSo $|\\delta| \\le N$ everywhere, and $\\delta(a, b) \\ne 0$ for $a \\ne b$ means $g(a+1) - a \\ne g(b+1) - b$. In other words, $h(x) = g(x) - x$ is injective on $x \\ge 1$.\n\n**$h$ is unbounded below.** Otherwise, being injective and integer-valued, $h(x) \\to \\infty$. Fix $K \\ge 2$ and $B$ with $h(x) \\ge K$ for $x > B$. Then $g(x) \\ge B + 1 + K$ for $x > B$, so the $B + K$ numbers $1, \\ldots, B + K$ must all be values of $g$ at $0, \\ldots, B$, which is only $B + 1$ points. Contradiction. Hence there are infinitely many $B$ with $g(B) \\le B - N$, and, since only $N$ values of $B$ have $g(B) \\le N$, infinitely many with also $g(B) > N$.\n\n**Finish.** Fix such a $B$, let $W = \\{g(B) - N, \\ldots, g(B) + N\\} \\subset \\mathbb{N}$, and let $t$ be the largest element of $g^{-1}(W)$. Then $t \\ge B \\ge 1$ and $g(t) \\le g(B) + N \\le B$. Apply the bound to $\\delta(t - 1, B - g(t))$. Here $(B - g(t)) + g(t) = B$, so\n$$\\big|g\\big(t - 1 + g(B + 1 - g(t))\\big) - g(B)\\big| \\le N.$$\nSo $t - 1 + g(B + 1 - g(t)) \\in g^{-1}(W)$. By maximality of $t$, $g(B + 1 - g(t)) \\le 1$, i.e. $g(B + 1 - g(t)) = 1$. So $B + 1 - g(t) = r$ where $r = g^{-1}(1)$ is a constant. Then $g(t) = B + 1 - r$, and $|g(t) - g(B)| \\le N$ gives\n$$|h(B) + r - 1| \\le N.$$\nSo $h(B)$ lies in a fixed finite set for infinitely many $B \\ge 1$, contradicting the injectivity of $h$. Hence $\\Delta$ is unbounded. ∎"
+      }
+    ],
+    "topics": [
+      "functional-equations",
+      "number-theory"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  }
+]

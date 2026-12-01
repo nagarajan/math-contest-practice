@@ -1,0 +1,309 @@
+[
+  {
+    "id": "usatst-tstst-2013-01",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2013",
+      "year": 2013,
+      "number": 1,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2013.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $ABC$ be a triangle and $D, E, F$ be the midpoints of arcs $BC, CA, AB$ on the circumcircle. Line $\\ell_a$ passes through the feet of the perpendiculars from $A$ to $DB$ and $DC$. Line $m_a$ passes through the feet of the perpendiculars from $D$ to $AB$ and $AC$. Let $A_1$ denote the intersection of lines $\\ell_a$ and $m_a$. Define points $B_1$ and $C_1$ similarly. Prove that triangles $DEF$ and $A_1B_1C_1$ are similar to each other.",
+    "image": null,
+    "choices": null,
+    "answer": "$\\ell_a$ and $m_a$ are Simson lines (of $A$ w.r.t. $DBC$ and of $D$ w.r.t. $ABC$), and both pass through $\\frac{a+b+c+d}{2}$, the midpoint of $HD$; so $A_1B_1C_1$ is the image of $DEF$ under the homothety at $H$ with ratio $\\frac12$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Simson lines bisect $PH$",
+        "body": "Put the circumcircle as the unit circle in the complex plane, with $A,B,C,D$ at $a,b,c,d$. Then the orthocenter of $ABC$ is $h = a+b+c$, and the orthocenter of $DBC$ is $d+b+c$.\n\nWe use the standard fact: *the Simson line of a point $P$ on the circumcircle of a triangle passes through the midpoint of $P$ and the orthocenter of that triangle.*\n\n- $m_a$ passes through the feet of the perpendiculars from $D$ to $AB$ and $AC$, so it is the Simson line of $D$ with respect to triangle $ABC$. It passes through $\\frac{d + (a+b+c)}{2}$.\n- $\\ell_a$ passes through the feet of the perpendiculars from $A$ to $DB$ and $DC$, so it is the Simson line of $A$ with respect to triangle $DBC$. It passes through $\\frac{a + (d+b+c)}{2}$.\n\nBoth lines pass through the point $\\frac{a+b+c+d}{2}$, so (as they meet in a single point $A_1$)\n$$A_1 = \\frac{a+b+c+d}{2} = \\frac{h+d}{2},$$\nthe midpoint of $HD$, where $H$ is the orthocenter of $ABC$. Similarly $B_1$ and $C_1$ are the midpoints of $HE$ and $HF$.\n\nHence triangle $A_1B_1C_1$ is the image of triangle $DEF$ under the homothety with center $H$ and ratio $\\frac12$, so the two triangles are similar. (The argument works for any points $D,E,F$ on the circumcircle.) ∎"
+      }
+    ],
+    "topics": [
+      "geometry",
+      "complex-numbers"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2013-02",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2013",
+      "year": 2013,
+      "number": 2,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2013.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "numeric",
+    "prompt": "A finite sequence of integers $a_1, a_2, \\dots, a_n$ is called *regular* if there exists a real number $x$ satisfying\n$$\\lfloor kx\\rfloor = a_k \\quad\\text{for } 1\\le k\\le n.$$\nGiven a regular sequence $a_1, a_2, \\dots, a_n$, for $1\\le k\\le n$ we say that the term $a_k$ is *forced* if the following condition is satisfied: the sequence\n$$a_1, a_2, \\dots, a_{k-1}, b$$\nis regular if and only if $b = a_k$. Find the maximum possible number of forced terms in a regular sequence with $1000$ terms.",
+    "image": null,
+    "choices": null,
+    "answer": "985",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Farey intervals and Fibonacci numbers",
+        "body": "**Setup.** Let $I_k$ be the set of $x$ with $\\lfloor jx\\rfloor = a_j$ for all $j\\le k$ (with $I_0=\\mathbb R$). It is an intersection of intervals $[\\frac{a_j}{j},\\frac{a_j+1}{j})$, so $I_k=[L,R)$ is a half-open interval. The term $a_k$ is forced iff $\\lfloor kx\\rfloor$ is constant on $I_{k-1}$, i.e. iff no number $\\frac mk$ ($m\\in\\mathbb Z$) lies strictly between $L$ and $R$; in that case $I_k = I_{k-1}$. In particular $a_1$ is never forced. Replacing $x$ by $x-a_1$ (which shifts every $a_k$ by $ka_1$ and changes nothing else) we may assume $a_1=0$, so $I_1 = [\\frac01,\\frac11)$.\n\n**Farey fact.** If $\\frac pq<\\frac rs$ with $rq-ps = 1$, then every fraction $\\frac mk$ strictly between them has $k\\ge q+s$, and the only one with $k=q+s$ is the mediant $\\frac{p+r}{q+s}$. Indeed $mq-pk\\ge1$ and $rk-ms\\ge1$, so\n$$k = k(rq-ps) = s(mq-pk) + q(rk-ms)\\ge s+q,$$\nwith equality iff $mq-pk = rk-ms = 1$, which determines $(m,k) = (p+r,q+s)$.\n\n**The process.** We claim that $I_k$ always has the form $[\\frac pq,\\frac rs)$ with $rq-ps=1$, and that the non-forced indices after $1$ are exactly the successive values of $q+s$. Starting from $[\\frac01,\\frac11)$: for $k<q+s$ no fraction with denominator $k$ (even unreduced) lies strictly inside, so $a_k$ is forced and the interval is unchanged. At $k = q+s$ exactly one point $\\frac mk$, the mediant, lies inside; so $a_k$ is not forced, and $I_k$ is $[\\frac pq,\\frac{p+r}{q+s})$ or $[\\frac{p+r}{q+s},\\frac rs)$, again with determinant $1$. The next non-forced index is the new sum of denominators, $2q+s$ or $q+2s$, which exceeds $k$.\n\nSo the denominators evolve from $(1,1)$ by replacing one of $q,s$ with $q+s$, and the non-forced indices are $1$ and the successive sums $k_1 = 2, k_2, k_3,\\dots$.\n\n**Upper bound on forced terms.** Let $F_1=F_2=1$, $F_{m+1}=F_m+F_{m-1}$. By induction, after $j$ replacements the larger denominator is at most $F_{j+2}$ and the sum is at most $F_{j+3}$: this holds for $j=0$, and after a replacement the new larger denominator is the old sum ($\\le F_{j+3}$) and the new sum is at most old sum $+$ old larger denominator $\\le F_{j+3}+F_{j+2} = F_{j+4}$. Hence $k_{j+1}\\le F_{j+3}$. Since $F_3,\\dots,F_{16} = 2,3,5,\\dots,610,987$ are all $\\le 1000$, the indices $k_1,\\dots,k_{14}$ are all $\\le 1000$. Together with index $1$, at least $15$ terms are not forced, so at most $1000-15 = 985$ are forced.\n\n**Construction.** Always replace the smaller denominator: the intervals are $[\\frac01,\\frac11)$, $[\\frac01,\\frac12)$, $[\\frac13,\\frac12)$, $[\\frac13,\\frac25)$, $[\\frac38,\\frac25)$, $[\\frac38,\\frac5{13})$, $\\dots$, and the sums are exactly the Fibonacci numbers $2,3,5,8,\\dots,987,1597$. Take $x$ in the final interval (e.g. $x = \\frac{3-\\sqrt5}2$) and $a_k=\\lfloor kx\\rfloor$. The non-forced terms are exactly $k=1$ and $k\\in\\{2,3,5,\\dots,987\\}$, i.e. $15$ terms, so $985$ terms are forced.\n\n**Answer: 985**"
+      }
+    ],
+    "topics": [
+      "number-theory",
+      "sequences-series"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2013-03",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2013",
+      "year": 2013,
+      "number": 3,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2013.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Divide the plane into an infinite square grid by drawing all the lines $x = m$ and $y = n$ for $m, n\\in\\mathbb Z$. Next, if a square's upper-right corner has both coordinates even, color it black; otherwise, color it white (in this way, exactly $1/4$ of the squares are black and no two black squares are adjacent). Let $r$ and $s$ be odd integers, and let $(x, y)$ be a point in the interior of any white square such that $rx - sy$ is irrational. Shoot a laser out of this point with slope $r/s$; lasers pass through white squares and reflect off black squares. Prove that the path of this laser will form a closed loop.",
+    "image": null,
+    "choices": null,
+    "answer": "Classify white squares into three types by where their black neighbours are; crossings of vertical/horizontal grid lines happen with the same pattern every unit of time, the color type returns after $3$ units, and an odd number of bounces in each direction shows the state at time $3$ is the point reflection of the initial state through a square center; hence the motion has period $6$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Track crossings of grid lines",
+        "body": "**Normalization.** The reflections in the lines $x=\\frac12$ and $y=\\frac12$ preserve the coloring and the hypotheses, so we may assume the laser starts with velocity $(s,r)$ where $s,r>0$ are odd (time is scaled so that this is the velocity). Write $[m-1,m]\\times[n-1,n]$ as square $(m,n)$ (its upper-right corner). Black squares are those with $m,n$ even. White squares are of three kinds:\n- **R** ($m$ odd, $n$ even): black squares to the left and right, white (kind G) above and below;\n- **B** ($m$ even, $n$ odd): black squares above and below, kind G to the left and right;\n- **G** ($m,n$ odd): kind B to the left and right, kind R above and below.\n\n**Events.** The $x$-coordinate always moves at speed $s$, and between two consecutive times at which it is an integer it travels exactly distance $1$ (to the next vertical line, or back after a reflection). Hence the $x$-coordinate is an integer exactly at the times $t$ with $x+st\\in\\mathbb Z$; call these *v-events*. Similarly the *h-events* (the $y$-coordinate is an integer) are the times with $y+rt\\in\\mathbb Z$. They never coincide, since $x+st,\\ y+rt\\in\\mathbb Z$ would give $rx-sy = r(x+st)-s(y+rt)\\in\\mathbb Z$. In particular the laser never reaches a lattice point (a corner), so every reflection is off the interior of a side and the motion is defined for all time. Moreover, with $\\sigma_x(t)=\\pm1$ the sign of the $x$-velocity, the fractional part of the $x$-coordinate equals $\\{x+st\\}$ if $\\sigma_x=+1$ and $1-\\{x+st\\}$ if $\\sigma_x=-1$; similarly for $y$.\n\nIn any time interval $[t,t+1)$ there are exactly $s$ v-events and $r$ h-events, and since shifting $t$ by $1$ shifts $x+st$ and $y+rt$ by integers, the order of event types is the same word $w$ (in letters $h,v$, with $r$ letters $h$ and $s$ letters $v$) in every such interval. Fix a starting time $0$ (not an event).\n\nAt a v-event the laser in a G square passes into a B square and vice versa; in an R square it reflects off a black square (flipping $\\sigma_x$) and stays in R. At an h-event, R and G are swapped, and in a B square it reflects (flipping $\\sigma_y$).\n\n**The kind returns after 3 units.** Each letter acts on $\\{R,G,B\\}$ as an involution: $h$ swaps $R,G$ and fixes $B$; $v$ swaps $B,G$ and fixes $R$. So the action of $w$ depends only on its reduction using $h^2 = v^2 = 1$, an alternating word. Cancellation removes letters in equal pairs, so the reduced word still has an odd number of $h$'s and an odd number of $v$'s; being alternating, it is $(hv)^k$ or $(vh)^k$ with $k$ odd. The word $hv$ (first $h$, then $v$) sends $R\\mapsto G\\mapsto B$, $G\\mapsto R\\mapsto R$, $B\\mapsto B\\mapsto G$, a $3$-cycle; $vh$ is its inverse. Hence $w^3$ acts trivially: the kind of square at time $3$ equals that at time $0$.\n\n**Odd numbers of bounces.** Assign to the kinds the pairs $R=(1,0)$, $B=(0,1)$, $G=(0,0)$ in $\\mathbb Z_2^2$. A crossing at an h-event toggles the first coordinate, a crossing at a v-event toggles the second, and bounces change nothing. Since the kind returns after time $3$, there were an even number of h-crossings and of v-crossings among the $3r$ h-events and $3s$ v-events. As $3r,3s$ are odd, there were an odd number of h-bounces and an odd number of v-bounces. So at time $3$ both velocity components have flipped: the velocity is $(-s,-r)$.\n\n**Symmetry.** Let the laser be at $(X_0,Y_0)$ in square $(m_0,n_0)$ at time $0$ and at $(X_3,Y_3)$ in square $(m_3,n_3)$ at time $3$. Since $x+3s\\equiv x$ and $y+3r\\equiv y\\pmod 1$ and both signs flipped, $\\{X_3\\} = 1-\\{X_0\\}$ and $\\{Y_3\\} = 1-\\{Y_0\\}$. The squares have the same kind, so $m_3\\equiv m_0$, $n_3\\equiv n_0 \\pmod 2$. Let $\\psi$ be the point reflection in the midpoint of the centers of the two squares; this midpoint is the center of square $(\\frac{m_0+m_3}2,\\frac{n_0+n_3}2)$. A point reflection in the center of a square maps square $(m,n)$ to a square whose indices have the same parities, so $\\psi$ preserves the coloring. It maps square $(m_0,n_0)$ to $(m_3,n_3)$ and fractional parts $(f,g)$ to $(1-f,1-g)$, so $\\psi(X_0,Y_0) = (X_3,Y_3)$, and it reverses velocities. Hence the state (position and velocity) at time $3$ is the $\\psi$-image of the state at time $0$.\n\nSince $\\psi$ is an isometry preserving the black squares, it maps laser paths to laser paths, so the position at time $3+t$ is $\\psi$ of the position at time $t$. Therefore the state at time $6$ is $\\psi(\\psi(\\text{state at } 0))$, which is the state at time $0$ itself. The motion is periodic with period $6$, so the path is a closed loop. ∎"
+      }
+    ],
+    "topics": [
+      "geometry",
+      "logic"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2013-04",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2013",
+      "year": 2013,
+      "number": 4,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2013.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Circle $\\omega$, centered at $X$, is internally tangent to circle $\\Omega$, centered at $Y$, at $T$. Let $P$ and $S$ be variable points on $\\Omega$ and $\\omega$, respectively, such that line $PS$ is tangent to $\\omega$ (at $S$). Determine the locus of $O$ – the circumcenter of triangle $PST$.",
+    "image": null,
+    "choices": null,
+    "answer": "The circle centered at $Y$ with radius $\\sqrt{YX\\cdot YT}$, without its two points on line $XY$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Show $YO$ is tangent to circle $OXT$",
+        "body": "Use directed angles $\\measuredangle$ mod $180^\\circ$. Let $\\tau$ be the common tangent of the circles at $T$, and $t'$ the tangent to the circle $(PST)$ at $T$. Note $S\\ne T$ and $S$ lies strictly inside $\\Omega$.\n\n**$O$ is on circle $\\mathcal C$: center $Y$, radius $\\sqrt{YX\\cdot YT}$.** Since $XS = XT$ and $YP = YT$, the circumcenter $O$ lies on the perpendicular bisector of $ST$, which passes through $X$, and on that of $PT$, which passes through $Y$. So $OX\\perp ST$ and $OY\\perp PT$, and therefore\n$$\\measuredangle(OY,OX) = \\measuredangle(PT,ST).$$\nAlso $TO\\perp t'$ and $TY\\perp \\tau$, so $\\measuredangle(TO,TY) = \\measuredangle(t',\\tau)$. By the tangent–chord angle in $(PST)$, $\\measuredangle(t',TS) = \\measuredangle(PT,PS)$. In $\\omega$, the tangents at the ends of the chord $TS$ (namely $\\tau$ and $PS$) make opposite angles with it: $\\measuredangle(\\tau,TS) = \\measuredangle(TS,SP)$. Hence\n$$\\measuredangle(t',\\tau) = \\measuredangle(t',TS) - \\measuredangle(\\tau,TS) = \\measuredangle(PT,PS) + \\measuredangle(SP,TS) = \\measuredangle(PT,TS).$$\nCombining, $\\measuredangle(OY,OX) = \\measuredangle(TO,TX)$ (as $X$ lies on line $TY$).\n\nThe points $O,X,T$ are not collinear: if $O$ were on line $XT$, the perpendicular bisector of $ST$ would be line $XT$, which passes through $T$, forcing $S=T$. The angle equality says exactly that line $OY$ is tangent at $O$ to the circle $(OXT)$. By the power of the point $Y$ with respect to this circle (the line $YXT$ is a secant, with $X$ between $Y$ and $T$),\n$$YO^2 = YX\\cdot YT.$$\nSo $O\\in\\mathcal C$, and $O$ is not on line $XY$ (shown above).\n\n**Every other point of $\\mathcal C$ occurs.** Let $Z\\in\\mathcal C$, $Z\\notin XY$. Let $S$ be the reflection of $T$ in line $XZ$; then $S\\in\\omega$ and $S\\neq T$ (as $T\\notin XZ$). The tangent to $\\omega$ at $S$ meets $\\Omega$ at two points $P$ and $P'$ ($S$ is inside $\\Omega$), neither equal to $T$ (the tangent at $S$ meets $\\omega$ only at $S$). The circumcenters $O$ of $PST$ and $O'$ of $P'ST$ both lie on the perpendicular bisector of $ST$, which is line $XZ$, and on $\\mathcal C$ by the first part. They are distinct, since a circle cannot pass through the three collinear points $P,S,P'$. Since $YX<\\sqrt{YX\\cdot YT}$, the point $X$ is inside $\\mathcal C$, so line $XZ$ meets $\\mathcal C$ in exactly two points, one of which is $Z$. Hence $Z\\in\\{O,O'\\}$ is attained.\n\n**Answer:** the locus is the circle with center $Y$ and radius $\\sqrt{YX\\cdot YT}$, minus the two points where it meets line $XY$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2013-05",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2013",
+      "year": 2013,
+      "number": 5,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2013.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $p$ be a prime. Prove that any complete graph with $1000p$ vertices, whose edges are labelled with integers, has a cycle whose sum of labels is divisible by $p$.",
+    "image": null,
+    "choices": null,
+    "answer": "Take $p-1$ disjoint triangles; in each (if its sum is nonzero mod $p$) the two-edge path and the direct edge between some pair give two different residues; Cauchy–Davenport makes the $p-1$ two-element sets sum to all of $\\mathbb Z_p$, so the triangles can be chained into a cycle with sum $0$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Disjoint triangles and Cauchy–Davenport",
+        "body": "Write $w(uv)$ for the label of edge $uv$, taken modulo $p$.\n\n**The case $p = 2$.** Take four vertices $a,b,c,d$. If the triangles $abc$ and $abd$ both have odd sums, then the $4$-cycle $acbda$ has sum\n$$w(ac)+w(cb)+w(bd)+w(da) \\equiv \\big(w(ab)+w(bc)+w(ca)\\big) + \\big(w(ab)+w(bd)+w(da)\\big)\\equiv 1+1\\equiv 0\\pmod 2.$$\nSo one of these three cycles works.\n\n**The case $p\\ge 3$.** Choose $p-1$ vertex-disjoint triangles (there are enough vertices since $3(p-1)<1000p$). If one of them has sum $\\equiv 0$, we are done; assume not.\n\n*In each triangle some vertex $x$ satisfies $w(ux)+w(xv)\\not\\equiv w(uv)$, where $u,v$ are the other two vertices.* Otherwise, with labels $\\alpha,\\beta,\\gamma$ on the three edges, we would have $\\alpha+\\beta\\equiv\\gamma$, $\\beta+\\gamma\\equiv\\alpha$, $\\gamma+\\alpha\\equiv\\beta$; adding gives $2(\\alpha+\\beta+\\gamma)\\equiv\\alpha+\\beta+\\gamma$, so the triangle sum is $\\equiv0$, a contradiction.\n\nSo label the $i$-th triangle $u_i,x_i,v_i$ ($1\\le i\\le p-1$) with\n$$A_i = \\{\\,w(u_ix_i)+w(x_iv_i),\\ w(u_iv_i)\\,\\}\\subseteq\\mathbb Z_p,\\qquad |A_i| = 2.$$\n\n**Cauchy–Davenport.** For nonempty $A,B\\subseteq\\mathbb Z_p$, $|A+B|\\ge\\min(p,|A|+|B|-1)$. By induction, $|A_1+\\dots+A_t|\\ge\\min(p,t+1)$, so $A_1+\\dots+A_{p-1} = \\mathbb Z_p$.\n\n**The cycle.** Consider the closed walk\n$$u_1 \\leadsto v_1 \\to u_2\\leadsto v_2\\to\\dots\\to u_{p-1}\\leadsto v_{p-1}\\to u_1,$$\nwhere each $u_i\\leadsto v_i$ is either the edge $u_iv_i$ or the path $u_ix_iv_i$. All vertices are distinct and there are at least $2(p-1)\\ge 4$ of them, so this is a cycle. Let $C$ be the sum of the connecting edges $v_iu_{i+1}$ and $v_{p-1}u_1$. The cycle's sum is $C + c_1+\\dots+c_{p-1}$ where $c_i\\in A_i$ is chosen freely. Since $A_1+\\dots+A_{p-1}=\\mathbb Z_p$, we can choose the $c_i$ with $c_1+\\dots+c_{p-1}\\equiv -C$, giving a cycle with sum divisible by $p$. ∎"
+      }
+    ],
+    "topics": [
+      "graph-theory",
+      "number-theory"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2013-06",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2013",
+      "year": 2013,
+      "number": 6,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2013.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $\\mathbb N$ be the set of positive integers. Find all functions $f\\colon\\mathbb N\\to\\mathbb N$ that satisfy the equation\n$$f^{abc-a}(abc) + f^{abc-b}(abc) + f^{abc-c}(abc) = a+b+c$$\nfor all $a, b, c\\ge 2$. (Here $f^1(n) = f(n)$ and $f^k(n) = f(f^{k-1}(n))$ for every integer $k$ greater than $1$.)",
+    "image": null,
+    "choices": null,
+    "answer": "$f(n) = n-1$ for all $n\\ge 3$, with $f(1)$ and $f(2)$ arbitrary.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Additivity of $g_t(n) = f^{t-n}(t)-n$",
+        "body": "**These work.** If $f(n) = n-1$ for $n\\ge3$, let $N = abc$; then $2\\le a<N$, and $f$ is applied only to $N, N-1,\\dots,a+1$, all $\\ge3$, so $f^{N-a}(N) = a$. Similarly for $b,c$, so the equation holds, and $f(1),f(2)$ are never used.\n\nNow let $f$ be a solution; write $P(a,b,c)$ for the equation.\n\n**Lemma 1.** $f^{t^2-t}(t^2) = t$ for all $t\\ge2$.\n\n*Proof.* $P(t,t,t)$ gives $f^{t^3-t}(t^3) = t$, and $P(t^3,t^3,t^3)$ gives $f^{t^9-t^3}(t^9)=t^3$. Hence\n$$f^{t^9-t}(t^9) = f^{t^3-t}\\big(f^{t^9-t^3}(t^9)\\big) = f^{t^3-t}(t^3) = t.$$\nThen $P(t,t^4,t^4)$ gives $t + 2f^{t^9-t^4}(t^9) = t+2t^4$, so $f^{t^9-t^4}(t^9) = t^4$, and $P(t^2,t^3,t^4)$ gives $f^{t^9-t^2}(t^9) = t^2$. Finally\n$$t = f^{t^9-t}(t^9) = f^{t^2-t}\\big(f^{t^9-t^2}(t^9)\\big) = f^{t^2-t}(t^2).\\qquad\\square$$\n\n**Lemma 2.** For $t\\ge 2$ and $1\\le n\\le t$ put $g_t(n) = f^{t-n}(t) - n$. If $a,b\\ge2$, $ab\\mid t$ and $ab<t$, then $g_t(a)+g_t(b) = g_t(ab)$.\n\n*Proof.* Let $c = t/(ab)\\ge2$. $P(a,b,c)$ gives $f^{t-a}(t)+f^{t-b}(t)+f^{t-c}(t) = a+b+c$. Also $P(ab,t,c)$ (product $t^2$) gives\n$$f^{t^2-ab}(t^2) + f^{t^2-t}(t^2) + f^{t^2-c}(t^2) = ab+t+c.$$\nFor $n\\le t$, Lemma 1 gives $f^{t^2-n}(t^2) = f^{t-n}\\big(f^{t^2-t}(t^2)\\big) = f^{t-n}(t)$; so this reads $f^{t-ab}(t) + t + f^{t-c}(t) = ab+t+c$. Subtracting from the first equation, $f^{t-a}(t)+f^{t-b}(t)-f^{t-ab}(t) = a+b-ab$, which is the claim. $\\square$\n\n**All $g_t(a)$ vanish for suitable $t$.** Let $a,b\\ge2$ and choose primes $p>q>\\max(a,b)$. Put $s = a^pb^q$ and $t = s^2$. Every product of factors of $s$ divides $t$ and is less than $t$, so applying Lemma 2 repeatedly,\n$$p\\,g_t(a) + q\\,g_t(b) = g_t(a^pb^q) = g_t(s) = f^{s^2-s}(s^2) - s = 0$$\nby Lemma 1. Hence $q\\mid g_t(a)$. Since $f$ takes positive values, $g_t(a) > -a > -q$ and $g_t(b) > -b>-p$. If $g_t(a)\\ge q$, then $g_t(b) = -p\\,g_t(a)/q\\le -p$, impossible; if $g_t(a)<0$ then $g_t(a)\\le -q$, impossible. So $g_t(a) = 0$ and then $g_t(b)=0$, i.e.\n$$f^{t-a}(t) = a,\\qquad f^{t-b}(t) = b.$$\n\n**Conclusion.** Let $n\\ge2$ and apply this with $a = n$, $b = n+1$:\n$$f(n+1) = f\\big(f^{t-n-1}(t)\\big) = f^{t-n}(t) = n.$$\nSo $f(m) = m-1$ for every $m\\ge3$, while $f(1),f(2)$ are unrestricted.\n\n**Answer:** $f(n)=n-1$ for $n\\ge3$, $f(1)$, $f(2)$ arbitrary. ∎"
+      }
+    ],
+    "topics": [
+      "functional-equations",
+      "number-theory"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2013-07",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2013",
+      "year": 2013,
+      "number": 7,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2013.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "A country has $n$ cities, labelled $1, 2, 3, \\dots, n$. It wants to build exactly $n-1$ roads between certain pairs of cities so that every city is reachable from every other city via some sequence of roads. However, it is not permitted to put roads between pairs of cities that have labels differing by exactly $1$, and it is also not permitted to put a road between cities $1$ and $n$. Let $T_n$ be the total number of possible ways to build these roads.\n\n(a) For all odd $n$, prove that $T_n$ is divisible by $n$.\n\n(b) For all even $n$, prove that $T_n$ is divisible by $n/2$.",
+    "image": null,
+    "choices": null,
+    "answer": "Rotating the labels ($i\\mapsto i+1 \\bmod n$) permutes the allowed trees; a nontrivial rotation fixing a tree would fix its center, which must then be an edge swapped by it, so the rotation has order $2$. Hence orbits have size $n$ ($n$ odd) or at least $n/2$ ($n$ even).",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Rotate the tree",
+        "body": "A valid road system is a spanning tree on $\\{1,\\dots,n\\}$ using no edge $\\{i,i+1\\}$ and not $\\{1,n\\}$. Place the cities around a circle; the forbidden edges are exactly the pairs of cyclically adjacent cities. The rotation $\\rho\\colon i\\mapsto i+1 \\pmod n$ maps forbidden pairs to forbidden pairs, so the cyclic group $G=\\langle\\rho\\rangle$ of order $n$ acts on the set of valid trees, and $T_n$ is the sum of the sizes of the orbits. The orbit of a tree $\\mathcal T$ has size $n/|\\mathrm{Stab}(\\mathcal T)|$.\n\n**Claim.** Every stabilizer has order $1$ or $2$, and order $2$ is possible only when $n$ is even.\n\n*Proof.* Let $\\rho^k\\ne\\mathrm{id}$ fix $\\mathcal T$. Then $\\rho^k$ is an automorphism of the tree $\\mathcal T$. Every automorphism of a tree maps its center to itself, and the center is a single vertex or a single edge. A nontrivial rotation fixes no vertex, so the center is an edge $\\{u,v\\}$ with $\\rho^k(u)=v$, $\\rho^k(v)=u$. Then $\\rho^{2k}$ fixes $u$, so $\\rho^{2k} = \\mathrm{id}$. Thus every non-identity element of the stabilizer has order $2$; the only element of order $2$ in a cyclic group of order $n$ is $\\rho^{n/2}$, which exists only for even $n$. $\\square$\n\nHence for odd $n$ every orbit has size $n$, so $n\\mid T_n$; for even $n$ every orbit has size $n$ or $n/2$, so $\\frac n2\\mid T_n$. ∎"
+      }
+    ],
+    "topics": [
+      "graph-theory",
+      "counting",
+      "abstract-algebra"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2013-08",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2013",
+      "year": 2013,
+      "number": 8,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2013.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Define a function $f\\colon\\mathbb N\\to\\mathbb N$ by $f(1) = 1$, $f(n+1) = f(n) + 2^{f(n)}$ for every positive integer $n$. Prove that $f(1), f(2), \\dots, f(3^{2013})$ leave distinct remainders when divided by $3^{2013}$.",
+    "image": null,
+    "choices": null,
+    "answer": "Induct on $k$: any $3^k$ consecutive values are distinct mod $3^k$. Since the values are odd, $3^k$ consecutive ones cover all odd residues mod $2\\cdot 3^k$ (the order of $2$ mod $3^{k+1}$), so $f(n+3^k)-f(n)\\equiv C=\\frac{2(4^{3^k}-1)}{3}$ mod $3^{k+1}$ with $v_3(C)=k$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Induction with lifting the exponent",
+        "body": "All values of $f$ are odd ($f(1)=1$, and odd plus even is odd). We prove by induction on $k\\ge1$:\n\n> $(\\ast_k)$: any $3^k$ consecutive values $f(n),\\dots,f(n+3^k-1)$ are distinct modulo $3^k$.\n\nThe case $k = 2013$ (with $n=1$) is the problem.\n\n**Base case.** Since $f(n)$ is odd, $2^{f(n)}\\equiv 2\\equiv -1\\pmod 3$, so $f(n+1)\\equiv f(n)-1\\pmod 3$ and any three consecutive values are distinct mod $3$.\n\n**Inductive step.** Assume $(\\ast_k)$. The order of $2$ modulo $3^{k+1}$ is $2\\cdot 3^k$, so $2^{e}\\bmod 3^{k+1}$ depends only on $e\\bmod 2\\cdot3^k$.\n\nFix $n$. The odd numbers $f(n),\\dots,f(n+3^k-1)$ are distinct mod $3^k$, hence (being all odd) distinct mod $2\\cdot3^k$; there are $3^k$ of them and exactly $3^k$ odd residues mod $2\\cdot 3^k$, so they form a complete set of odd residues $\\{1,3,\\dots,2\\cdot3^k-1\\}$ mod $2\\cdot 3^k$. Therefore\n$$f(n+3^k)-f(n) = \\sum_{i=0}^{3^k-1}2^{f(n+i)}\\equiv\\sum_{j=0}^{3^k-1}2^{2j+1} = 2\\cdot\\frac{4^{3^k}-1}{3} =: C\\pmod{3^{k+1}},$$\na constant independent of $n$. By lifting the exponent, $v_3(4^{3^k}-1) = v_3(4-1)+v_3(3^k) = k+1$, so $v_3(C) = k$: $C\\equiv0\\pmod{3^k}$ but $C\\not\\equiv0\\pmod{3^{k+1}}$.\n\nNow take $3^{k+1}$ consecutive indices and suppose $f(i)\\equiv f(j)\\pmod{3^{k+1}}$ for two of them, $i<j$. Modulo $3^k$, $f(m+3^k)\\equiv f(m)+C\\equiv f(m)$, so $f\\bmod 3^k$ is periodic with period $3^k$ and, by $(\\ast_k)$, takes distinct values within a period; hence $f(i)\\equiv f(j)\\pmod{3^k}$ forces $j-i\\in\\{3^k, 2\\cdot3^k\\}$. But $f(i+3^k)\\equiv f(i)+C$ and $f(i+2\\cdot3^k)\\equiv f(i)+2C\\pmod{3^{k+1}}$, and neither $C$ nor $2C$ is divisible by $3^{k+1}$. This contradiction proves $(\\ast_{k+1})$. ∎"
+      }
+    ],
+    "topics": [
+      "number-theory",
+      "sequences-series"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usatst-tstst-2013-09",
+    "bank": "usatst",
+    "source": {
+      "contest": "USA TSTST",
+      "paper": "TSTST 2013",
+      "year": 2013,
+      "number": 9,
+      "url": "https://web.evanchen.cc/exams/sols-TSTST-2013.pdf"
+    },
+    "grade": "10-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $r$ be a rational number in the interval $[-1,1]$ and let $\\theta = \\cos^{-1}r$. Call a subset $S$ of the plane *good* if $S$ is unchanged upon rotation by $\\theta$ around any point of $S$ (in both clockwise and counterclockwise directions). Determine all values of $r$ satisfying the following property: The midpoint of any two points in a good set also lies in the set.",
+    "image": null,
+    "choices": null,
+    "answer": "Exactly $r = \\frac{4n-1}{4n}$ for positive integers $n$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "The smallest good set containing $0$ and $1$",
+        "body": "Work in $\\mathbb C$. Let $\\omega = e^{i\\theta}$; rotation about $c$ by $\\pm\\theta$ is $z\\mapsto\\omega^{\\pm1}(z-c)+c$. Write $r = \\frac ab$ with $b>0$, $\\gcd(a,b)=1$, and $D = b^2-a^2\\ge0$, so $\\omega^{\\pm1} = \\frac{a\\pm i\\sqrt D}{b}$.\n\n**Reduction.** Let $S_\\infty$ be the set of points obtained from $\\{0,1\\}$ by repeatedly rotating a point already obtained about another one by $\\pm\\theta$. Then $S_\\infty$ is good (each rotation about a point of $S_\\infty$ maps $S_\\infty$ into itself, and so does its inverse), and it is contained in every good set containing $0$ and $1$. Good sets are preserved by similarities $z\\mapsto\\alpha z+\\beta$, so for any good set $S$ and $p\\ne q$ in $S$, the image of $S_\\infty$ under $z\\mapsto p+(q-p)z$ lies in $S$. Hence: *$r$ has the property iff $\\frac12\\in S_\\infty$.*\n\n**Case 1: $b$ odd.** Let $A$ be the ring of rationals whose denominators divide a power of $b$, and $R = \\{u+v\\,i\\sqrt D: u,v\\in A\\}$, a ring (as $(i\\sqrt D)^2 = -D\\in\\mathbb Z$). It contains $0,1,\\omega^{\\pm1}$ and is closed under the rotations, so $S_\\infty\\subseteq R$. If $D>0$, an element of $R$ is real only if $v=0$; if $D=0$, $R=A$. Either way the real elements of $R$ are in $A$, and $\\frac12\\notin A$. So $r$ fails.\n\n**Case 2: $b$ even and $|b-a|\\ne1$.** Then $a$ is odd, $b-a$ is odd with $|b-a|\\ge3$, so it has an odd prime factor $p$; $p\\nmid b$ (else $p\\mid a$), and $p\\mid D = (b-a)(b+a)$. Also $D>0$. Let $A$ be the ring of rationals with denominator prime to $p$ and $R = \\{u+v\\,i\\sqrt D:u,v\\in A\\}$; again $0,1,\\omega^{\\pm1}\\in R$ and $S_\\infty\\subseteq R$. The map $\\Psi\\colon R\\to\\mathbb F_p$, $u+v\\,i\\sqrt D\\mapsto u\\bmod p$, is well defined (unique representation, as $D>0$) and a ring homomorphism, because $(u+vi\\sqrt D)(u'+v'i\\sqrt D) = (uu'-vv'D)+(\\dots)i\\sqrt D$ and $p\\mid D$. Since $a\\equiv b\\pmod p$, $\\Psi(\\omega^{\\pm1}) = a/b = 1$, so $\\Psi\\big(\\omega^{\\pm1}(z-c)+c\\big) = \\Psi(z)$. By induction every point of $S_\\infty$ has $\\Psi$-value $\\Psi(0)=0$ or $\\Psi(1)=1$. But $\\Psi(\\frac12) = 2^{-1}\\notin\\{0,1\\}$ in $\\mathbb F_p$. So $r$ fails.\n\n**Case 3: $b$ even and $|b-a|=1$.** As $|a|\\le b$, $a = b-1$. Write $b = 2m$, so $r = \\frac{2m-1}{2m}$, $D = 4m-1>0$, and $\\omega+\\omega^{-1} = 2r = \\frac{2m-1}{m}$, $\\omega\\cdot\\omega^{-1}=1$.\n\n*Case 3a: $m$ odd.* Let $B$ be the ring of rationals with odd denominators. Then $\\omega^2 = \\frac{2m-1}{m}\\omega - 1$ with $\\frac{2m-1}{m}\\in B$, so $B[\\omega] = \\{u+v\\omega: u,v\\in B\\}$ is a ring, containing $\\omega^{-1} = \\frac{2m-1}m-\\omega$. Hence $S_\\infty\\subseteq B[\\omega]$. As $\\omega\\notin\\mathbb R$, $u+v\\omega$ is real only if $v=0$, and $\\frac12\\notin B$. So $r$ fails.\n\n*Case 3b: $m = 2n$ even, i.e. $r = \\frac{4n-1}{4n}$.* Starting from $z_0=0$, $z_1=1$, define\n$$z_2 = \\omega(z_1-z_0)+z_0,\\quad z_3 = \\omega^{-1}(z_0-z_2)+z_2,\\quad z_4 = \\omega^{-1}(z_2-z_3)+z_3,\\quad z_5 = \\omega(z_3-z_4)+z_4,$$\neach a rotation of an earlier point about an earlier point. Then $z_2 = \\omega$, $z_3 = \\omega-1$, $z_4 = \\omega^{-1}+\\omega-1 = 2r-1$, and $z_5 = \\omega(-\\omega^{-1}) + 2r-1 = 2r-2$. So from the pair $(0,1)$ we obtain the pair $(0,1)+(2r-2)$, a translate by $2r-2 = -\\frac1{2n}$. The construction commutes with translations, so repeating it $n$ times yields the pair $(0,1) - \\frac n{2n} = (-\\frac12,\\frac12)$. Thus $\\frac12\\in S_\\infty$, and $r$ has the property.\n\n**Answer:** $r = \\dfrac{4n-1}{4n}$ for some positive integer $n$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry",
+      "number-theory",
+      "complex-numbers"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  }
+]

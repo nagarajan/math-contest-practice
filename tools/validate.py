@@ -23,6 +23,11 @@ TOPICS = {
     "complex-numbers", "statistics", "graph-theory", "games", "calculus", "analysis",
     "linear-algebra", "abstract-algebra", "real-analysis", "complex-analysis", "topology",
     "differential-equations",
+    # physics
+    "units-estimation", "kinematics", "dynamics", "energy-momentum", "rotation", "gravitation",
+    "oscillations-waves", "fluids", "thermodynamics", "electrostatics", "circuits", "magnetism",
+    "electromagnetism", "optics", "modern-physics", "quantum", "relativity", "nuclear-particle",
+    "astrophysics", "statistical-mechanics", "condensed-matter", "mathematical-physics",
 }
 NUMERIC_RE = re.compile(r"^-?(\d+(\.\d+)?|\d+/\d+|\d+ \d+/\d+|\.\d+)$")
 EXPR_NAMES = {"sqrt", "cbrt", "pi", "e", "abs", "ln", "log", "sin", "cos", "tan", "arcsin", "arccos", "arctan"}
@@ -152,8 +157,16 @@ def check(path):
                 e("non-mc question has choices")
             if t == "numeric" and not NUMERIC_RE.match(str(ans).strip()) and expr_value(str(ans)) is None:
                 e(f"numeric answer is neither a plain number nor an explicit expression like 3*sqrt(2)/4: {ans!r}")
-            if t == "self" and not str(ans or "").strip():
+            if t == "self" and not str(ans or "").strip() and not q.get("noSolution"):
                 e("self-graded question needs an answer summary (Markdown)")
+        rng = q.get("answerRanges")
+        if rng is not None:
+            if t != "numeric":
+                e("answerRanges only for numeric questions")
+            elif not isinstance(rng, list) or not rng or any(
+                not isinstance(r, list) or len(r) != 2 or not all(isinstance(x, (int, float)) for x in r) or r[0] > r[1] for r in rng
+            ):
+                e("answerRanges must be a list of [low, high] number pairs")
         pts = q.get("points")
         if q.get("bank") == "kangaroo" and pts not in (3, 4, 5):
             e("kangaroo question needs points 3/4/5")
@@ -172,6 +185,9 @@ def check(path):
         sols = q.get("solutions")
         if not isinstance(sols, list):
             e("solutions must be a list")
+        elif q.get("noSolution"):
+            if sols:
+                e("noSolution question must have solutions: []")
         elif not sols and not q.get("duplicateOf"):
             e("no solutions")
         else:

@@ -1,0 +1,204 @@
+[
+ {
+  "id": "india-inmo-2026-01",
+  "bank": "india",
+  "source": {
+   "contest": "INMO",
+   "paper": "INMO 2026",
+   "year": 2026,
+   "number": 1,
+   "url": "https://olympiads.hbcse.tifr.res.in/past-papers-sample-questions/"
+  },
+  "grade": "9-12",
+  "points": 17,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $x_1, x_2, x_3, \\dots$ be a sequence of positive integers defined as follows: $x_1 = 1$ and for each $n \\ge 1$ we have $$x_{n+1} = x_n + \\lfloor \\sqrt{x_n} \\rfloor.$$ Determine all positive integers $m$ for which $x_n = m^2$ for some $n \\ge 1$. (Here $\\lfloor x \\rfloor$ denotes the greatest integer less than or equal to $x$ for every real number $x$.)",
+  "image": null,
+  "choices": null,
+  "answer": "Exactly the powers of two: $m = 2^k$, $k \\ge 0$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Track the excess over a square",
+    "body": "For $a \\ge 1$ call the integers $a^2, a^2 + 1, \\dots, a^2 + 2a$ (those with $\\lfloor\\sqrt x\\rfloor = a$) *block $a$*, and write $x = a^2 + r$ with $0 \\le r \\le 2a$. The only perfect square in block $a$ is $a^2$ ($r = 0$). In block $a$ the sequence increases by exactly $a$ per step.\n\n**How a block is crossed.** Suppose the sequence enters block $a$ (its first term there) at $a^2 + e$ with $0 \\le e \\le a - 1$.\n- If $1 \\le e \\le a - 1$: the terms in block $a$ are $a^2 + e$ and $a^2 + e + a$ (as $e + a \\le 2a - 1$), and the next term is $a^2 + e + 2a = (a+1)^2 + (e - 1)$.\n- If $e = 0$: the terms are $a^2, a^2 + a, a^2 + 2a$, and the next term is $a^2 + 3a = (a+1)^2 + (a - 1)$.\n\nSo block $a+1$ is entered with excess $e' = e - 1$ in the first case and $e' = a - 1$ in the second; in both cases $0 \\le e' \\le (a+1) - 1$, so the description applies again. Every block is entered, and the terms in block $a$ other than the first have nonzero excess. Hence **$a^2$ occurs in the sequence exactly when block $a$ is entered with excess $0$.**\n\n**Which blocks.** Block $1$ is entered at $x_1 = 1$ with excess $0$. If block $a$ is entered with excess $0$, then blocks $a+1, a+2, \\dots, a + j$ are entered with excess $a - 1, a - 2, \\dots, a - j$; the excess first becomes $0$ again at block $2a$. So the blocks entered with excess $0$ are exactly $1, 2, 4, 8, \\dots$.\n\n**Answer:** $x_n = m^2$ for some $n$ if and only if $m$ is a power of $2$ (including $m = 1$). ∎"
+   }
+  ],
+  "topics": [
+   "sequences-series",
+   "number-theory"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": "No official solutions in the source folder (question paper only); answer and solution are the extractor's own."
+ },
+ {
+  "id": "india-inmo-2026-02",
+  "bank": "india",
+  "source": {
+   "contest": "INMO",
+   "paper": "INMO 2026",
+   "year": 2026,
+   "number": 2,
+   "url": "https://olympiads.hbcse.tifr.res.in/past-papers-sample-questions/"
+  },
+  "grade": "9-12",
+  "points": 17,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $f : \\mathbb{N} \\to \\mathbb{N}$ be a function satisfying the following condition: for each $k > 2026$, the number $f(k)$ equals the maximum number of times a number appears in the list $f(1), f(2), \\dots, f(k-1)$. Prove that $f(n) = f(n + f(n))$ for infinitely many $n \\in \\mathbb{N}$.\n\n(Here $\\mathbb{N}$ denotes the set $\\{1, 2, 3, \\dots\\}$ of positive integers.)",
+  "image": null,
+  "choices": null,
+  "answer": "$f(k)$ ($k > 2026$) is non-decreasing, grows by at most $1$ per step and is unbounded; every large value $v$ then occupies a run of exactly $v + 1$ consecutive indices $n, \\dots, n + v$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Runs of the maximum multiplicity",
+    "body": "For $k > 2026$ let $M_k = f(k)$ be the largest multiplicity in $f(1), \\dots, f(k-1)$.\n\n**Basic properties.** Passing from $f(1), \\dots, f(k-1)$ to $f(1), \\dots, f(k)$ increases one multiplicity by $1$, so $M_k \\le M_{k+1} \\le M_k + 1$. Also $M_k$ is unbounded: otherwise $f(k)$ would take only finitely many values for $k > 2026$, some value would occur infinitely often, and its multiplicity, hence $M_k$, would grow without bound. Consequently every integer $v \\ge M_{2027}$ is a value of $M_k$.\n\n**Large values.** Let $V = \\max\\bigl(f(1), \\dots, f(2026)\\bigr)$ and fix an integer $v > \\max(V, M_{2027})$. Let $n > 2026$ be the first index with $f(n) = v$. The value $v$ does not occur among $f(1), \\dots, f(n-1)$ (the first $2026$ values are at most $V < v$, and later values before $n$ are smaller than $v$ as $M$ is non-decreasing), and all multiplicities in $f(1), \\dots, f(n-1)$ are at most $M_n = v$.\n\nFrom index $n$ on, as long as the new values equal $v$, only the multiplicity of $v$ changes: after $f(n) = \\dots = f(n+j) = v$, the value $v$ occurs $j + 1$ times, so\n$$f(n + j + 1) = \\max(v, j+1).$$\nHence $f(n) = f(n+1) = \\cdots = f(n + v) = v$ (the last one uses $j + 1 = v$), and $f(n + v + 1) = v + 1$.\n\nIn particular $f(n + f(n)) = f(n + v) = v = f(n)$. Different $v$ give different $n$, and there are infinitely many admissible $v$, so the equality holds for infinitely many $n$. ∎"
+   }
+  ],
+  "topics": [
+   "sequences-series",
+   "counting"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "india-inmo-2026-03",
+  "bank": "india",
+  "source": {
+   "contest": "INMO",
+   "paper": "INMO 2026",
+   "year": 2026,
+   "number": 3,
+   "url": "https://olympiads.hbcse.tifr.res.in/past-papers-sample-questions/"
+  },
+  "grade": "9-12",
+  "points": 17,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Let $ABC$ be an acute-angled scalene triangle with circumcircle $\\Gamma$. Let $M$ be the midpoint of $BC$ and $N$ be the midpoint of the minor arc $\\widehat{BC}$ of $\\Gamma$. Points $P$ and $Q$ lie on segments $AB$ and $AC$ respectively such that $BP = BN$ and $CQ = CN$. Point $K \\ne N$ lies on line $AN$ with $MK = MN$. Prove that $\\angle PKQ = 90^\\circ$.",
+  "image": null,
+  "choices": null,
+  "answer": "With $N'$ the reflection of $N$ in $BC$: $K$ is the foot from $N'$ to $AN$, $\\angle PN'Q = 90^\\circ$, and a signed-distance computation shows the circle on diameter $PQ$ through $N'$ also passes through $K$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "The reflection of N and the circle on PQ",
+    "body": "Let $\\alpha, \\beta, \\gamma$ be the angles of $ABC$, $b = CA$, $c = AB$. Since $N$ is the midpoint of arc $BC$, $AN$ bisects $\\angle A$, $NB = NC$, and $\\angle NBC = \\angle NCB = \\frac\\alpha2$. Let $N' = 2M - N$ be the reflection of $N$ in $M$; since $MN \\perp BC$, it is also the reflection of $N$ in line $BC$, so $BN' = BN = BP$ and $CN' = CN = CQ$. Let $\\omega$ be the circle with diameter $PQ$ and centre $X$ (the midpoint of $PQ$).\n\n**Step 1: $K$ is the foot of the perpendicular from $N'$ to $AN$.** The circle with centre $M$ through $N$ has diameter $NN'$. If $N'$ were on line $AN$, then $AN \\perp BC$ and $AB = AC$, which is excluded. So $K \\ne N'$, and $K \\ne N$ gives $\\angle NKN' = 90^\\circ$: $N'K \\perp AN$.\n\n**Step 2: $N'$ lies on $\\omega$.** Put $BC$ horizontal with $B$ on the left and $A$ above; measure directions counter-clockwise from the ray $B \\to C$. Then ray $BN'$ has direction $\\frac\\alpha2$ ($N$ is below $BC$, $N'$ above) and ray $BP = BA$ has direction $\\beta$. As $BN' = BP$, line $N'P$ is perpendicular to the bisector of $\\angle N'BP$, whose direction is $\\frac12\\left(\\frac\\alpha2 + \\beta\\right)$. At $C$, ray $CN'$ has direction $180^\\circ - \\frac\\alpha2$ and ray $CQ = CA$ has direction $180^\\circ - \\gamma$; as $CN' = CQ$, line $N'Q$ is perpendicular to the bisector of direction $180^\\circ - \\frac12\\left(\\frac\\alpha2 + \\gamma\\right)$. The two bisectors differ in direction by\n$$180^\\circ - \\tfrac12\\left(\\tfrac\\alpha2 + \\gamma\\right) - \\tfrac12\\left(\\tfrac\\alpha2 + \\beta\\right) = 180^\\circ - \\tfrac{\\alpha + \\beta + \\gamma}{2} = 90^\\circ,$$\nso $N'P \\perp N'Q$ and $N'$ lies on $\\omega$ (trivially so if $N' = P$ or $N' = Q$).\n\n**Step 3: a criterion.** Let $d(Z)$ be the signed distance from $Z$ to line $AN$, positive on the side of $B$. *If a circle with centre $X$ passes through a point $N'$ with $d(N') \\neq 0$, then the foot $K$ of the perpendicular from $N'$ to $AN$ lies on the circle iff $d(X) = \\frac12 d(N')$.* Indeed, with $AN$ as the $x$-axis, $N' = (u, h)$, $K = (u, 0)$, $X = (x_0, y_0)$: $XK = XN'$ iff $y_0^2 = (y_0 - h)^2$ iff $y_0 = \\frac h2$.\n\n**Step 4: the computation.** $d$ is an affine function with $d(A) = d(N) = 0$, and $AB$, $AC$ make angles $\\frac\\alpha2$ with $AN$ on opposite sides. So, with $s = \\sin\\frac\\alpha2$,\n$$d(B) = cs,\\quad d(C) = -bs,\\quad d(P) = AP\\cdot s = (c - BN)s,\\quad d(Q) = -AQ\\cdot s = -(b - CN)s.$$\nSince $BN = CN$, $d(X) = \\frac{d(P) + d(Q)}{2} = \\frac{(c - b)s}{2}$. And $N' = B + C - N$ gives $d(N') = d(B) + d(C) - d(N) = (c - b)s \\ne 0$ (scalene). So $d(X) = \\frac12 d(N')$, and by Steps 1 and 3, $K$ lies on $\\omega$.\n\nAs $\\omega$ has diameter $PQ$, $\\angle PKQ = 90^\\circ$. ∎"
+   }
+  ],
+  "topics": [
+   "geometry"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "india-inmo-2026-04",
+  "bank": "india",
+  "source": {
+   "contest": "INMO",
+   "paper": "INMO 2026",
+   "year": 2026,
+   "number": 4,
+   "url": "https://olympiads.hbcse.tifr.res.in/past-papers-sample-questions/"
+  },
+  "grade": "9-12",
+  "points": 17,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Two integers $a$ and $b$ are called *companions* if every prime number $p$ either divides both or none of $a, b$. Determine all functions $f : \\mathbb{N}_0 \\to \\mathbb{N}_0$ such that $f(0) = 0$ and the numbers $f(m) + n$ and $f(n) + m$ are *companions* for all $m, n \\in \\mathbb{N}_0$.\n\n(Here $\\mathbb{N}_0$ denotes the set of all non-negative integers.)",
+  "image": null,
+  "choices": null,
+  "answer": "Only $f(n) = n$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Differences have the same prime divisors",
+    "body": "The identity works, since $m + n$ and $n + m$ are equal. Now let $f$ be any solution and fix a prime $p$. The hypothesis says: for all $m, n$,\n$$p \\mid f(m) + n \\iff p \\mid f(n) + m. \\qquad (\\ast)$$\n\n**Key claim: $p \\mid x - y \\iff p \\mid f(x) - f(y)$.**\n- Suppose $p \\mid x - y$. Choose $n \\ge 0$ with $n \\equiv -f(x) \\pmod p$. Then $p \\mid f(x) + n$, so by $(\\ast)$ $p \\mid f(n) + x$, hence $p \\mid f(n) + y$, and by $(\\ast)$ again $p \\mid f(y) + n$. So $f(x) \\equiv -n \\equiv f(y)$.\n- Suppose $p \\mid f(x) - f(y)$. Choose $n \\equiv -f(x) \\equiv -f(y)$. By $(\\ast)$, $p \\mid f(n) + x$ and $p \\mid f(n) + y$, so $p \\mid x - y$.\n\nSince this holds for every prime: if $f(x) = f(y)$, every prime divides $x - y$, so $x = y$; thus $f$ is injective. And for $x \\ne y$, the nonzero numbers $f(x) - f(y)$ and $x - y$ have the same prime divisors.\n\n**Consecutive values.** For $x - y = 1$ there are no prime divisors, so $f(x+1) - f(x) = \\pm 1$ for every $x$.\n\n**Induction.** $f(0) = 0$, and $f(1) = \\pm1$ with $f(1) \\ge 0$ gives $f(1) = 1$. If $f(j) = j$ for all $j \\le k$ ($k \\ge 1$), then $f(k+1) \\in \\{k - 1, k + 1\\}$; but $k - 1 = f(k-1)$ and $f$ is injective, so $f(k+1) = k+1$.\n\n**Answer:** $f(n) = n$ for all $n$. ∎"
+   }
+  ],
+  "topics": [
+   "functional-equations",
+   "number-theory"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": "No official solutions in the source folder (question paper only); answer and solution are the extractor's own."
+ },
+ {
+  "id": "india-inmo-2026-05",
+  "bank": "india",
+  "source": {
+   "contest": "INMO",
+   "paper": "INMO 2026",
+   "year": 2026,
+   "number": 5,
+   "url": "https://olympiads.hbcse.tifr.res.in/past-papers-sample-questions/"
+  },
+  "grade": "9-12",
+  "points": 17,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Three lines $\\ell_1, \\ell_2, \\ell_3$ form an acute angled triangle $\\mathcal{T}$ in the plane. Point $P$ lies in the interior of $\\mathcal{T}$. Let $\\tau_i$ denote the transformation of the plane such that the image $\\tau_i(X)$ of any point $X$ in the plane is the reflection of $X$ in $\\ell_i$, for each $i \\in \\{1, 2, 3\\}$. Denote by $P_{ijk}$ the point $\\tau_k(\\tau_j(\\tau_i(P)))$ for each permutation $(i, j, k)$ of $(1, 2, 3)$.\n\nProve that $P_{123}, P_{132}, P_{213}, P_{231}, P_{312}, P_{321}$ are concyclic if and only if $P$ coincides with the orthocentre of $\\mathcal{T}$.",
+  "image": null,
+  "choices": null,
+  "answer": "Swapping the first two or the last two reflections gives mirror images in explicit lines; for $P = H$ these lines are altitudes, so all six points are equidistant from $H$; conversely the centre must lie on these lines, which forces $P$ onto the altitudes.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Mirror pairs",
+    "body": "Let $A_k = \\ell_i \\cap \\ell_j$ be the vertex not on $\\ell_k$ (for $\\{i, j, k\\} = \\{1, 2, 3\\}$), and let $\\alpha_k$ be the angle of $\\mathcal T$ at $A_k$. Write $Q_i = \\tau_i(P)$. Since $\\mathcal T$ is acute, $0 < 4\\alpha_k < 360^\\circ$.\n\n**Two mirror facts.** $\\tau_j\\tau_i$ is the rotation $R$ about $A_k$ by angle $\\pm2\\alpha_k$, and $\\tau_i\\tau_j = R^{-1}$.\n- *(Last two swapped.)* $P_{ijk} = \\tau_k\\tau_j(Q_i)$ and $P_{ikj} = \\tau_j\\tau_k(Q_i)$, where $\\tau_k\\tau_j$ is a rotation about $A_i$. For a rotation $R'$ about a point $O'$, the points $R'(Z)$ and $R'^{-1}(Z)$ are mirror images in line $O'Z$. So $P_{ijk}$ and $P_{ikj}$ are mirror images in the line $n_i = A_iQ_i$. They are distinct, because $R'^2$ is a rotation by $\\pm4\\alpha_i \\ne 0$ and $Q_i \\ne A_i$.\n- *(First two swapped.)* $\\tau_j\\tau_i(P)$ and $\\tau_i\\tau_j(P)$ are mirror images in line $A_kP$; applying $\\tau_k$, the points $P_{ijk}$ and $P_{jik}$ are mirror images in the line $m_k = \\tau_k(A_kP)$. They are distinct since $P \\ne A_k$.\n\n**If $P = H$, the orthocentre.** The altitude from $A_i$ is perpendicular to $\\ell_i$, so it is mapped to itself by $\\tau_i$; it contains $H$ and $Q_i = \\tau_i(H)$. Hence $n_i$ is the altitude from $A_i$, and likewise $m_k = \\tau_k(A_kH)$ is the altitude from $A_k$. Both pass through $H$, so in each mirror pair the two points are equidistant from $H$. Swapping the first two or the last two entries of a permutation connects all six permutations of $(1,2,3)$, so all six points are at the same distance from $H$. Since $P_{123} \\ne P_{132}$, this distance is positive, and the six points lie on a circle with centre $H$.\n\n**If the six points are concyclic,** let $X$ be the centre. The perpendicular bisector of two distinct mirror-image points is the mirror line, so $X$ lies on $n_k$ and on $m_k$ for each $k$. Both lines pass through $Q_k = \\tau_k(P)$ ($n_k$ by definition, $m_k$ because $P \\in A_kP$). Two cases for each $k$:\n- If $X \\ne Q_k$, then $n_k = m_k$ = line $XQ_k$. This line contains $A_k$ and $\\tau_k(A_k) \\ne A_k$, so it is the altitude from $A_k$; it contains $Q_k$, hence also $P = \\tau_k(Q_k)$.\n- Otherwise $X = \\tau_k(P)$.\n\nSuppose $P \\ne H$. Then $P$ lies on at most one altitude, so $X = \\tau_k(P)$ for at least two indices, say $\\tau_1(P) = \\tau_2(P)$. Then $P = \\tau_1\\tau_2(P)$ is fixed by a rotation about $A_3$ through a nonzero angle, so $P = A_3$, which is not an interior point. This contradiction shows $P = H$. ∎"
+   }
+  ],
+  "topics": [
+   "geometry"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "india-inmo-2026-06",
+  "bank": "india",
+  "source": {
+   "contest": "INMO",
+   "paper": "INMO 2026",
+   "year": 2026,
+   "number": 6,
+   "url": "https://olympiads.hbcse.tifr.res.in/past-papers-sample-questions/"
+  },
+  "grade": "9-12",
+  "points": 17,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "Two decks $\\mathcal{A}$ and $\\mathcal{B}$ of $40$ cards each are placed on a table at noon. Every minute thereafter, we pick the top cards $a \\in \\mathcal{A}$ and $b \\in \\mathcal{B}$ and perform a *duel*.\n\nFor any two cards $a \\in \\mathcal{A}$ and $b \\in \\mathcal{B}$, each time $a$ and $b$ duel, the outcome remains the same and is independent of all other duels. A duel has three possible outcomes:\n\n- If a card wins, it is placed back at the top of its deck and the losing card is placed at the bottom of its deck.\n- If $a$ and $b$ are evenly matched, they are both removed from their respective decks.\n- If $a$ and $b$ do not interact with each other, then both are placed at the bottom of their respective decks.\n\nThe process ends when both decks are empty. A process is called a *game* if it ends. Prove that the maximum time a game can last equals $356$ hours.",
+  "image": null,
+  "choices": null,
+  "answer": "Between removals the decks only rotate, so each phase with $n$ cards per deck uses distinct pairs and avoids the $n-1$ future evenly-matched pairs: at most $n^2 - n + 1$ minutes; $\\sum_{n=1}^{40}(n^2 - n + 1) = 21360$ minutes $= 356$ hours, and an explicit outcome table attains it.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Phases between removals",
+    "body": "Cards leave only in pairs (one from each deck), so both decks always have the same size, and a game has exactly $40$ *phases*: phase $n$ is the stretch of duels while each deck has $n$ cards, ending with the evenly matched duel that removes a pair. Note $\\sum_{n=1}^{40}(n^2 - n + 1) = 22140 - 820 + 40 = 21360$ minutes $= 356$ hours.\n\n**Upper bound.** During a phase no card leaves, and each duel either keeps a deck as it is or moves its top card to the bottom; so each deck only rotates, and the state is determined by the pair of top cards. The process is deterministic, so if a pair of top cards repeated within a phase, the process would cycle forever and would not be a game. Hence the duels of phase $n$ use distinct pairs among the $n^2$ pairs of present cards. The pairs removed in later phases are $n - 1$ evenly matched pairs of present cards, different from the pair removed now; such a pair cannot be dueled in phase $n$ (it would be removed at once). So phase $n$ lasts at most $n^2 - (n - 1)$ minutes, and a game lasts at most $\\sum_{n=1}^{40}(n^2 - n + 1)$ minutes $= 356$ hours.\n\n**Construction.** Let $N = 40$, deck $\\mathcal A$ be $a_0, a_1, \\dots, a_{N-1}$ and deck $\\mathcal B$ be $b_0, b_1, \\dots, b_{N-1}$ from top to bottom (indices of $b$ mod $N$). Define the outcome of $a_x$ against $b_y$:\n- evenly matched if $y = N - 1 - x$ (the *partner* of $a_x$);\n- no interaction if $x \\le N - 2$ and $y = N - 2 - x$ (the card just before the partner);\n- otherwise $a_x$ wins.\n\n*First phase.* Claim: when $a_x$ comes to the top of $\\mathcal A$, deck $\\mathcal B$ reads $b_{N-x}, b_{N-x+1}, \\dots$ (cyclically), i.e. it starts just after the partner of $a_x$. This holds for $x = 0$.\n- For $x \\le N - 2$: $a_x$ beats $b_{N-x}, \\dots, b_{N-3-x}$ ($N - 2$ cards, each sent to the bottom), then does not interact with $b_{N-2-x}$; both go to the bottom. That is $N - 1$ minutes, and now $a_{x+1}$ is on top and $\\mathcal B$ starts at $b_{N-1-x} = b_{N-(x+1)}$, as claimed.\n- For $x = N - 1$: $\\mathcal B$ starts at $b_1$; $a_{N-1}$ beats $b_1, \\dots, b_{N-1}$ and then meets its partner $b_0$: $N$ minutes, and the pair is removed.\n\nThe phase lasts $(N-1)^2 + N = N^2 - N + 1$ minutes and leaves $\\mathcal A = a_0, \\dots, a_{N-2}$ and $\\mathcal B = b_1, \\dots, b_{N-1}$ from top to bottom.\n\n*Later phases.* Rename $b_{t+1}$ as $b'_t$. The partner of $a_x$ is $b'_{(N-1)-1-x}$ and the card just before it is $b'_{(N-1)-2-x}$ for $x \\le N - 3$. For $a_{N-2}$, its no-interaction card $b_0$ is gone, so it beats every card except its partner. This is exactly the same construction with $N - 1$ cards. By induction phase $n$ lasts $n^2 - n + 1$ minutes for every $n$, and the process ends.\n\nSo this game lasts $21360$ minutes, and the maximum is exactly $356$ hours. ∎"
+   }
+  ],
+  "topics": [
+   "counting",
+   "logic"
+  ],
+  "difficulty": 3,
+  "duplicateOf": null,
+  "reviewNote": null
+ }
+]

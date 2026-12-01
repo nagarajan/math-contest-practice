@@ -123,3 +123,62 @@ mmaths-2015-individual-07: reworded to expected-value comparison (official answe
 - nyciml-2024-25-fall-sophfrosh-18 omitted: remainder conditions inconsistent; no such polynomial.
 - nyciml-2012-13-spring-sophfrosh-11 omitted: contradictory data.
 - nyciml-2012-13-spring-seniora-15 deleted (user approved): series diverges at the official answer's tan^2 x = 1.
+- bmo FIST 1989: scan has only Q1-Q4 (one page); paper may have had more questions. FIST 1987: no PDF.
+- bmo FIST 1973: no PDF.
+- india INMO 2018, 2022, 2025 papers not in sources; 2021 paper PDF is password-protected (statements taken from the official solutions PDF).
+- irmo-1988-15 (bus routes, 11 stops each) dropped: requires a projective plane of order 10, which does not exist; only the trivial one-route city satisfies it.
+- irmo-1991-07 omitted: false as printed (bound 1/(n^3+1) fails); likely 1/(n+1)^3 in the original.
+- irmo-1991-09 dropped: no complete uniqueness proof (f(x)=x/(x+1)).
+- elmo-2017-03 (and its shortlist copy sl-2017-c4) dropped: only an outline proof available. elmo-sl-2017 C1 omitted (no proof in shortlist).
+- india RMO 2003: no PDF.
+- elmo-sl-2019 G5, G6 omitted (official solutions only sketches).
+- usatst-tst-2012-04 (upper bound unproven) and tst-2019-03 (outline proof only) dropped.
+- elmo-sl-2014 N9, G7, G8, G10, G13 omitted (no complete proof).
+- india INMO 2008: no PDF.
+- elmo-sl-2013 G14 omitted (part (a) false as printed).
+
+## Batch 7 (problems-only, 2026-11-29)
+- From this batch on, units are extracted without solutions (`noSolution: true`); answers only from official keys.
+- ToT: Spring 2015 and Spring 2026 papers missing from `sources/pdfs/tot/tot/`.
+- IGO: 2025 intermediate/advanced not extracted (unit asked for elementary only).
+- MEMO: only 2010, 2015, 2020 (individual only), 2021, 2023, 2025 PDFs present.
+- Nordic: `2023_nmc_solutions.pdf` missing, so 2023 has no official answers.
+- india-crmo-2014-p3-06: official key says 85; extractor's count gives 100. Kept 85 with reviewNote.
+- balticway-1992-16 (official answer retracted in its own remark) and balticway-1993-14 (unresolved, 7 open): no answer stored, reviewNote set.
+
+## Batch 8 (problems-only, 2026-11-29)
+- Dropped: madhava-2024-13 (official solutions say it is false as printed), irish_iv-2008-02 and -08 (statements truncated in the source).
+- GATE/JAM numeric keys given as ranges are stored as `answerRanges` (any value in range is correct).
+- MTA ("marks to all") questions kept as self-graded with no answer: iitjam-2016-20, -30; gate_ma-2021-49, -51.
+- No official keys: IIT JAM 2012-2015, 2018-2021; NBHM PhD 2014; most Schweitzer years; several GT algebra exams.
+- Madhava: no 2016 paper. Irish Intervarsity: 1995, 1996, 1998, 2004, 2005, 2010 missing; 2009 is an incomplete draft (3 questions).
+- GT combined Alg/Anal PDFs (Fa01, Fa02, Sp03): only algebra extracted; analysis halves belong to quals-gatech-analysis units.
+
+## Batch 9 (2026-11-30, problems-only): Georgia Tech comps (analysis, discrete, numerical, topology, probability, diffeq, gatech_old practice) and UCLA quals (ADE, algebra, NA)
+- ~2,500 questions. Almost no official keys; answers only where GT sample/practice files give a final result.
+- gatech_old: compFall02..compSpring04 PDFs are the same exams as gatech/Sample_Comp_*; func1/real1 are unofficial solutions to func2/real2 (problems taken from func2/real2 only).
+- Header/term conflicts resolved by cover page or date: GT TopologyFall2018 (inner headers say Spring), GT Spr15Prob (page 1 says 2014), UCLA na-14F (inner pages say Spring), UCLA Algebra_S24 is Winter 2024, na-07F = na-07S (Spring 2007; no Fall 2007 file).
+- Duplicates marked: 9 (UCLA algebra/NA repeats, GT analysis 2024f-07); 7 near-pairs recorded in not_duplicates.json.
+- UCLA algebra 2011f-07 is a joke-worded Yoneda lemma, kept as printed.
+
+## Batch 10 (2026-11-30, problems-only): remaining quals — UCLA (analysis, basic, GT, logic, ONLA, NA 2024+), Indiana Tier 1, UT Austin, UW, Stanford, Minnesota
+- ~5,000 questions; no official keys (one Indiana 2005 "Outline of Solutions" gave two final answers).
+- Term labels normalized: January/March exams are "Spring" (`s`), August/September/Autumn are "Fall" (`f`) for Indiana, UT Austin, UW, Stanford, Minnesota. UCLA keeps Winter where the header says Winter.
+- UT Austin A/B parts of one sitting share a file (ids `-aNN`/`-bNN`); Stanford morning/afternoon or Part I/II likewise (id letters vary by year: a/b or m/a).
+- uw-algebra-2017f: paper prints no term; PDF created 2017-09-06, so Fall. uw-reals 2015/2017 and uw-complex 2017 terms inferred as Fall.
+- indiana-algebra-2002f and 2003f both carry a "Date: August 2003" footer; they are different exams (9 shared problems reworded).
+- 1996-08-algebra-t1.pdf also contains the August 1997 exam (= 1997-08-algebra-t1.pdf), extracted once.
+- uw-manifolds-2009f problem 2 is crossed out on the paper and omitted. Handwritten corrections on UW manifolds papers were applied.
+- ucla-onla-2025f problems 7-9 are headed "Spring 2025" but differ from Spring 2025; kept in Fall 2025.
+- indiana-analysis-2025s-03 prints a double-slashed integral; rendered as an operator with a reviewNote.
+- Duplicates: agents marked 74; build review of 104 near-pairs marked 31 more (mostly Minnesota repeats) and recorded 59 as different in not_duplicates.json.
+- Fidelity audit: 120 sampled prompts vs PDFs, 119 OK, 1 escaping fix.
+
+## Physics batch 1 (2026-11-30, problems-only)
+- New subject: physics. 38 physics banks in data/banks.json (`"subject": "physics"`); catalog in sources/catalog/physics/, downloads in sources/pdfs/<bank>/ with MANIFEST.json; units from tools/make_physics_queue.py (266 units).
+- Bank ids `izho_ph`, `usatst_ph` (math banks already use izho/usatst). sjpo bank also covers the official samples in sources/pdfs/sjpho/.
+- Olympiad papers without an official archive (IPhO, APhO, USAPhO, NBPhO, PanPhO, OPhO, ...) come from the olimpicos.net mirror (owner approved).
+- Batch 1: 50 units, 3,581 questions (Kangaroo Science, AJSO, STEM Olympiad, JPO India, IJSO, SLJSO, PhysicsBowl 2007-2026, F=ma 2007-2026, BPhO 2002-2007, ASO 2007-2012, USAPhO 2007-2016, IPhO 1967-1983, GRE practice, JAM PH 2012-2015, GATE PH 2019-2022).
+- Mixed-science contests: physics questions only. Unkeyed MC: options in the prompt, `choices: null`.
+- No keys: F=ma 2009, JAM PH 2012-2024, BPhO Round 2 (Paper 3) 2003-2006, IJSO 2007-2008, IPC 2002, JPO/STEM samples.
+- Pending owner decision: Physics Cup problem PDFs are on www.ioc.ee/~kalda (organiser's page), not downloaded.

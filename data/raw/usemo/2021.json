@@ -1,0 +1,213 @@
+[
+  {
+    "id": "usemo-2021-01",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 1",
+      "year": 2021,
+      "number": 1,
+      "url": "https://web.evanchen.cc/exams/USEMO-2021.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "text",
+    "prompt": "Let $n$ be a fixed positive integer and consider an $n \\times n$ grid of real numbers. Determine the greatest possible number of cells $c$ in the grid such that the entry in $c$ is both strictly greater than the average of $c$'s column and strictly less than the average of $c$'s row.",
+    "image": null,
+    "choices": null,
+    "answer": "(n-1)^2",
+    "acceptedAnswers": [
+      "(n-1)^2",
+      "(n - 1)^2",
+      "(n-1)²",
+      "n^2-2n+1",
+      "n^2 - 2n + 1",
+      "(n-1)*(n-1)"
+    ],
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Color the column minima and row maxima",
+        "body": "Call a cell *good* if it satisfies the condition. The answer is $(n-1)^2$.\n\n**Construction.** Put $-1$ in the first $n - 1$ cells of the top row and $0$ in its last cell; in every other row put $0$ in the first $n-1$ cells and $1$ in the last cell. Take a cell in rows $2, \\dots, n$ and columns $1, \\dots, n-1$: its entry is $0$, its column average is $-\\tfrac1n < 0$, and its row average is $\\tfrac1n > 0$. So these $(n-1)^2$ cells are good.\n\n**Bound.** Extend the order of the entries to a strict total order $\\succ$ on the cells by breaking ties arbitrarily.\n- In each column, color *red* the $\\succ$-smallest cell. Its entry is at most every entry of its column, hence at most the column average, so it is not good.\n- In each row, color *blue* the $\\succ$-largest cell. Its entry is at least the row average, so it is not good.\n\nThere are $n$ red and $n$ blue cells. We claim at most one cell is both red and blue. Suppose $P_1 \\ne P_2$ are two such cells. They are in different rows (each row has one blue cell) and different columns (each column has one red cell). Let $x$ be the cell in the row of $P_1$ and column of $P_2$, and $y$ the cell in the row of $P_2$ and column of $P_1$. Then\n$$P_1 \\succ x \\ (\\text{$P_1$ blue}), \\quad x \\succ P_2 \\ (\\text{$P_2$ red}), \\quad P_2 \\succ y \\ (\\text{$P_2$ blue}), \\quad y \\succ P_1 \\ (\\text{$P_1$ red}),$$\na cycle, which is impossible. Hence at least $2n - 1$ cells are not good, and at most $n^2 - (2n-1) = (n-1)^2$ cells are good.\n\n**Answer: $(n-1)^2$.**"
+      }
+    ],
+    "topics": [
+      "inequalities",
+      "counting"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usemo-2021-02",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 1",
+      "year": 2021,
+      "number": 2,
+      "url": "https://web.evanchen.cc/exams/USEMO-2021.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Find all integers $n \\ge 1$ such that $2^n - 1$ has exactly $n$ positive integer divisors.",
+    "image": null,
+    "choices": null,
+    "answer": "$n \\in \\{1, 2, 4, 6, 8, 16, 32\\}$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Factor $2^n - 1$ and count square factors",
+        "body": "Let $d(\\cdot)$ be the number of divisors. Write $n = 2^k m$ with $m$ odd. Then\n$$2^n - 1 = (2^m - 1)(2^m + 1)(2^{2m} + 1)(2^{4m} + 1)\\cdots(2^{2^{k-1}m} + 1).$$\nPut $F_i = 2^{2^i m} + 1$. For $i < j$, $F_i$ divides $2^{2^j m} - 1 = F_j - 2$, and so does $2^m - 1$; since all factors are odd, the $k+1$ factors are pairwise coprime. Hence\n$$d(2^m - 1)\\,d(F_0)\\,d(F_1)\\cdots d(F_{k-1}) = d(2^n - 1) = 2^k m.$$\n\n**Squares.** Recall $d(x)$ is odd iff $x$ is a perfect square.\n- $2^r - 1$ is a square iff $r = 1$: for $r \\ge 2$ it is $\\equiv 3 \\pmod 4$.\n- $2^r + 1$ is a square iff $r = 3$: if $2^r + 1 = s^2$ then $(s-1)(s+1) = 2^r$, so $s - 1$ and $s + 1$ are powers of $2$ differing by $2$, i.e. $2$ and $4$, giving $r = 3$.\n\n**$m \\in \\{1, 3\\}$.** If $m \\ge 5$, none of the $k+1$ factors is a square, so each $d(\\cdot)$ is even and $2^{k+1}$ divides $2^k m$, impossible for odd $m$.\n\n**Case $m = 1$.** Then $d(2^1 - 1) = 1$ and $F_i = 2^{2^i} + 1$ are the Fermat numbers. The product $d(F_0)\\cdots d(F_{k-1})$ of $k$ numbers, each at least $2$, equals $2^k$ iff every $d(F_i) = 2$, i.e. $F_0, \\dots, F_{k-1}$ are all prime. It is well known that $F_0, F_1, F_2, F_3, F_4 = 3, 5, 17, 257, 65537$ are prime while $F_5 = 641 \\cdot 6700417$ is not. So $k \\le 5$, giving $n = 1, 2, 4, 8, 16, 32$, all of which work.\n\n**Case $m = 3$.** Here $d(2^3 - 1) = d(7) = 2$. If $k = 0$, then $n = 3$ and $d(7) = 2 \\ne 3$. If $k \\ge 1$, then $d(F_0) = d(9) = 3$ and we need $\\prod_{i=1}^{k-1} d(F_i) = 2^{k-1}$, so each $F_i$ with $1 \\le i \\le k-1$ must be prime. But for $i \\ge 1$, $F_i = (2^{2^i})^3 + 1$ is divisible by $2^{2^i} + 1$, a proper divisor greater than $1$, so $F_i$ is composite. Hence $k = 1$ and $n = 6$; indeed $2^6 - 1 = 63 = 3^2 \\cdot 7$ has $3 \\cdot 2 = 6$ divisors.\n\n**Answer: $n \\in \\{1, 2, 4, 6, 8, 16, 32\\}$.**"
+      }
+    ],
+    "topics": [
+      "number-theory"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usemo-2021-03",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 1",
+      "year": 2021,
+      "number": 3,
+      "url": "https://web.evanchen.cc/exams/USEMO-2021.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $A_1C_2B_1A_2C_1B_2$ be an equilateral hexagon. Let $O_1$ and $H_1$ denote the circumcenter and orthocenter of $\\triangle A_1B_1C_1$, and let $O_2$ and $H_2$ denote the circumcenter and orthocenter of $\\triangle A_2B_2C_2$. Suppose that $O_1 \\ne O_2$ and $H_1 \\ne H_2$. Prove that the lines $O_1O_2$ and $H_1H_2$ are either parallel or coincide.",
+    "image": null,
+    "choices": null,
+    "answer": "The medial triangles are perspective (radical center of three circles of radius $s/2$) and orthologic (centers are images of $O_2$, $O_1$ under homotheties at the centroids with ratio $-\\tfrac12$); Sondat's theorem and a parallelogram argument put both nine-point centers and both orthology centers on one line parallel to $O_1O_2$, which forces $G_1G_2 \\parallel O_1O_2$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Medial triangles, orthology and Sondat's theorem",
+        "body": "Let $s$ be the side of the hexagon. Let $X_iY_iZ_i$ be the medial triangle of $A_iB_iC_i$ ($X_i$ the midpoint of $B_iC_i$, etc.), with circumcircle $\\nu_i$; its center is the nine-point center $N_i$ of $A_iB_iC_i$. Let $G_i$ be the centroid. Recall $H_i = 3G_i - 2O_i$ and $N_i = \\tfrac12(O_i + H_i) = \\tfrac12(3G_i - O_i)$ (as vectors).\n\n**Reduction.** $H_1 - H_2 = 3(G_1 - G_2) - 2(O_1 - O_2)$. So it suffices to show $G_1 - G_2$ is a real multiple of $O_1 - O_2$; then $H_1 - H_2$ is too, and as $H_1 \\ne H_2$, line $H_1H_2$ is parallel to (or equal to) $O_1O_2$. Equivalently, since $N_1 - N_2 = \\tfrac32(G_1 - G_2) - \\tfrac12(O_1 - O_2)$, it suffices to show $N_1 - N_2$ is a real multiple of $O_1 - O_2$. In particular we are done if $N_1 = N_2$.\n\n**Three circles.** Let $M_A$ be the midpoint of $A_1A_2$. Then $Y_1 - M_A = \\tfrac12(C_1 - A_2)$, $Z_1 - M_A = \\tfrac12(B_1 - A_2)$, $Y_2 - M_A = \\tfrac12(C_2 - A_1)$, $Z_2 - M_A = \\tfrac12(B_2 - A_1)$, and $A_2C_1, A_2B_1, A_1C_2, A_1B_2$ are sides of the hexagon. So $Y_1, Z_1, Y_2, Z_2$ lie on the circle $\\gamma_A$ with center $M_A$ and radius $s/2$. Similarly $Z_1, X_1, Z_2, X_2 \\in \\gamma_B$ and $X_1, Y_1, X_2, Y_2 \\in \\gamma_C$ (centers at the midpoints of $B_1B_2$, $C_1C_2$).\n\nIf two of the $\\gamma$'s coincide, all six points lie on one circle, so $\\nu_1 = \\nu_2$ and $N_1 = N_2$: done. Otherwise:\n- The radical axes of the pairs among $\\gamma_A, \\gamma_B, \\gamma_C$ are $X_1X_2$, $Y_1Y_2$, $Z_1Z_2$, which therefore concur at the radical center $K$ (a point at infinity if the centers are collinear). So triangles $X_1Y_1Z_1$ and $X_2Y_2Z_2$ are **perspective**.\n- If $\\nu_1 \\ne \\nu_2$: $Y_1Z_1$ is the radical axis of $\\nu_1, \\gamma_A$ and $Y_2Z_2$ that of $\\nu_2, \\gamma_A$, so $Y_1Z_1 \\cap Y_2Z_2$ lies on the radical axis of $\\nu_1, \\nu_2$; similarly for the other two pairs of sides. So the **perspectrix** is the radical axis of $\\nu_1, \\nu_2$, which is perpendicular to $N_1N_2$. (If $\\nu_1 = \\nu_2$ we are done as before.)\n\n**Orthology.** Since $|A_1B_2| = |A_1C_2| = s$, $A_1$ lies on the perpendicular bisector of $B_2C_2$, which passes through $O_2$; so $A_1O_2 \\perp B_2C_2 \\parallel Y_2Z_2$. The homothety $h_1$ with center $G_1$ and ratio $-\\tfrac12$ maps $A_1 \\mapsto X_1$; let $S_1 = h_1(O_2)$. Then $X_1S_1 \\parallel A_1O_2 \\perp Y_2Z_2$, and likewise $Y_1S_1 \\perp Z_2X_2$, $Z_1S_1 \\perp X_2Y_2$. So the triangles are **orthologic**, with orthology center $S_1 = \\tfrac12(3G_1 - O_2)$, and symmetrically $S_2 = \\tfrac12(3G_2 - O_1)$.\n\n**Sondat's theorem** states that if two triangles are perspective and orthologic, the two orthology centers and the perspector are collinear on a line perpendicular to the perspectrix. Hence $S_1S_2 \\perp$ (radical axis of $\\nu_1, \\nu_2$), so $S_1S_2 \\parallel N_1N_2$ (or $S_1 = S_2$).\n\n**Parallelogram.** From the formulas,\n$$S_1 - N_2 = \\tfrac32(G_1 - G_2) = N_1 - S_2,$$\nso $N_1N_2$ and $S_1S_2$ have the same midpoint. Two parallel lines through a common point coincide; hence $N_1, N_2, S_1, S_2$ are collinear. Finally $N_1 - S_1 = \\tfrac12(O_2 - O_1) \\neq 0$, so this common line is parallel to $O_1O_2$, and therefore $N_1 - N_2$ is a real multiple of $O_1 - O_2$. By the reduction, $O_1O_2 \\parallel H_1H_2$ or the lines coincide. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usemo-2021-04",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 2",
+      "year": 2021,
+      "number": 4,
+      "url": "https://web.evanchen.cc/exams/USEMO-2021.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Let $ABC$ be a triangle with circumcircle $\\omega$, and let $X$ be the reflection of $A$ in $B$. Line $CX$ meets $\\omega$ again at $D$. Lines $BD$ and $AC$ meet at $E$, and lines $AD$ and $BC$ meet at $F$. Let $M$ and $N$ denote the midpoints of $\\overline{AB}$ and $\\overline{AC}$.\n\nCan line $EF$ share a point with the circumcircle of triangle $AMN$?",
+    "image": null,
+    "choices": null,
+    "answer": "No: $FB^2$ and $EB^2$ equal the powers of $F$ and $E$ with respect to $(AMN)$, so $EF$ is the radical axis of $(AMN)$ and the point-circle $B$, which cannot meet $(AMN)$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Radical axis with the point-circle $B$",
+        "body": "**Answer: no.** We use directed angles mod $180^\\circ$. Let $\\Omega = (AMN)$; the homothety at $A$ with ratio $\\tfrac12$ maps $\\omega$ to $\\Omega$.\n\n**The point $P$.** Let $P$ be the midpoint of $AD$. Then $P \\in \\Omega$ (image of $D$ under the homothety). In triangle $AXD$, $B$ is the midpoint of $AX$, so the line through $B$ parallel to $XD$ passes through $P$. In triangle $AXC$, $BN$ is a midline, so $BN \\parallel XC = XD$. Hence $P$ lies on $BN$.\n\n**Power of $F$.** Since $BN \\parallel CD$,\n$$\\measuredangle FBP = \\measuredangle CBN = \\measuredangle BCD = \\measuredangle BAD = \\measuredangle BAF.$$\nSo $FB$ is tangent to circle $(ABP)$, and $FB^2 = FP \\cdot FA$. As $A, P \\in \\Omega$ lie on line $AD \\ni F$, this is the power of $F$ with respect to $\\Omega$.\n\n**Power of $E$.** Again by $BN \\parallel DC$,\n$$\\measuredangle EBN = \\measuredangle EDC = \\measuredangle BDC = \\measuredangle BAC = \\measuredangle BAE.$$\nSo $EB$ is tangent to circle $(ABN)$ and $EB^2 = EN \\cdot EA$, the power of $E$ with respect to $\\Omega$ (as $A, N \\in \\Omega$ lie on line $AC \\ni E$).\n\n**Conclusion.** Both $E$ and $F$ have equal power with respect to $\\Omega$ and to the point-circle $B$ (power $ZB^2$). So line $EF$ is the radical axis of these two \"circles\". If a point $Z$ of $EF$ lay on $\\Omega$, then $ZB^2 = \\operatorname{pow}(Z, \\Omega) = 0$, so $Z = B \\in \\Omega$. But $\\Omega$ meets line $AB$ only at $A$ and $M$, and $B$ is neither. Hence line $EF$ never meets the circumcircle of $AMN$. ∎"
+      }
+    ],
+    "topics": [
+      "geometry"
+    ],
+    "difficulty": 1,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usemo-2021-05",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 2",
+      "year": 2021,
+      "number": 5,
+      "url": "https://web.evanchen.cc/exams/USEMO-2021.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "self",
+    "prompt": "Given a polynomial $p(x)$ with real coefficients, we denote by $S(p)$ the sum of the squares of its coefficients. For example, $S(20x + 21) = 20^2 + 21^2 = 841$.\n\nProve that if $f(x)$, $g(x)$, and $h(x)$ are polynomials with real coefficients satisfying the identity $f(x) \\cdot g(x) = h(x)^2$, then\n$$S(f) \\cdot S(g) \\ge S(h)^2.$$",
+    "image": null,
+    "choices": null,
+    "answer": "$S(p) = \\frac1n\\sum_{k=0}^{n-1} |p(\\omega^k)|^2$ for $n > \\deg p$, $\\omega = e^{2\\pi i/n}$; then the inequality is Cauchy–Schwarz for the vectors $(|f(\\omega^k)|)$ and $(|g(\\omega^k)|)$.",
+    "acceptedAnswers": null,
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Roots of unity filter and Cauchy–Schwarz",
+        "body": "**Lemma.** Let $p(x) = \\sum_{j=0}^{d} c_jx^j$ have real coefficients, let $n > d$ and $\\omega = e^{2\\pi i/n}$. Then\n$$S(p) = \\frac1n\\sum_{k=0}^{n-1} |p(\\omega^k)|^2.$$\n\n*Proof.* Since the coefficients are real, $\\overline{p(\\omega^k)} = p(\\omega^{-k})$, so\n$$|p(\\omega^k)|^2 = \\sum_{j,l} c_jc_l\\,\\omega^{k(j-l)}.$$\nSumming over $k$, $\\sum_{k=0}^{n-1}\\omega^{k(j-l)}$ equals $n$ if $n \\mid j - l$ and $0$ otherwise. As $0 \\le j, l \\le d < n$, this means $j = l$. So the sum is $n\\sum_j c_j^2 = nS(p)$. $\\square$\n\n**Proof of the inequality.** If one of $f, g$ is zero then $h = 0$ and the inequality is trivial. Otherwise choose $n > \\max(\\deg f, \\deg g, \\deg h)$ and write $u_k = |f(\\omega^k)|$, $v_k = |g(\\omega^k)|$. From $fg = h^2$ we get $|h(\\omega^k)|^2 = u_kv_k$. By the lemma and the Cauchy–Schwarz inequality,\n$$S(f)S(g) = \\frac{1}{n^2}\\Big(\\sum_k u_k^2\\Big)\\Big(\\sum_k v_k^2\\Big) \\ge \\frac{1}{n^2}\\Big(\\sum_k u_kv_k\\Big)^2 = \\Big(\\frac1n\\sum_k |h(\\omega^k)|^2\\Big)^2 = S(h)^2.$$ ∎"
+      }
+    ],
+    "topics": [
+      "polynomials",
+      "inequalities",
+      "complex-numbers"
+    ],
+    "difficulty": 2,
+    "duplicateOf": null,
+    "reviewNote": null
+  },
+  {
+    "id": "usemo-2021-06",
+    "bank": "usemo",
+    "source": {
+      "contest": "USEMO",
+      "paper": "Day 2",
+      "year": 2021,
+      "number": 6,
+      "url": "https://web.evanchen.cc/exams/USEMO-2021.pdf"
+    },
+    "grade": "9-12",
+    "points": 7,
+    "timeMinutes": null,
+    "type": "numeric",
+    "prompt": "A *bagel* is a loop of $2a + 2b + 4$ unit squares which can be obtained by cutting a concentric $a \\times b$ hole out of an $(a + 2) \\times (b + 2)$ rectangle, for some positive integers $a$ and $b$. (The side of length $a$ of the hole is parallel to the side of length $a + 2$ of the rectangle.)\n\nConsider an infinite grid of unit square cells. For each even integer $n \\ge 8$, a *bakery of order $n$* is a finite set of cells $S$ such that, for every $n$-cell bagel $B$ in the grid, there exists a congruent copy of $B$ all of whose cells are in $S$. (The copy can be translated and rotated.) We denote by $f(n)$ the smallest possible number of cells in a bakery of order $n$.\n\nFind a real number $\\alpha$ such that, for all sufficiently large even integers $n \\ge 8$, we have\n$$\\frac{1}{100} < \\frac{f(n)}{n^\\alpha} < 100.$$",
+    "image": null,
+    "choices": null,
+    "answer": "3/2",
+    "acceptedAnswers": [
+      "1.5"
+    ],
+    "answerUnit": null,
+    "solutions": [
+      {
+        "title": "Counting rows, and a sparse-ruler construction",
+        "body": "**Answer: $\\alpha = \\tfrac32$.** Throughout, an $n$-cell bagel has hole $a \\times b$ with $a + b = N := \\tfrac n2 - 2$.\n\n**Lower bound.** Let $S$ be a bakery. For each unordered pair $\\{a, b\\}$ with $a \\le b$ (there are $\\lfloor N/2 \\rfloor \\ge \\frac{n-6}{4}$ of them), fix a copy in $S$ of the bagel with hole $a \\times b$. Call a copy *horizontal* if its longer sides are horizontal (squares count as both). Without loss of generality at least $\\frac{n-6}{8}$ chosen copies are horizontal.\n\nEach horizontal copy has its two longer sides in two rows at distance $a + 1$, where $a$ is its shorter hole side; these values are distinct for distinct pairs. Let $k$ be the number of rows containing a longer side of some chosen horizontal copy. The $\\binom k2$ pairs of these rows must realize at least $\\frac{n-6}{8}$ distinct distances, so $\\frac{k^2}{2} \\ge \\binom{k}{2} \\ge \\frac{n-6}{8}$, i.e. $k \\ge \\frac{\\sqrt{n-6}}{2}$. Each such row contains a longer side, which has $b + 2 \\ge \\frac N2 + 2 > \\frac n4$ cells of $S$. Hence\n$$f(n) \\ge \\frac{n}{4}\\cdot\\frac{\\sqrt{n-6}}{2} = \\frac{n\\sqrt{n-6}}{8} > \\frac{n^{3/2}}{100} \\quad (n \\ge 8).$$\n\n**Upper bound.** Let $\\ell = \\lceil \\sqrt{n/2}\\, \\rceil$, so $\\ell^2 \\ge n/2 > N$. Define the \"ruler\"\n$$D = \\{-\\ell^2, -(\\ell-1)\\ell, \\dots, -2\\ell, -\\ell, 0, 1, 2, \\dots, \\ell\\}, \\qquad |D| \\le 2\\ell + 1.$$\nEvery $1 \\le m \\le \\ell^2$ is a difference of two elements of $D$: write $m = q\\ell + r$ with $0 \\le r < \\ell$, $q \\le \\ell$, and take $x_2 = r$, $x_1 = r - m = -q\\ell$. Let $T = \\{-\\ell^2, \\dots, \\ell\\}$ (an interval of $\\ell^2 + \\ell + 1$ integers containing $D$) and\n$$S = (D \\times T) \\cup (T \\times D).$$\nGiven $a + b = N$, pick $x_1, x_2 \\in D$ with $x_2 - x_1 = a + 1$ and $y_1, y_2 \\in D$ with $y_2 - y_1 = b + 1$ (both differences are at most $N < \\ell^2$). The bagel with opposite corner cells $(x_1, y_1)$ and $(x_2, y_2)$ has hole $a \\times b$. Its two vertical sides lie in columns $x_1, x_2 \\in D$ within rows of $T$, so they are in $D \\times T$; its two horizontal sides lie in rows $y_1, y_2 \\in D$ within columns of $T$, so they are in $T \\times D$. So $S$ is a bakery, and\n$$f(n) \\le |S| \\le 2(2\\ell + 1)(\\ell^2 + \\ell + 1) \\le 18\\ell^3 \\le 18 n^{3/2} < 100 n^{3/2},$$\nusing $\\ell \\le \\sqrt{n/2} + 1 \\le \\sqrt n$ for $n \\ge 12$.\n\nThus $\\frac{1}{100} < \\frac{f(n)}{n^{3/2}} < 100$ for all even $n \\ge 12$, so **$\\alpha = \\frac32$** works."
+      }
+    ],
+    "topics": [
+      "counting",
+      "geometry"
+    ],
+    "difficulty": 3,
+    "duplicateOf": null,
+    "reviewNote": null
+  }
+]

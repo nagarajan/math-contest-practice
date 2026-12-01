@@ -1,0 +1,173 @@
+[
+ {
+  "id": "bmo-ukmog-2025-01",
+  "bank": "bmo",
+  "source": {
+   "contest": "UK MOG",
+   "paper": "Mathematical Olympiad for Girls (25 September 2025)",
+   "year": 2025,
+   "number": 1,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": 10,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "*(Throughout this paper, you may use the fact that $2025$ has $15$ factors and its prime factorisation is $3^4\\times5^2$.)*\n\n**This question requires answers only.**\n\nConsider the number $M=99\\ldots99$ which consists of several digit nines. A single division sign is placed between two adjacent digits of $M$ and the resulting calculation is evaluated to produce a whole number $N$.\n\n(a) In the case when $M$ has nine digits,\n\n(i) How many possible values can $N$ take? *[1 mark]*\n\n(ii) How many digits does the smallest possible value of $N$ have? *[2 marks]*\n\n(b) In the case when $M$ has $2025$ digits,\n\n(i) How many possible values can $N$ take? *[3 marks]*\n\n(ii) How many digits does the smallest possible value of $N$ have? *[4 marks]*",
+  "image": null,
+  "choices": null,
+  "answer": "A block of $a$ nines is divisible by a block of $b$ nines iff $b\\mid a$. (a) $2$ values; smallest $N=1001$ has $4$ digits. (b) $14$ values; smallest $N=10^{675}+1$ has $676$ digits.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "When does a repunit of nines divide another?",
+    "body": "Write the calculation as $A\\div B$, where $A$ consists of $a$ nines and $B$ of $b$ nines, $a+b$ = number of digits of $M$. So $A=10^a-1$, $B=10^b-1$.\n\n**Claim.** $A\\div B$ is a whole number exactly when $b\\mid a$, and then $N=10^{a-b}+10^{a-2b}+\\dots+10^b+1$.\n\n*Proof.* We need $a\\ge b$. Write $a=kb+r$ with $k\\ge1$, $0\\le r<b$. Then\n$$10^a-1=10^r\\left((10^b)^k-1\\right)+(10^r-1).$$\nThe first term is divisible by $10^b-1$ (as $x^k-1=(x-1)(x^{k-1}+\\dots+1)$), and $0\\le10^r-1<10^b-1$, so $10^r-1$ is the remainder. It is $0$ exactly when $r=0$. When $r=0$, $N=(10^b)^{k-1}+\\dots+10^b+1$, a number with $(k-1)b+1=a-b+1$ digits. $\\square$\n\nDifferent splits give different $N$, since $N$ has $a-b+1$ digits and $a-b$ determines the split.\n\n**(a)** $a+b=9$ with $b\\mid a$: then $b\\mid9$, so $b=1$ or $b=3$ ($b=9$ leaves $a=0$). So **$2$** values, $N=11111111$ and $N=1001$. The smallest is $999999\\div999=1001$, with **$4$** digits.\n\n**(b)** $a+b=2025$ with $b\\mid a$ means $b\\mid2025$ and $b<2025$ (so that $a\\ge1$). $2025$ has $15$ divisors, so there are **$14$** values of $N$. The smallest $N$ has the fewest digits $a-b+1=2026-2b$, i.e. the largest $b$: $b=675$, $a=1350$, $N=10^{675}+1$ with **$676$** digits.\n\n**Answer: (a) $2$; $4$. (b) $14$; $676$.**"
+   }
+  ],
+  "topics": [
+   "number-theory"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bmo-ukmog-2025-02",
+  "bank": "bmo",
+  "source": {
+   "contest": "UK MOG",
+   "paper": "Mathematical Olympiad for Girls (25 September 2025)",
+   "year": 2025,
+   "number": 2,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": 10,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "**This question requires full written solutions.**\n\nTom has a large supply of two types of dominoes, Type A and Type B. Type B dominoes can be rotated $180^\\circ$ so that the grey square is on top.\n\nTom wants to select three dominoes and place them next to each other to create a $2\\times3$ rectangle (so the dominoes remain vertical, as shown above). He wants both top and bottom rows of his rectangle to contain at least one square of each colour.\n\n(a) (i) How many sequences can Tom make which contain exactly one Type A domino? *[2 marks]*\n\n(ii) How many sequences of three dominoes can he make in total? *[2 marks]*\n\n(b) Each of the white squares on Type B dominoes has a whole number between $1$ and $6$ (inclusive) written on it. Grey squares have no numbers on them. There are several copies of each numbered Type B domino.\n\n(The numbers do not change when a Type B domino is rotated; for example a $6$ does *not* become a $9$.)\n\nTom wants to select and arrange three dominoes as before (with both top and bottom rows containing at least one square of each colour, and using dominoes of either type), but now he also wants the numbers on the top row to add up to $6$ and the numbers on the bottom row to add up to $6$.\n\nIn how many ways can he do this? *[6 marks]*",
+  "image": "qimages/bmo/ukmog-2025/q02.webp",
+  "choices": null,
+  "answer": "(a)(i) $6$; (ii) $12$. (b) $36$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Cases by the orientations used",
+    "body": "A Type A domino is grey on both squares. Call a Type B domino $B_1$ if it is white on top and $B_2$ if white at the bottom. Each row needs a white square, so at least one $B_1$ and at least one $B_2$ are used; the third domino is anything. Each row also needs a grey square, which holds automatically: the $B_2$ supplies grey on top and the $B_1$ grey at the bottom.\n\n**(a)(i)** With one Type A, the other two must be one $B_1$ and one $B_2$: three different dominoes in some order, $3!=6$ sequences.\n\n**(ii)** The multisets are $\\{A,B_1,B_2\\}$ ($6$ orders), $\\{B_1,B_2,B_2\\}$ ($3$ orders: position of $B_1$) and $\\{B_1,B_1,B_2\\}$ ($3$ orders). Total $12$.\n\n**(b)**\n- $\\{A,B_1,B_2\\}$: each row has exactly one white square, which must carry $6$. One numbering per sequence: $6$ ways.\n- $\\{B_1,B_2,B_2\\}$: the top row's only white square is on $B_1$, which carries $6$; the two bottom white squares carry positive integers summing to $6$: $(1,5),(2,4),(3,3),(4,2),(5,1)$, $5$ ways. With $3$ sequences: $15$ ways.\n- $\\{B_1,B_1,B_2\\}$: by symmetry, $15$ ways.\n\nTotal $6+15+15=36$.\n\n**Answer: (a)(i) $6$; (ii) $12$; (b) $36$.**"
+   }
+  ],
+  "topics": [
+   "counting"
+  ],
+  "difficulty": 1,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bmo-ukmog-2025-03",
+  "bank": "bmo",
+  "source": {
+   "contest": "UK MOG",
+   "paper": "Mathematical Olympiad for Girls (25 September 2025)",
+   "year": 2025,
+   "number": 3,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": 10,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "*(Throughout this paper, you may use the fact that $2025$ has $15$ factors and its prime factorisation is $3^4\\times5^2$.)*\n\n**This question requires answers only.**\n\n(a) Positive (non-zero) whole numbers $a$ and $b$ satisfy $(a+b)(a-b)=45$. Find all possible values of $a$. *[2 marks]*\n\n(b) Priya and Rhia each create a sequence of positive integers.\n\nPriya starts with $1000$ and adds consecutive odd numbers, so that her sequence begins $1000, 1001, 1004, 1009$.\n\nRhia starts with $3025$ and also adds consecutive odd numbers.\n\n(i) How many numbers (including $3025$) appear in both sequences? *[4 marks]*\n\n(ii) Find the **second** smallest number that appears in both sequences. *[4 marks]*",
+  "image": null,
+  "choices": null,
+  "answer": "(a) $a=7,9,23$. (b) Common terms satisfy $(n-k)(n+k)=2025$: (i) $8$; (ii) $3601$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Difference of two squares",
+    "body": "**(a)** $a+b>a-b$, and $a-b>0$ since the product is positive. So $(a+b,a-b)$ is a factor pair of $45$ with the larger factor first: $(45,1),(15,3),(9,5)$, giving $(a,b)=(23,22),(9,6),(7,2)$. So $a=7,9,23$.\n\n**(b)** Since $1+3+\\dots+(2n-1)=n^2$, Priya's terms are $1000+n^2$ and Rhia's are $3025+k^2$ ($n,k\\ge0$). A common term needs\n$$1000+n^2=3025+k^2\\iff(n-k)(n+k)=2025.$$\nWith $n,k\\ge0$, $n+k\\ge n-k>0$, so $(n-k,n+k)$ is a factor pair of $2025$ with the smaller factor first. Both factors are odd, so $n=\\frac{(n+k)+(n-k)}{2}$ and $k$ are integers. Each factor pair gives a different $k$, hence a different common term.\n\n**(i)** $2025=45^2$ has $15$ divisors, so it has $\\frac{15+1}{2}=8$ factor pairs (including $45\\times45$). So **$8$** numbers appear in both.\n\n**(ii)** The common term $3025+k^2$ grows with $k=\\frac{(n+k)-(n-k)}{2}$, which is smallest when the factors are closest. The pair $45\\times45$ gives $k=0$ (the term $3025$); the next closest is $27\\times75$, giving $k=24$ and the term $3025+576=3601$ (also $1000+51^2$).\n\n**Answer: (a) $7,9,23$; (b)(i) $8$; (ii) $3601$.**"
+   }
+  ],
+  "topics": [
+   "number-theory",
+   "sequences-series"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bmo-ukmog-2025-04",
+  "bank": "bmo",
+  "source": {
+   "contest": "UK MOG",
+   "paper": "Mathematical Olympiad for Girls (25 September 2025)",
+   "year": 2025,
+   "number": 4,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": 10,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "**This question requires full written solutions.**\n\nThe diagram shows triangle $ABC$ with side lengths $AB=85$, $BC=160$ and $CA=103$ units. The bisector of angle $ABC$ intersects the side $AC$ at point $D$. The line through $A$ perpendicular to $BD$ intersects $BD$ at $M$ and $BC$ at $P$.\n\n(a) Prove that $M$ is the midpoint of $AP$. *[2 marks]*\n\n(b) Find the length of $PC$, justifying your answer. *[1 mark]*\n\n(c) The line through $A$ perpendicular to the bisector of angle $ACB$ intersects it at $N$.\n\nFind the length of $MN$. *[7 marks]*",
+  "image": "qimages/bmo/ukmog-2025/q04.webp",
+  "choices": null,
+  "answer": "(a) $\\triangle BAM\\cong\\triangle BPM$ (ASA). (b) $BP=BA=85$, so $PC=75$. (c) Reflecting $A$ in the $C$-bisector gives $Q$ on $BC$ with $CQ=103$; $MN=\\frac12PQ=14$.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Reflections in the angle bisectors and the midpoint theorem",
+    "body": "**(a)** In triangles $BAM$ and $BPM$: $\\angle ABM=\\angle PBM$ ($BD$ bisects $\\angle ABC$), $\\angle BMA=\\angle BMP=90^\\circ$, and $BM$ is common. By ASA they are congruent, so $MA=MP$ and $M$ is the midpoint of $AP$.\n\n**(b)** The same congruence gives $BP=BA=85$, so $PC=BC-BP=160-85=75$.\n\n**(c)** Let line $AN$ meet $BC$ at $Q$. Exactly as in (a) and (b), using the bisector of $\\angle ACB$, $N$ is the midpoint of $AQ$ and $CQ=CA=103$. Then $BQ=160-103=57<BP=85$, so $Q$ lies between $B$ and $P$ and\n$$PQ=CQ-CP=103-75=28.$$\nIn triangle $APQ$, $M$ and $N$ are the midpoints of $AP$ and $AQ$, so by the midpoint theorem $MN=\\frac12PQ=14$.\n\n**Answer: (b) $PC=75$; (c) $MN=14$.** ∎"
+   }
+  ],
+  "topics": [
+   "geometry"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ },
+ {
+  "id": "bmo-ukmog-2025-05",
+  "bank": "bmo",
+  "source": {
+   "contest": "UK MOG",
+   "paper": "Mathematical Olympiad for Girls (25 September 2025)",
+   "year": 2025,
+   "number": 5,
+   "url": null
+  },
+  "grade": "9-12",
+  "points": 10,
+  "timeMinutes": null,
+  "type": "self",
+  "prompt": "**This question requires full written solutions.**\n\nTwo players, A and B, play a game with a set of square tiles. To start, the tiles are arranged in a rectangle. A turn consists of removing a row or column of tiles from one rectangle (possibly splitting it into two). A rectangle consisting of only one row or one column may be removed in a single turn.\n\nPlayers take turns, with Player A going first. The player removing the final tile(s) wins.\n\n(a) In this part, the game starts with a $2\\times3$ rectangle. The diagram below shows the first two moves. Player A starts by removing the middle column.\n\nComplete the diagram to show one way in which Player A can win the game. *[1 mark]*\n\n(b) In this part, the game starts with a $20\\times25$ rectangle. Describe a strategy for Player A which guarantees that they will win the game, no matter what Player B does on their turns. *[2 marks]*\n\n(c) In this part, the game starts with a $20\\times24$ rectangle. Determine which player has a winning strategy. *[7 marks]*\n\nYou must describe what the winning player should do on each turn, which may depend on what the other player does, and explain why these moves always lead to a win.",
+  "image": "qimages/bmo/ukmog-2025/q05.webp",
+  "choices": null,
+  "answer": "(a) A removes one tile of the $2\\times1$ column, leaving two single tiles. (b) A removes the middle column and then mirrors B. (c) Player B wins: always restore a position in which every rectangle has both sides even.",
+  "acceptedAnswers": null,
+  "answerUnit": null,
+  "solutions": [
+   {
+    "title": "Mirroring and an even–even invariant",
+    "body": "**(a)** After B's move there is a single tile and a $2\\times1$ column. A removes one tile of the column (a row of it), leaving two single tiles. B removes one of them and A removes the last one, winning.\n\n**(b)** A first removes the middle ($13$th) column, leaving two identical $20\\times12$ rectangles, one called red and one blue. Afterwards, whenever B removes a row or column from a rectangle of one colour, A removes the corresponding row or column from the matching rectangle of the other colour. After each of A's turns the red and blue tiles form identical arrangements, so A always has a reply; in particular B can never take the final tiles (after B's move the tiles of the other colour remain). Each turn removes tiles, so the game ends, and A makes the last move.\n\n**(c)** **Player B wins.** Call a rectangle *even* if both side lengths are even. B keeps this invariant: *after each of B's turns, every remaining rectangle is even.* It holds at the start ($20\\times24$).\n\nSuppose it holds and A moves. A removes a row (say) of an even $2p\\times2q$ rectangle (with $2p$ rows). The remaining rows $2p-1$ split as $i$ above and $2p-1-i$ below, one of which is odd and one even. So A's move leaves one rectangle of size (odd)$\\times 2q$ and possibly one even rectangle, with all other rectangles untouched. B now removes an edge row of the odd rectangle (or the whole rectangle if it is a single row), making it (even)$\\times2q$ or removing it. Thus the invariant is restored. The same argument applies if A removes a column.\n\nAn even rectangle has at least $2$ rows and $2$ columns, so it cannot be removed in one turn. Hence A, who always faces only even rectangles (and at least one), can never remove the final tiles. Every turn removes at least one tile, so the game ends, and the final move is B's.\n\n**Answer: (c) Player B has a winning strategy.** ∎"
+   },
+   {
+    "title": "Rotational symmetry",
+    "body": "In (c) the $20\\times24$ rectangle has no central row or column. B answers each move of A by removing the image of A's row or column under the $180^\\circ$ rotation about the centre of the original rectangle. Because both side lengths are even, a file and its image lie in different rows (or columns), so the image is still a full file of a remaining rectangle, and after B's turn the figure is again symmetric under the rotation. No tile is fixed by the rotation, and a tile and its image lie in different rows and different columns, so no single row or column contains both. Hence A, who always faces a non-empty symmetric figure, can never remove the final tiles, and B makes the last move.\n\nIn (b), A starts by removing the central column of the $20\\times25$ rectangle, making the figure symmetric, and then copies B's moves by rotation in the same way, so A wins. ∎"
+   }
+  ],
+  "topics": [
+   "games",
+   "logic"
+  ],
+  "difficulty": 2,
+  "duplicateOf": null,
+  "reviewNote": null
+ }
+]

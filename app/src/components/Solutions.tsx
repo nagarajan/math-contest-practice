@@ -23,7 +23,13 @@ export function Solutions({ q }: { q: Question }) {
   if (state.id !== q.id || (!state.sols && !state.error)) return <div className="solutions muted">Loading solution…</div>
   if (state.error) return <div className="solutions muted">Could not load the solution. Check the connection and try again.</div>
   const sols = state.sols ?? []
-  if (!sols.length) return note
+  if (!sols.length)
+    return (
+      <div className="solutions">
+        <p className="muted">No solution has been written for this question yet.</p>
+        {note}
+      </div>
+    )
   const s = sols[Math.min(tab, sols.length - 1)]
   return (
     <div className="solutions">

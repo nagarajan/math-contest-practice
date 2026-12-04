@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useApp } from '../state'
-import { gradeName, NO_FOCUS, type PracticeFocus, type Question } from '../types'
+import { gradeName, NO_FOCUS, type PracticeFocus, type PracticeState, type Question } from '../types'
 import { pickPracticeQuestion } from '../lib/selection'
 import { formatAnswer, isCorrect } from '../lib/answers'
-import { recordAttempt } from '../lib/storage'
+import { emptyPractice, recordAttempt, updatePractice } from '../lib/storage'
 import { withContent } from '../lib/banks'
 import { QuestionView } from '../components/QuestionView'
 import { Solutions } from '../components/Solutions'
@@ -22,9 +22,9 @@ export function PracticePage() {
   const [failed, setFailed] = useState(false)
   const [value, setValue] = useState('')
   const [result, setResult] = useState<Result>(null)
-  const [session, setSession] = useState({ answered: 0, correct: 0 })
   const [visit, setVisit] = useState(0)
   const startedAt = useRef(Date.now())
+  const session = data.practice?.session ?? emptyPractice().session
   const now = useNow(1000)
 
   const base = useMemo(
@@ -50,8 +50,8 @@ export function PracticePage() {
     [banks, settings.practiceExcluded, focus.bank],
   )
   const request = useRef(0)
-  const next = (excludeId: string | null) => {
-    const pick = pickPracticeQuestion(pool, data, allowed, excludeId)
+  const next = (excludeId: string | null, resume?: NonNullable<PracticeState['current']>) => {
+    const pick = resume ? pool.find((x) => x.id === resume.qid) : pickPracticeQuestion(pool, data, allowed, excludeId)
     const n = ++request.current
     setFailed(false)
     const show = (full: Question | null) => {
@@ -59,10 +59,14 @@ export function PracticePage() {
       discardScratch(`practice-${visit}`)
       setVisit((v) => v + 1)
       setQ(full)
-      setValue('')
-      setResult(null)
+      setValue(resume?.value ?? '')
+      setResult(resume?.result ?? null)
       setReady(true)
-      startedAt.current = Date.now()
+      startedAt.current = resume?.startedAt ?? Date.now()
+      if (!resume) {
+        const current = full ? { qid: full.id, startedAt: startedAt.current, value: '', result: null } : null
+        updateData((d) => updatePractice(d, { current }))
+      }
     }
     if (!pick) show(null)
     else
@@ -71,9 +75,15 @@ export function PracticePage() {
         .catch(() => n === request.current && setFailed(true))
   }
 
+  const lastFocus = useRef<string | null>(null)
   useEffect(() => {
-    next(null)
-    // Pick a question on mount and whenever the focus changes; later picks happen on "Next".
+    const key = `${focus.bank}|${focus.topic}|${focus.difficulty}`
+    const changed = lastFocus.current !== null && lastFocus.current !== key
+    lastFocus.current = key
+    const resume = changed ? undefined : data.practice?.current
+    if (resume && pool.some((x) => x.id === resume.qid)) next(null, resume)
+    else next(null)
+    // Resume the saved question on mount; pick a new one whenever the focus changes; later picks happen on "Next".
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focus.bank, focus.topic, focus.difficulty])
 
@@ -111,11 +121,22 @@ export function PracticePage() {
     )
   }
 
+  const markShown = () => {
+    setResult('shown')
+    updateData((d) => updatePractice(d, { current: d.practice?.current ? { ...d.practice.current, result: 'shown' } : null }))
+  }
+
+  const resetSession = () => updateData((d) => updatePractice(d, { session: emptyPractice().session }))
+
   const record = (ok: boolean, answer: string) => {
     setResult(ok)
-    setSession((s) => ({ answered: s.answered + 1, correct: s.correct + (ok ? 1 : 0) }))
-    updateData((d) =>
-      recordAttempt(d, {
+    updateData((d) => {
+      const p = d.practice ?? emptyPractice()
+      const done = updatePractice(d, {
+        session: { answered: p.session.answered + 1, correct: p.session.correct + (ok ? 1 : 0) },
+        current: p.current ? { ...p.current, value: q.type === 'self' ? '' : answer, result: ok } : null,
+      })
+      return recordAttempt(done, {
         qid: q.id,
         bank: q.bank,
         answer,
@@ -125,8 +146,8 @@ export function PracticePage() {
         mode: 'practice',
         grade,
         ...(q.type === 'self' ? { selfGraded: true } : {}),
-      }),
-    )
+      })
+    })
   }
 
   const submit = () => {
@@ -146,6 +167,14 @@ export function PracticePage() {
             <GradeChip label="Grade" />
             <div className="muted">
               This session: {session.correct}/{session.answered} correct
+              {session.answered > 0 && (
+                <>
+                  {' '}
+                  <button className="link" onClick={resetSession} title="Start a new session count">
+                    Reset session
+                  </button>
+                </>
+              )}
               {stat && !answered ? ` · You've seen this one before (${stat.correct}/${stat.seen} right)` : ''}
             </div>
             <div className="muted">⏱ {formatDuration(now - startedAt.current)}</div>
@@ -155,7 +184,7 @@ export function PracticePage() {
             {!answered ? (
               <div className="row">
                 {q.type === 'self' ? (
-                  <button className="btn primary" onClick={() => setResult('shown')}>
+                  <button className="btn primary" onClick={markShown}>
                     Show solution
                   </button>
                 ) : (

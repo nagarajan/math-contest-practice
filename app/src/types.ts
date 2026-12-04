@@ -197,6 +197,12 @@ export interface ProfileData {
   /** Number of questions answered so far (practice + exam); used for "at least 10 questions" spacing. */
   seq: number
   examInProgress: ExamInProgress | null
+  practice?: PracticeState
+}
+
+export interface PracticeState {
+  session: { answered: number; correct: number }
+  current: { qid: string; startedAt: number; value: string; result: null | 'shown' | boolean } | null
 }
 
 export type ThemePref = 'light' | 'dark' | 'system'

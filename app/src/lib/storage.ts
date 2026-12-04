@@ -1,4 +1,4 @@
-import { NO_FOCUS, type Attempt, type ExamRecord, type Profile, type ProfileData, type Settings } from '../types'
+import { NO_FOCUS, type Attempt, type ExamRecord, type PracticeState, type Profile, type ProfileData, type Settings } from '../types'
 
 const PREFIX = 'mcp:v1:'
 const KEY_PROFILES = PREFIX + 'profiles'
@@ -16,7 +16,15 @@ export const DEFAULT_SETTINGS: Settings = {
 }
 
 export function emptyData(): ProfileData {
-  return { attempts: [], exams: [], stats: {}, seq: 0, examInProgress: null }
+  return { attempts: [], exams: [], stats: {}, seq: 0, examInProgress: null, practice: emptyPractice() }
+}
+
+export function emptyPractice(): PracticeState {
+  return { session: { answered: 0, correct: 0 }, current: null }
+}
+
+export function updatePractice(d: ProfileData, patch: Partial<PracticeState>): ProfileData {
+  return { ...d, practice: { ...(d.practice ?? emptyPractice()), ...patch } }
 }
 
 function read<T>(key: string, fallback: T): T {

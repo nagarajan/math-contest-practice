@@ -13,6 +13,7 @@ import { Clock, formatDuration, useNow } from '../components/Timer'
 import { Markdown } from '../components/Markdown'
 import { Scratchpad, discardScratch } from '../components/Scratchpad'
 import { GradeChip } from './Profiles'
+import { examPrintPath } from './ExamPrint'
 
 export function ExamSetupPage({ kind }: { kind: ExamKind }) {
   const { banks, data, updateData, settings, grade } = useApp()
@@ -48,6 +49,11 @@ export function ExamSetupPage({ kind }: { kind: ExamKind }) {
       },
     }))
     navigate('/exam/run')
+  }
+
+  const print = () => {
+    const b = kind === 'focused' ? bank : null
+    navigate(examPrintPath(kind, b, grade, buildExam(banks.all, data, b, wanted)))
   }
 
   if (data.examInProgress) {
@@ -114,9 +120,14 @@ export function ExamSetupPage({ kind }: { kind: ExamKind }) {
             )}
           </ul>
         )}
-        <button className="btn primary big" onClick={start} disabled={!n}>
-          Start exam
-        </button>
+        <div className="row">
+          <button className="btn primary big" onClick={start} disabled={!n}>
+            Start exam
+          </button>
+          <button className="btn big" onClick={print} disabled={!n}>
+            🖨 Print on paper
+          </button>
+        </div>
       </div>
     </div>
   )

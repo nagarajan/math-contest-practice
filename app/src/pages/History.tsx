@@ -9,18 +9,55 @@ import { formatAnswer, plainPreview } from '../lib/answers'
 import { useLookup } from '../lib/useLookup'
 import { examTitle } from '../lib/banks'
 import { BankPill } from '../components/QuestionView'
-import { gradeName, NO_FOCUS } from '../types'
+import { gradeName, NO_FOCUS, type Attempt } from '../types'
+
+type PracticeEntry = { a: Attempt; i: number }
+type PracticeDay = { key: string; at: number; entries: PracticeEntry[]; correct: number }
+
+const DAYS_PER_PAGE = 14
+
+function localDayKey(t: number): string {
+  const d = new Date(t)
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`
+}
+
+function dayLabel(t: number): string {
+  const d = new Date(t)
+  const startOf = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime()
+  const daysAgo = Math.round((startOf(new Date()) - startOf(d)) / 86_400_000)
+  if (daysAgo === 0) return 'Today'
+  if (daysAgo === 1) return 'Yesterday'
+  return d.toLocaleDateString(undefined, {
+    weekday: 'long',
+    month: 'short',
+    day: 'numeric',
+    ...(d.getFullYear() === new Date().getFullYear() ? {} : { year: 'numeric' }),
+  })
+}
 
 export function HistoryPage() {
   const { data, index, banks, grade, settings, setSettings } = useApp()
   const [tab, setTab] = useState<'progress' | 'exams' | 'practice' | 'topics'>('progress')
   const [open, setOpen] = useState<number | null>(null)
-  const [limit, setLimit] = useState(50)
+  const [dayLimit, setDayLimit] = useState(DAYS_PER_PAGE)
+  const [dayToggled, setDayToggled] = useState<Record<string, boolean>>({})
   const practice = useMemo(() => data.attempts.map((a, i) => ({ a, i })).filter((x) => x.a.mode === 'practice').reverse(), [data])
-  const recent = practice.slice(0, limit)
+  const days = useMemo(() => {
+    const out: PracticeDay[] = []
+    for (const e of practice) {
+      const key = localDayKey(e.a.at)
+      let day = out[out.length - 1]
+      if (day?.key !== key) out.push((day = { key, at: e.a.at, entries: [], correct: 0 }))
+      day.entries.push(e)
+      if (e.a.correct) day.correct++
+    }
+    return out
+  }, [practice])
+  const shownDays = days.slice(0, dayLimit)
+  const dayOpen = (d: PracticeDay, n: number) => dayToggled[d.key] ?? n === 0
   const lookup = useLookup(
     data.attempts.map((a) => a.grade),
-    tab === 'practice' ? recent.map((x) => x.a.qid) : [],
+    tab === 'practice' ? shownDays.filter(dayOpen).flatMap((d) => d.entries.map((x) => x.a.qid)) : [],
   )
 
   const byBank = useMemo(() => {
@@ -66,6 +103,39 @@ export function HistoryPage() {
     }
     return [...r.entries()].sort((x, y) => x[1].ok / x[1].n - y[1].ok / y[1].n)
   }, [data, lookup])
+
+  const renderEntry = ({ a, i }: PracticeEntry) => {
+    const q = lookup.get(a.qid)
+    if (!q) return null
+    return (
+      <div key={i} className={`review-item ${a.correct ? 'right' : 'wrong'}`}>
+        <button className="review-head" onClick={() => setOpen(open === i ? null : i)}>
+          <span className="review-mark">{a.correct ? '✅' : '❌'}</span>
+          <span className="review-text">{plainPreview(q.prompt, 100)}</span>
+          <span className="muted small">{new Date(a.at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</span>
+        </button>
+        {open === i && (
+          <div className="review-body">
+            <SourceTag q={q} />
+            <Markdown text={q.prompt} />
+            {q.image && <QuestionImage src={q.image} />}
+            <p>
+              Your answer: <strong>{a.selfGraded ? (a.correct ? 'solved (self-checked)' : 'not yet (self-checked)') : a.answer}</strong>
+              {q.answer.trim() ? (
+                <>
+                  {' '}· Correct answer:{' '}
+                  <strong>
+                    <Markdown text={formatAnswer(q)} inline />
+                  </strong>
+                </>
+              ) : null}
+            </p>
+            <Solutions q={q} />
+          </div>
+        )}
+      </div>
+    )
+  }
 
   return (
     <div className="page">
@@ -140,41 +210,28 @@ export function HistoryPage() {
       {tab === 'practice' && (
         <div className="list">
           {!practice.length && <div className="card muted">No practice questions yet.</div>}
-          {recent.map(({ a, i }) => {
-            const q = lookup.get(a.qid)
-            if (!q) return null
+          {shownDays.map((day, n) => {
+            const isOpen = dayOpen(day, n)
             return (
-              <div key={i} className={`review-item ${a.correct ? 'right' : 'wrong'}`}>
-                <button className="review-head" onClick={() => setOpen(open === i ? null : i)}>
-                  <span className="review-mark">{a.correct ? '✅' : '❌'}</span>
-                  <span className="review-text">{plainPreview(q.prompt, 100)}</span>
-                  <span className="muted small">{new Date(a.at).toLocaleString()}</span>
+              <section key={day.key} className="day-group">
+                <button
+                  className="day-head"
+                  aria-expanded={isOpen}
+                  onClick={() => setDayToggled({ ...dayToggled, [day.key]: !isOpen })}
+                >
+                  <span className="day-caret">{isOpen ? '▾' : '▸'}</span>
+                  <span className="day-name">{dayLabel(day.at)}</span>
+                  <span className="muted small">
+                    {day.entries.length} {day.entries.length === 1 ? 'question' : 'questions'} · {day.correct} correct
+                  </span>
                 </button>
-                {open === i && (
-                  <div className="review-body">
-                    <SourceTag q={q} />
-                    <Markdown text={q.prompt} />
-                    {q.image && <QuestionImage src={q.image} />}
-                    <p>
-                      Your answer: <strong>{a.selfGraded ? (a.correct ? 'solved (self-checked)' : 'not yet (self-checked)') : a.answer}</strong>
-                      {q.answer.trim() ? (
-                        <>
-                          {' '}· Correct answer:{' '}
-                          <strong>
-                            <Markdown text={formatAnswer(q)} inline />
-                          </strong>
-                        </>
-                      ) : null}
-                    </p>
-                    <Solutions q={q} />
-                  </div>
-                )}
-              </div>
+                {isOpen && <div className="list">{day.entries.map((e) => renderEntry(e))}</div>}
+              </section>
             )
           })}
-          {practice.length > limit && (
-            <button className="btn ghost" onClick={() => setLimit(limit + 50)}>
-              Show more
+          {days.length > dayLimit && (
+            <button className="btn ghost" onClick={() => setDayLimit(dayLimit + DAYS_PER_PAGE)}>
+              Show earlier days
             </button>
           )}
         </div>

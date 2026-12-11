@@ -221,8 +221,10 @@ export function HistoryPage() {
                 >
                   <span className="day-caret">{isOpen ? '▾' : '▸'}</span>
                   <span className="day-name">{dayLabel(day.at)}</span>
-                  <span className="muted small">
-                    {day.entries.length} {day.entries.length === 1 ? 'question' : 'questions'} · {day.correct} correct
+                  <span className="day-badges">
+                    <span className="badge total" title="Questions">{day.entries.length}</span>
+                    <span className="badge right" title="Correct">{day.correct}</span>
+                    <span className="badge wrong" title="Incorrect">{day.entries.length - day.correct}</span>
                   </span>
                 </button>
                 {isOpen && <div className="list">{day.entries.map((e) => renderEntry(e))}</div>}

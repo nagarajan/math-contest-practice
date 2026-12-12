@@ -90,6 +90,27 @@ def has_literal_newline(s):
     return False
 
 
+EATEN_COMMAND = re.compile(
+    r"[\x07\x08\x0b\x0c]"
+    r"|(?<!\\\\)\t(?:heta|au|ext|imes|frac|ilde|riangle|anh)"
+    r"|(?<!\\\\)\r(?:ho\b|ight|angle|ceil|floor|vert)"
+    r"|(?<!\\\\)\n(?:eq\b|e\b|abla|u\b|ot\b|otin|mid|i\b|eg\b)"
+)
+TEXT_MATH_BREAKERS = re.compile(r"\\(?:text|tag)\{[^{}]*\$|\\text\{[^{}]*\^")
+
+
+def latex_problem(s):
+    """A LaTeX command whose backslash became a JSON escape (\\f, \\t, \\n, ...), or a $ / ^ inside \\text{}."""
+    for m in re.finditer(r"\$\$.+?\$\$|\$[^$]+\$", s, re.S):
+        if EATEN_COMMAND.search(m.group(0)):
+            return "a LaTeX command lost its backslash to a JSON escape (write \\\\frac, \\\\times, ...)"
+    if re.search(r"[\x07\x08\x0b\x0c]", s):
+        return "control character in text (a LaTeX backslash written as a JSON escape?)"
+    if TEXT_MATH_BREAKERS.search(s):
+        return "$ or ^ inside \\text{}/\\tag{} (move math out of the braces)"
+    return None
+
+
 def strings(o):
     if isinstance(o, str):
         yield o
@@ -122,6 +143,8 @@ def check(path):
         ids.add(q.get("id"))
         if any(has_literal_newline(s) for s in strings(q)):
             e("literal '\\n' text in a string (write a real newline instead)")
+        for problem in {latex_problem(s) for s in strings(q)} - {None}:
+            e(problem)
         if q.get("bank") not in BANKS:
             e(f"bad bank {q.get('bank')} (add it to data/banks.json)")
         elif not str(q.get("id", "")).startswith(q["bank"] + "-"):

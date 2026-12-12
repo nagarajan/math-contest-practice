@@ -29,7 +29,7 @@ export function ExamPrintPage({ route }: { route: string[] }) {
 
   const questions = qids.map((id) => lookup.get(id)).filter((q): q is Question => !!q)
   if (!qids.length) return <div className="page narrow card">Nothing to print.</div>
-  if (questions.length < qids.length) return <div className="loading">Preparing the paper…</div>
+  if (!lookup.size) return <div className="loading">Preparing the paper…</div>
 
   const meta = bank ? bankMeta(index, bank) : undefined
   const minutes = (examKind === 'focused' && (meta?.byGrade?.[String(grade)]?.examMinutes ?? meta?.examMinutes)) || settings.examTimeLimitMin

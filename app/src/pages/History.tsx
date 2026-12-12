@@ -7,7 +7,7 @@ import { Markdown } from '../components/Markdown'
 import { Solutions } from '../components/Solutions'
 import { formatAnswer, plainPreview } from '../lib/answers'
 import { useLookup } from '../lib/useLookup'
-import { examTitle } from '../lib/banks'
+import { examTitle, problemPath } from '../lib/banks'
 import { BankPill } from '../components/QuestionView'
 import { gradeName, NO_FOCUS, type Attempt } from '../types'
 
@@ -36,8 +36,9 @@ function dayLabel(t: number): string {
 }
 
 export function HistoryPage() {
-  const { data, index, banks, grade, settings, setSettings } = useApp()
-  const [tab, setTab] = useState<'progress' | 'exams' | 'practice' | 'topics'>('progress')
+  const { data, updateData, index, banks, grade, settings, setSettings } = useApp()
+  const [tab, setTab] = useState<'progress' | 'exams' | 'practice' | 'saved' | 'topics'>('progress')
+  const saved = useMemo(() => [...(data.saved ?? [])].reverse(), [data.saved])
   const [open, setOpen] = useState<number | null>(null)
   const [dayLimit, setDayLimit] = useState(DAYS_PER_PAGE)
   const [dayToggled, setDayToggled] = useState<Record<string, boolean>>({})
@@ -56,8 +57,12 @@ export function HistoryPage() {
   const shownDays = days.slice(0, dayLimit)
   const dayOpen = (d: PracticeDay, n: number) => dayToggled[d.key] ?? n === 0
   const lookup = useLookup(
-    data.attempts.map((a) => a.grade),
-    tab === 'practice' ? shownDays.filter(dayOpen).flatMap((d) => d.entries.map((x) => x.a.qid)) : [],
+    [...data.attempts.map((a) => a.grade), ...saved.map((s) => s.grade)],
+    tab === 'practice'
+      ? shownDays.filter(dayOpen).flatMap((d) => d.entries.map((x) => x.a.qid))
+      : tab === 'saved'
+        ? saved.map((s) => s.qid)
+        : [],
   )
 
   const byBank = useMemo(() => {
@@ -161,6 +166,9 @@ export function HistoryPage() {
         <button className={tab === 'practice' ? 'tab active' : 'tab'} onClick={() => setTab('practice')}>
           Practice ({practice.length})
         </button>
+        <button className={tab === 'saved' ? 'tab active' : 'tab'} onClick={() => setTab('saved')}>
+          ★ Saved ({saved.length})
+        </button>
         <button className={tab === 'topics' ? 'tab active' : 'tab'} onClick={() => setTab('topics')}>
           By topic
         </button>
@@ -236,6 +244,36 @@ export function HistoryPage() {
               Show earlier days
             </button>
           )}
+        </div>
+      )}
+
+      {tab === 'saved' && (
+        <div className="list">
+          {!saved.length && (
+            <div className="card muted">No saved problems yet. Tap ☆ Save next to any problem to keep it here.</div>
+          )}
+          {saved.map((s) => {
+            const q = lookup.get(s.qid)
+            const stat = data.stats[s.qid]
+            return (
+              <div key={s.qid} className="saved-row">
+                <button className="saved-open" onClick={() => navigate(problemPath(s.qid))}>
+                  {q ? <BankPill bank={q.bank} /> : null}
+                  <span className="review-text">{q ? plainPreview(q.prompt, 100) : 'Loading…'}</span>
+                  <span className="muted small">
+                    {stat ? `${stat.lastCorrect ? '✅' : '❌'} ${stat.correct}/${stat.seen}` : 'not tried'}
+                  </span>
+                </button>
+                <button
+                  className="icon-btn small"
+                  title="Remove from saved"
+                  onClick={() => updateData((d) => ({ ...d, saved: (d.saved ?? []).filter((x) => x.qid !== s.qid) }))}
+                >
+                  ✕
+                </button>
+              </div>
+            )
+          })}
         </div>
       )}
 

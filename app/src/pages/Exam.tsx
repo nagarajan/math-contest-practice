@@ -316,6 +316,7 @@ export function ExamRunPage() {
             <QuestionView
               key={q.id}
               q={q}
+              actions={false}
               value={exam.answers[q.id] ?? ''}
               onChange={setAnswer}
               onSubmit={() => idx < questions.length - 1 && setCurrent(idx + 1)}

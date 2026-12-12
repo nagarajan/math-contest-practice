@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { isCorrect, parseNumber, scoreAnswer } from './answers'
 import { evalExpr } from './expr'
 import { buildExam, pickPracticeQuestion, questionWeight, RETRY_AFTER_MS, WEIGHT_CORRECT, WEIGHT_UNSEEN, WEIGHT_WRONG } from './selection'
-import { emptyData, recordAttempt } from './storage'
+import { emptyData, isSaved, recordAttempt, toggleSaved } from './storage'
 import { expandChunk } from './banks'
 import type { BankMeta, Question } from '../types'
 
@@ -230,5 +230,16 @@ describe('expandChunk', () => {
     })
     expect(x).toMatchObject({ id: 'a', bank: 'hmmt', grades: [9, 10], sol: 'hmmt/nov-2010-guts', cfile: 'hmmt/nov-2010-guts-ab12cd34', type: 'mc', answer: 'B', topics: [], choices: null })
     expect(x.source).toEqual({ contest: 'HMMT', paper: 'Guts', year: 2010, url: 'u', number: 3 })
+  })
+})
+
+describe('saved problems', () => {
+  it('toggles a problem in and out of the saved list', () => {
+    const d1 = toggleSaved(emptyData(), 'amc8-2020-01', 7)
+    expect(isSaved(d1, 'amc8-2020-01')).toBe(true)
+    expect(d1.saved?.[0]).toMatchObject({ qid: 'amc8-2020-01', grade: 7 })
+    const d2 = toggleSaved(toggleSaved(d1, 'aime-2021-i-05', 11), 'amc8-2020-01', 7)
+    expect(isSaved(d2, 'amc8-2020-01')).toBe(false)
+    expect(d2.saved?.map((x) => x.qid)).toEqual(['aime-2021-i-05'])
   })
 })

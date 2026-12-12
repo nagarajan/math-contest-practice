@@ -1,4 +1,4 @@
-import { NO_FOCUS, type Attempt, type ExamRecord, type PracticeState, type Profile, type ProfileData, type Settings } from '../types'
+import { NO_FOCUS, type Attempt, type ExamRecord, type Grade, type PracticeState, type Profile, type ProfileData, type Settings } from '../types'
 
 const PREFIX = 'mcp:v1:'
 const KEY_PROFILES = PREFIX + 'profiles'
@@ -84,6 +84,16 @@ export function eraseEverything() {
   Object.keys(localStorage)
     .filter((k) => k.startsWith(PREFIX))
     .forEach((k) => localStorage.removeItem(k))
+}
+
+export const isSaved = (d: ProfileData, qid: string) => !!d.saved?.some((s) => s.qid === qid)
+
+export function toggleSaved(d: ProfileData, qid: string, grade: Grade): ProfileData {
+  const saved = d.saved ?? []
+  return {
+    ...d,
+    saved: isSaved(d, qid) ? saved.filter((s) => s.qid !== qid) : [...saved, { qid, at: Date.now(), grade }],
+  }
 }
 
 /** Record an answered question and update the scheduler state. Returns new data (immutable). */

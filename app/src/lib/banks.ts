@@ -112,6 +112,22 @@ export async function loadLookup(index: BankIndex, grades: Grade[]): Promise<Map
   return m
 }
 
+/** One question by id, with its content, from whichever bank its id names. */
+export async function loadQuestion(index: BankIndex, qid: string): Promise<Question | null> {
+  const bank = index.banks
+    .map((b) => b.id)
+    .filter((b) => qid.startsWith(`${b}-`))
+    .sort((a, b) => b.length - a.length)[0]
+  if (!bank) return null
+  const lists = await Promise.all(index.chunks.filter((c) => c.bank === bank).map((c) => loadChunk(c.file)))
+  const q = lists.flat().find((x) => x.id === qid)
+  return q ? (await withContent([q]))[0] : null
+}
+
+export const problemPath = (qid: string) => `/q/${encodeURIComponent(qid)}`
+
+export const problemUrl = (qid: string) => `${location.origin}${location.pathname}#${problemPath(qid)}`
+
 export function bankMeta(index: BankIndex, id: BankId | null | undefined): BankMeta | undefined {
   return index.banks.find((b) => b.id === id)
 }

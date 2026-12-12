@@ -10,6 +10,7 @@ const ExamSetupPage = lazy(() => import('./pages/Exam').then((m) => ({ default: 
 const ExamRunPage = lazy(() => import('./pages/Exam').then((m) => ({ default: m.ExamRunPage })))
 const ExamResultPage = lazy(() => import('./pages/Exam').then((m) => ({ default: m.ExamResultPage })))
 const ExamPrintPage = lazy(() => import('./pages/ExamPrint').then((m) => ({ default: m.ExamPrintPage })))
+const ProblemPage = lazy(() => import('./pages/Problem').then((m) => ({ default: m.ProblemPage })))
 const HistoryPage = lazy(() => import('./pages/History').then((m) => ({ default: m.HistoryPage })))
 const SettingsPage = lazy(() => import('./pages/Settings').then((m) => ({ default: m.SettingsPage })))
 const SourcesPage = lazy(() => import('./pages/Sources').then((m) => ({ default: m.SourcesPage })))
@@ -43,6 +44,7 @@ export default function App() {
   else if (inExam) body = <ExamRunPage />
   else if (page === 'exam' && a === 'result') body = <ExamResultPage id={route[2]} />
   else if (page === 'exam' && a === 'print') body = <ExamPrintPage route={route.slice(2)} />
+  else if (page === 'q' && a) body = <ProblemPage qid={decodeURIComponent(a)} />
   else if (page === 'history') body = <HistoryPage />
   else if (page === 'settings') body = <SettingsPage />
   else if (page === 'sources') body = <SourcesPage />

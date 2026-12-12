@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import type { BankId, Question } from '../types'
-import { assetUrl, bankMeta } from '../lib/banks'
+import type { BankId, Grade, Question } from '../types'
+import { assetUrl, bankMeta, problemUrl } from '../lib/banks'
+import { isSaved, toggleSaved } from '../lib/storage'
 import { useApp } from '../state'
 import { Markdown } from './Markdown'
 
@@ -14,7 +15,44 @@ export function BankPill({ bank }: { bank: BankId }) {
   )
 }
 
-export function SourceTag({ q }: { q: Question }) {
+/** A grade the question belongs to, preferring the one being practised. */
+export const questionGrade = (q: Question, grade: Grade): Grade => (q.grades.includes(grade) || !q.grades.length ? grade : q.grades[0])
+
+export function SaveButton({ q }: { q: Question }) {
+  const { data, updateData, grade } = useApp()
+  const saved = isSaved(data, q.id)
+  return (
+    <button
+      className={saved ? 'chip-btn on' : 'chip-btn'}
+      onClick={() => updateData((d) => toggleSaved(d, q.id, questionGrade(q, grade)))}
+      title={saved ? 'Remove from saved problems' : 'Save this problem'}
+    >
+      {saved ? '★ Saved' : '☆ Save'}
+    </button>
+  )
+}
+
+export function LinkButton({ q }: { q: Question }) {
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    const url = problemUrl(q.id)
+    try {
+      await navigator.clipboard.writeText(url)
+    } catch {
+      window.prompt('Copy this link:', url)
+      return
+    }
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
+  }
+  return (
+    <button className="chip-btn" onClick={copy} title="Copy a link to this problem">
+      {copied ? '✓ Copied' : '🔗 Link'}
+    </button>
+  )
+}
+
+export function SourceTag({ q, actions = true }: { q: Question; actions?: boolean }) {
   const num = q.source.number != null ? ` · ${/^\d+$/.test(String(q.source.number)) ? 'Q' : ''}${q.source.number}` : ''
   return (
     <div className="source-tag">
@@ -26,6 +64,12 @@ export function SourceTag({ q }: { q: Question }) {
       </span>
       {q.points ? <span className="points">{q.points} pts</span> : null}
       {q.timeMinutes ? <span className="points">{q.timeMinutes} min</span> : null}
+      {actions && (
+        <span className="source-actions">
+          <SaveButton q={q} />
+          <LinkButton q={q} />
+        </span>
+      )}
     </div>
   )
 }
@@ -52,12 +96,14 @@ interface Props {
   /** After answering in practice: highlight the correct and chosen options. */
   reveal?: boolean
   disabled?: boolean
+  /** Show the save and link buttons (hidden during an exam). */
+  actions?: boolean
 }
 
-export function QuestionView({ q, value, onChange, onSubmit, reveal, disabled }: Props) {
+export function QuestionView({ q, value, onChange, onSubmit, reveal, disabled, actions = true }: Props) {
   return (
     <div className="question">
-      <SourceTag q={q} />
+      <SourceTag q={q} actions={actions} />
       <Markdown text={q.prompt} />
       {q.image && <QuestionImage src={q.image} />}
       {q.type === 'mc' && q.choices ? (

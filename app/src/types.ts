@@ -198,6 +198,15 @@ export interface ProfileData {
   seq: number
   examInProgress: ExamInProgress | null
   practice?: PracticeState
+  /** Problems the student saved, newest last. */
+  saved?: SavedProblem[]
+}
+
+export interface SavedProblem {
+  qid: string
+  at: number
+  /** A grade the question belongs to (to find it again). */
+  grade: Grade
 }
 
 export interface PracticeState {

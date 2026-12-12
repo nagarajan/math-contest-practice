@@ -16,6 +16,7 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.webkit.JavascriptInterface;
+import android.webkit.WebBackForwardList;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -120,8 +121,11 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Back steps through the app's own pages only (never to the offline screen or a blank page). */
     private void goBack() {
-        if (web.canGoBack()) web.goBack();
+        WebBackForwardList list = web.copyBackForwardList();
+        int i = list.getCurrentIndex() - 1;
+        if (i >= 0 && isAllowed(Uri.parse(list.getItemAtIndex(i).getUrl()))) web.goBack();
     }
 
     @SuppressWarnings("deprecation")

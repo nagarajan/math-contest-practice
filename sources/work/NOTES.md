@@ -182,3 +182,9 @@ mmaths-2015-individual-07: reworded to expected-value comparison (official answe
 - Mixed-science contests: physics questions only. Unkeyed MC: options in the prompt, `choices: null`.
 - No keys: F=ma 2009, JAM PH 2012-2024, BPhO Round 2 (Paper 3) 2003-2006, IJSO 2007-2008, IPC 2002, JPO/STEM samples.
 - Pending owner decision: Physics Cup problem PDFs are on www.ioc.ee/~kalda (organiser's page), not downloaded.
+
+## Physics batch 2 (2026-12-14, problems-only)
+- 20 units, about 1,600 new questions: IJSO 2014-2023 (complete), SLJSO 2024-2026 (complete), SJPO 2008-2026 + official samples (complete), USAPhO 2017-2026 + 2021 USAPhO+ and 2022 camp (complete), ASO 2013-2021.
+- ASO units paired each exam with the next year's answer booklet; booklets contain no questions, only figures/answer grids. Agents overlapped on 2014/2015/2016; final files checked (2016 from phys-aso-7, 36 q). ASO ids mix `-11a` and `-q11a` styles across years; left as is (ids must stay stable).
+- SJPO provenance (olimpicos.net mirror): 2008-2021 papers and keys official (IPS). 2022 and 2024 keys are unofficial (PD STEM Education); 2023 and 2019 have no key (self-graded); 2025 paper is a reconstruction from memory (Q4 has no options); 2026 paper is an independent reconstruction with an unofficial key. Owner decision pending on keeping these.
+- USATST_2021_Q1/2022_Q1 are byte-identical to usapho 2021-plus/2022-camp; note added to phys-usatst_ph-1.

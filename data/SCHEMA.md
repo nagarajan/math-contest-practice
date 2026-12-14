@@ -54,6 +54,12 @@ scoring rules, real paper length/time; `"subject": "physics"` for physics banks,
 - `id`: `<bank>-<paperSlug>-<NN>` with a 2-digit question number (MOEMS/other sources may use
   any stable unique suffix, e.g. `moems-potw-2026-06-29`).
 - `source.number`: question number in the original paper (or null if not applicable).
+- `source.note` (optional): a short caveat about the paper, shown on every question from it,
+  e.g. `"Unofficial answer key (PD STEM Education)"` or `"Paper reconstructed from memory; no
+  answer key"`. Use it whenever the paper or its key is not the organiser's own.
+- `source.note` (optional): a short caveat about the paper, shown on every question from it,
+  e.g. `"Unofficial answer key (PD STEM Education)"` or `"Paper reconstructed from memory; no
+  answer key"`. Use it whenever the paper or its key is not the organiser's own.
 - `grade`: the US grades the paper is aimed at, as a label: a single grade (`"5"`) or a range
   (`"5-6"`, `"4-6"`, `"9-12"`), or `"undergrad"` / `"grad"`. The build turns it into
   `grades: [..]` (13 = undergraduate, 14 = graduate). Map other countries' levels to US grades

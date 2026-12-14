@@ -71,6 +71,8 @@ export interface Question {
     year: number | null
     number: number | string | null
     url: string
+    /** Caveat about the paper itself, e.g. an unofficial answer key or a reconstructed paper. */
+    note?: string
   }
   grade: string
   grades: Grade[]

@@ -62,6 +62,7 @@ export function SourceTag({ q, actions = true }: { q: Question; actions?: boolea
         {!q.source.year || q.source.paper.includes(String(q.source.year)) ? '' : ` · ${q.source.year}`}
         {num}
       </span>
+      {q.source.note ? <span className="source-note">{q.source.note}</span> : null}
       {q.points ? <span className="points">{q.points} pts</span> : null}
       {q.timeMinutes ? <span className="points">{q.timeMinutes} min</span> : null}
       {actions && (

@@ -13,7 +13,7 @@ export function examPrintPath(kind: ExamKind, bank: BankId | null, grade: number
 
 function sourceLine(q: Question) {
   const num = q.source.number != null ? ` #${q.source.number}` : ''
-  return `${q.source.contest} · ${q.source.paper}${num}`
+  return `${q.source.contest} · ${q.source.paper}${num}${q.source.note ? ` (${q.source.note})` : ''}`
 }
 
 export function ExamPrintPage({ route }: { route: string[] }) {

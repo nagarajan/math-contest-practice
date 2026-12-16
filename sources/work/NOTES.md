@@ -215,4 +215,15 @@ mmaths-2015-individual-07: reworded to expected-value comparison (official answe
 - Non-colliding split slugs: NBPhO (`2023-q2-q9`, `2024-q1-q8-q10`, `2024-q9`, `2026-q1-q5-q10`, `2026-q6-q9`), PanPhO (`2018-q1-q6/q7-q8`, `2022-q1-q4/q5-q6`, `2026-q1-q4/q5-q6`), WoPhO (`2012-q1-q10-q13/q2-q9`), OPhO (`<year>-open/-inv`), TIFR (`<year>-iphd/-phd`), JEST (`2026-sample`, `2026`).
 - Vision content-filter retries (`phys-panpho-1`, `phys-panpho-2`, `phys-quals_ph-uiuc-1`) completed cleanly via `pymupdf` + macOS Apple Vision OCR (`VNRecognizeTextRequest`) without reading image files directly.
 
+## Physics batch 6 (2026-12-16, problems-only — physics queue complete: 266/266)
+- 46 units (46/46 done; all 266/266 physics queue units now complete), +1,899 live questions in `quals_ph` (1,911 total live in `quals_ph` from 351 files: 18 marked `duplicateOf`, 25 auto-merged; physics total 19,119 across 35 active banks; overall total 87,728 across 113 active banks; +510 new WebP figures, 517 total in `quals_ph`).
+- Breakdown across the three graduate qualifying exam archives (all `type: "self"`, `noSolution: true`, `solutions: []`, `grade: "grad"`):
+  - **UIUC Physics Qualifying Exam** (`uiuc-2`..`uiuc-30`, completing all 30/30 units): 176 files total (170 new in Batch 6), 354 raw questions (347 non-marked-duplicate, 7 `duplicateOf`), 195 figures, 18 `reviewNote`s.
+  - **University of Florida Physics Prelim** (`uf-1`..`uf-10`, all 10/10 units): 119 files, 357 raw questions (353 non-marked-duplicate, 4 `duplicateOf`), 115 figures, 14 `reviewNote`s.
+  - **UC Irvine Physics Qualifying Exam** (`uci-1`..`uci-7`, all 7/7 units): 56 files, 1,243 raw questions (1,236 non-marked-duplicate, 7 `duplicateOf`), 207 figures, 9 `reviewNote`s.
+- Notable source caveats & `reviewNote`s: `uf/jan14-parta.pdf` is internally titled "Part D, January 2014" (`D1`–`D3`, documented in `source.note`); `uf/jan17-partc.pdf` C1 accidentally printed worked solutions inline (stripped to problem prompts only); `uf/jan18-partc.pdf` C3 had an unrelated stray van der Waals diagram (excluded); `uci/Fall_2013.pdf` omits QM page 2 (only QM #1–3 present); `uci/Qualifying_Exam_Fall_1986.pdf` omits reverse even pages of double-sided sheets (only the 11 self-contained problems extracted, with `reviewNote` on `sm03`); 41 total `reviewNote`s across `quals_ph` flag source PDF formula misprints, font-encoding glitches, or missing/faded scan characters.
+- Vision content-filter retries (`uiuc-2, 6, 9, 20, 27, 28, 29` and `uci-1`..`uci-6`) completed cleanly via `pymupdf` span extraction + macOS Apple Vision OCR (`VNRecognizeTextRequest`) + high-DPI ASCII pixel-grid verification with zero direct image/PDF `Read` calls.
+- Pending owner decision unchanged: `physicscup` (0 PDFs downloaded from organiser's page).
+
+
 

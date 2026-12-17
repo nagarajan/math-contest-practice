@@ -15,6 +15,9 @@ const HistoryPage = lazy(() => import('./pages/History').then((m) => ({ default:
 const SettingsPage = lazy(() => import('./pages/Settings').then((m) => ({ default: m.SettingsPage })))
 const SourcesPage = lazy(() => import('./pages/Sources').then((m) => ({ default: m.SourcesPage })))
 
+// The Android app (android/) adds this to its user agent.
+const inAndroidApp = navigator.userAgent.includes('MathPracticeApp')
+
 function useTheme() {
   const { settings } = useApp()
   useEffect(() => {
@@ -98,6 +101,14 @@ export default function App() {
           <button className="link" onClick={() => navigate('/sources')}>
             Question sources
           </button>
+          {!inAndroidApp && (
+            <>
+              {' '}·{' '}
+              <a href={`${import.meta.env.BASE_URL}math-practice.apk`} download title="Full-screen app for Android phones and tablets">
+                Android app
+              </a>
+            </>
+          )}
         </footer>
       )}
     </>

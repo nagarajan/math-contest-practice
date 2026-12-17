@@ -24,6 +24,17 @@ runs `publish.sh` on the server, which pulls and copies `dist/` to
 `location ^~ /math/` block in `/etc/nginx/sites-available/motleytech`). History stays in each
 browser. `sources/pdfs/` is not in git.
 
+## Android app
+
+`android/` is a full-screen app for Android phones and tablets that shows only the published
+site: no address bar, no tabs, links to other sites are blocked, Back never leaves the app, and
+it asks Android to pin it to the screen. It loads the live site, so website changes need no new
+app. `npm run apk` builds it into `app/public/math-practice.apk`, which the next `npm run build`
+copies into `dist/`; the site footer links to it as "Android app" (hidden inside the app). The
+APK is signed with this Mac's Android debug key, and an update only installs over an existing
+copy if it is signed with the same key. The debug build (`./gradlew installDebug`) loads the dev
+server at `http://10.0.2.2:5180/` from the emulator.
+
 ## Layout
 
 | Path | What |

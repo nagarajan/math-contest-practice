@@ -12,6 +12,10 @@ CEMC, IMO, Putnam and about 80 other competitions), each with worked solutions.
 
 This rebuilds the question banks and opens http://localhost:5175. Everything (profiles,
 history, settings) is stored in the browser on this device; nothing is sent anywhere.
+Settings → "Back up or move to another device" exports a profile and its history (answers,
+exams, saved problems) to a JSON file and imports one, either as a new profile or combined into
+an existing one (answers and exams already there are not duplicated; stats are rebuilt from the
+answers).
 To use it on an iPad on the same Wi-Fi, run `cd app && npx vite --host --port 5175` and open
 the printed "Network" address on the iPad (history is then stored in the iPad's browser).
 
@@ -29,7 +33,8 @@ browser. `sources/pdfs/` is not in git.
 `android/` is a full-screen app for Android phones and tablets that shows only the published
 site: no address bar, no tabs, links to other sites are blocked, Back never leaves the app, and
 it asks Android to pin it to the screen. It loads the live site, so website changes need no new
-app. `npm run apk` builds it into `app/public/math-practice.apk`, which the next `npm run build`
+app. The app supplies the file picker and "save as" screen that profile import and export use,
+since a WebView has neither (export calls `AndroidApp.saveFile`). `npm run apk` builds it into `app/public/math-practice.apk`, which the next `npm run build`
 copies into `dist/`; the site footer links to it as "Android app" (hidden inside the app). The
 APK is signed with this Mac's Android debug key, and an update only installs over an existing
 copy if it is signed with the same key. The debug build (`./gradlew installDebug`) loads the dev

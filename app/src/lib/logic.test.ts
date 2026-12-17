@@ -4,7 +4,8 @@ import { evalExpr } from './expr'
 import { buildExam, pickPracticeQuestion, questionWeight, RETRY_AFTER_MS, WEIGHT_CORRECT, WEIGHT_UNSEEN, WEIGHT_WRONG } from './selection'
 import { emptyData, isSaved, recordAttempt, toggleSaved } from './storage'
 import { expandChunk } from './banks'
-import type { BankMeta, Question } from '../types'
+import { exportFileName, exportProfile, mergeData, parseProfileExport } from './transfer'
+import type { Attempt, BankMeta, ExamRecord, Question } from '../types'
 
 const q = (over: Partial<Question>): Question => ({
   id: 'x',
@@ -241,5 +242,51 @@ describe('saved problems', () => {
     const d2 = toggleSaved(toggleSaved(d1, 'aime-2021-i-05', 11), 'amc8-2020-01', 7)
     expect(isSaved(d2, 'amc8-2020-01')).toBe(false)
     expect(d2.saved?.map((x) => x.qid)).toEqual(['aime-2021-i-05'])
+  })
+})
+
+describe('profile export and import', () => {
+  const att = (qid: string, at: number, correct: boolean): Attempt => ({ qid, bank: 'moems', answer: '1', correct, at, ms: 0, mode: 'practice' })
+  const profile = { id: 'p1', name: 'Asha', avatar: '🦉', createdAt: 1, grade: 4 }
+  const exam = (id: string, startedAt: number): ExamRecord => ({
+    id, kind: 'mixed', bank: null, startedAt, finishedAt: startedAt + 1, elapsedMs: 1, timeLimitMin: null, timedOut: false, results: [], score: 0, maxScore: 0, correctCount: 0,
+  })
+
+  it('round-trips a profile through a file', () => {
+    let d = recordAttempt(recordAttempt(emptyData(), att('a', 10, true)), att('b', 20, false))
+    d = toggleSaved({ ...d, exams: [exam('e1', 5)] }, 'a', 4)
+    const file = parseProfileExport(JSON.stringify(exportProfile(profile, d, 99)))
+    expect(file.profile).toEqual(profile)
+    expect(file.exportedAt).toBe(99)
+    const back = mergeData(emptyData(), file.data)
+    expect(back.attempts).toEqual(d.attempts)
+    expect(back.stats).toEqual(d.stats)
+    expect(back.seq).toBe(2)
+    expect(back.exams.map((e) => e.id)).toEqual(['e1'])
+    expect(isSaved(back, 'a')).toBe(true)
+  })
+
+  it('combines two histories without repeats and rebuilds stats in time order', () => {
+    const shared = att('a', 10, false)
+    const local = recordAttempt(recordAttempt({ ...emptyData(), exams: [exam('e1', 5)] }, shared), att('a', 30, true))
+    const other = recordAttempt(recordAttempt({ ...emptyData(), exams: [exam('e1', 5), exam('e2', 25)] }, shared), att('b', 20, true))
+    const m = mergeData(local, exportProfile(profile, other).data)
+    expect(m.attempts.map((a) => `${a.qid}@${a.at}`)).toEqual(['a@10', 'b@20', 'a@30'])
+    expect(m.seq).toBe(3)
+    expect(m.stats.a).toMatchObject({ seen: 2, correct: 1, lastCorrect: true, streak: 1, lastSeq: 3 })
+    expect(m.stats.b).toMatchObject({ seen: 1, lastSeq: 2 })
+    expect(m.exams.map((e) => e.id)).toEqual(['e1', 'e2'])
+    expect(mergeData(m, exportProfile(profile, other).data).attempts).toHaveLength(3)
+  })
+
+  it('rejects files that are not profile exports', () => {
+    expect(() => parseProfileExport('not json')).toThrow(/isn't JSON/)
+    expect(() => parseProfileExport('{"app":"other"}')).toThrow(/from this app/)
+    const future = { ...exportProfile(profile, emptyData()), version: 99 }
+    expect(() => parseProfileExport(JSON.stringify(future))).toThrow(/newer version/)
+  })
+
+  it('names the file after the profile and date', () => {
+    expect(exportFileName({ ...profile, name: 'Asha K.' }, new Date(2026, 11, 3))).toBe('math-practice-Asha-K-2026-12-03.json')
   })
 })

@@ -3,9 +3,11 @@ package net.motleytech.math;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.ActivityManager;
+import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -16,6 +18,7 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
 import android.webkit.WebBackForwardList;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -26,6 +29,9 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.Toast;
 import android.window.OnBackInvokedDispatcher;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 
 /** Shows the practice site full screen and nothing else: no address bar, no tabs, no other sites. */
 public class MainActivity extends Activity {
@@ -46,7 +52,14 @@ public class MainActivity extends Activity {
                     + "<button onclick='AndroidApp.reload()' style='font-size:20px;padding:12px 28px;border-radius:12px;"
                     + "border:0;background:#8b84ff;color:#12141c'>Try again</button></body></html>";
 
+    private static final int REQ_OPEN = 1;
+    private static final int REQ_SAVE = 2;
+
     private WebView web;
+    /** The page's file input waiting for the picker (profile import). */
+    private ValueCallback<Uri[]> pendingChooser;
+    /** Text waiting for the user to pick where to save it (profile export). */
+    private String pendingSave;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -71,7 +84,22 @@ public class MainActivity extends Activity {
         s.setUserAgentString(s.getUserAgentString() + " MathPracticeApp/1");
 
         web.addJavascriptInterface(new Bridge(), "AndroidApp");
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (pendingChooser != null) pendingChooser.onReceiveValue(null);
+                pendingChooser = callback;
+                // Downloaded .json files often have no JSON MIME type, so don't filter by type.
+                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                try {
+                    startActivityForResult(i, REQ_OPEN);
+                } catch (ActivityNotFoundException e) {
+                    pendingChooser = null;
+                    return false;
+                }
+                return true;
+            }
+        });
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -165,6 +193,28 @@ public class MainActivity extends Activity {
         if (hasFocus) hideSystemBars();
     }
 
+    @SuppressWarnings("deprecation")
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        Uri uri = resultCode == RESULT_OK && data != null ? data.getData() : null;
+        if (requestCode == REQ_OPEN && pendingChooser != null) {
+            pendingChooser.onReceiveValue(uri == null ? null : new Uri[] {uri});
+            pendingChooser = null;
+        } else if (requestCode == REQ_SAVE && pendingSave != null) {
+            if (uri != null) {
+                try (OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                    if (out == null) throw new IOException("no output stream");
+                    out.write(pendingSave.getBytes(StandardCharsets.UTF_8));
+                    Toast.makeText(this, "Saved", Toast.LENGTH_SHORT).show();
+                } catch (IOException e) {
+                    Toast.makeText(this, "Couldn't save the file.", Toast.LENGTH_LONG).show();
+                }
+            }
+            pendingSave = null;
+        }
+    }
+
     @Override
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
@@ -200,6 +250,23 @@ public class MainActivity extends Activity {
                 cm.setPrimaryClip(ClipData.newPlainText("Problem link", text));
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                     Toast.makeText(MainActivity.this, "Link copied", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+
+        /** Lets the user pick where to save a file (WebView can't download the page's generated files itself). */
+        @SuppressWarnings("deprecation")
+        @JavascriptInterface
+        public void saveFile(String name, String text) {
+            runOnUiThread(() -> {
+                pendingSave = text;
+                Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType("application/json").putExtra(Intent.EXTRA_TITLE, name);
+                try {
+                    startActivityForResult(i, REQ_SAVE);
+                } catch (ActivityNotFoundException e) {
+                    pendingSave = null;
+                    Toast.makeText(MainActivity.this, "Saving files isn't available on this device.", Toast.LENGTH_LONG).show();
                 }
             });
         }

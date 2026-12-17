@@ -16,6 +16,7 @@ import {
   emptyData,
   DEFAULT_SETTINGS,
 } from './lib/storage'
+import { mergeData, type ProfileExport } from './lib/transfer'
 
 interface AppState {
   index: BankIndex
@@ -35,6 +36,8 @@ interface AppState {
   removeProfile: (id: string) => void
   clearHistory: () => void
   resetApp: () => void
+  /** Adds the file's profile (into = null) or merges its history into an existing profile. */
+  importProfile: (file: ProfileExport, into: string | null) => { profile: Profile; newAnswers: number; newExams: number }
 }
 
 const Ctx = createContext<AppState | null>(null)
@@ -138,6 +141,23 @@ export function AppProvider({ index, children }: { index: BankIndex; children: R
               setActiveId(null)
               setData(emptyData())
               setSettingsState(DEFAULT_SETTINGS)
+            },
+            importProfile: (file, into) => {
+              let target = profiles.find((p) => p.id === into)
+              if (!target) {
+                const { id, name, avatar, createdAt, grade, subject } = file.profile
+                target = { id: profiles.some((p) => p.id === id) ? newId() : id, name: name.trim(), avatar, createdAt: createdAt || Date.now() }
+                if (grade !== undefined) target.grade = grade
+                if (subject !== undefined) target.subject = subject
+                const next = [...profiles, target]
+                setProfiles(next)
+                saveProfiles(next)
+              }
+              const before = loadData(target.id)
+              const merged = mergeData(before, file.data)
+              saveData(target.id, merged)
+              if (activeId === target.id) setData(merged)
+              return { profile: target, newAnswers: merged.attempts.length - before.attempts.length, newExams: merged.exams.length - before.exams.length }
             },
           }
         : null,

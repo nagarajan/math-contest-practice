@@ -3,6 +3,7 @@ import { useApp } from '../state'
 import { navigate } from '../router'
 import { gradeName, profileGrade, type ThemePref } from '../types'
 import { ProfileForm } from './Profiles'
+import { ExportButton, ImportButton } from '../components/ProfileTransfer'
 
 export function SettingsPage() {
   const { settings, setSettings, profile, profiles, clearHistory, removeProfile, updateProfile, resetApp, selectProfile, banks, grade, data } =
@@ -151,6 +152,18 @@ export function SettingsPage() {
             onCancel={() => setEditing(false)}
           />
         )}
+      </section>
+
+      <section className="card">
+        <h2>Back up or move to another device</h2>
+        <p className="muted">
+          Export saves this profile and its history (answers, exams, saved problems) to a file. Import it on another device or in the Android app to
+          carry on there; importing into an existing profile combines the two histories.
+        </p>
+        <div className="row">
+          {profile && <ExportButton profile={profile} data={data} />}
+          <ImportButton />
+        </div>
       </section>
 
       <section className="card danger-zone">

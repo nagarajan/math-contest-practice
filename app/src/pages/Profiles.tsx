@@ -3,6 +3,7 @@ import { useApp } from '../state'
 import { navigate } from '../router'
 import { DEFAULT_GRADE, GRADES, SUBJECTS, gradeName, profileGrade, subjectName, type Grade, type Subject } from '../types'
 import { subjectGradeCounts } from '../lib/banks'
+import { ImportButton } from '../components/ProfileTransfer'
 
 export const AVATARS = ['🦘', '🦉', '🐼', '🦊', '🐯', '🐙', '🦄', '🐢', '🚀', '⭐', '🧠', '🎯']
 
@@ -168,6 +169,9 @@ export function ProfilesPage() {
           />
         </div>
       )}
+      <div className="row">
+        <ImportButton label="Import a profile from a file" />
+      </div>
     </div>
   )
 }
